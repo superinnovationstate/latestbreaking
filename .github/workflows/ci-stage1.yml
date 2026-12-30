@@ -1,0 +1,71 @@
+name: Stage 1 & 2 Cryptographic Press, Math, Edge & Gate Suite
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# SUP-05: Default top-level permissions to empty; grant minimum per job.
+permissions: {}
+
+jobs:
+  mutants:
+    name: mutants
+    permissions:
+      contents: read
+    uses: ./.github/workflows/mutants.yml
+
+  checks:
+    name: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          version: 10.33.2
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+
+      - name: Setup uv for the frozen Python Step 0 cross-check
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+        with:
+          version: "0.12.1"
+          enable-cache: true
+
+      - name: Install dependencies (frozen lockfile, scripts disabled via .npmrc)
+        run: pnpm install --frozen-lockfile
+
+      - name: Run every check except the mutants
+        run: |
+          node scripts/verify-stage0.mjs --ci
+          pnpm run verify:checks
+
+  # The name that branch protection requires. It passes only when both jobs above ran and succeeded.
+  verify-all:
+    name: verify-all
+    needs: [checks, mutants]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Require every part
+        env:
+          CHECKS: ${{ needs.checks.result }}
+          MUTANTS: ${{ needs.mutants.result }}
+        run: |
+          echo "checks: $CHECKS, mutants: $MUTANTS"
+          [ "$CHECKS" = "success" ] && [ "$MUTANTS" = "success" ]

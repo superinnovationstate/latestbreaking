@@ -1,0 +1,8 @@
+{
+  "name": "@latestbreaking/edge-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "LatestBreaking Cloudflare Edge Worker (R2 HTML delivery, geo/kill-switch gating, per-request CSP nonce, GPC/RDP, A5 calculator sandbox, CRIT-07 Logpush PV denominator)",
+  "license": "UNLICENSED"
+}

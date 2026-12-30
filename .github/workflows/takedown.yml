@@ -1,0 +1,101 @@
+name: Takedown (OPS-01 / DATA-05)
+
+on:
+  workflow_dispatch:
+    inputs:
+      path:
+        description: "The page, such as /news/cpi-november-2026"
+        required: true
+        type: string
+      case:
+        description: "A case number. This is public: never a name or a reason."
+        required: true
+        type: string
+
+# SUP-05: Default top-level permissions to empty; grant minimum per job.
+permissions: {}
+
+# One group for each page. GitHub replaces a waiting run when a newer one joins its group, so sharing a group with
+# releases, or with other takedowns, could cancel this one.
+concurrency:
+  group: takedown-${{ inputs.path }}
+  cancel-in-progress: false
+
+jobs:
+  remove:
+    name: remove
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: content-production
+    permissions:
+      contents: read
+    steps:
+      - name: Refuse to run from anything but main (SUP-04)
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: |
+          echo "ERROR (SUP-04): this runs from the protected main branch only, not $GITHUB_REF."
+          exit 1
+
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Take the page out of the live release
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          SITE_R2_ACCESS_KEY_ID: ${{ secrets.SITE_R2_ACCESS_KEY_ID }}
+          SITE_R2_SECRET_ACCESS_KEY: ${{ secrets.SITE_R2_SECRET_ACCESS_KEY }}
+          PAGE: ${{ inputs.path }}
+          CASE: ${{ inputs.case }}
+        run: node scripts/takedown.ts --env production --path "$PAGE" --case "$CASE"
+
+      - name: Check that it is gone
+        env:
+          PAGE: ${{ inputs.path }}
+        run: |
+          sleep 45
+          for file in "$PAGE" /sitemap.xml /feeds/news.atom /feeds/tools.atom; do
+            status="$(curl --silent --show-error --max-time 20 --user-agent 'LatestBreaking-T53-Monitor/1.0 (synthetic)' --output body.txt --write-out '%{http_code}' "https://latestbreaking.com$file")"
+            echo "$file: $status"
+            if [ "$file" = "$PAGE" ] && [ "$status" != 410 ]; then echo "ERROR: $PAGE is still there"; exit 1; fi
+            if [ "$file" != "$PAGE" ] && grep -F -- "$PAGE<" body.txt; then echo "ERROR: $file still names $PAGE"; exit 1; fi
+          done
+
+  record:
+    name: record
+    needs: [remove]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # commits to the content branch
+      actions: write # starts release-content.yml
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Keep the page out of every later build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PAGE: ${{ inputs.path }}
+          CASE: ${{ inputs.case }}
+        run: node scripts/takedown.ts --record --path "$PAGE" --case "$CASE"
+
+      - name: Build and release the site without it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run release-content.yml --ref main

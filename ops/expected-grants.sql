@@ -1,0 +1,16 @@
+-- LatestBreaking Expected Database Role Grants (SEC-09 / T-44)
+-- STATUS: Step 0 uses ZERO database (Git-backed static press + Cloudflare R2 WORM).
+-- This file is locked in Stage 0 under CODEOWNERS and becomes enforced by T-44
+-- only if Step 0 passes and Phase 0+ PostgreSQL workbench provisioning begins.
+--
+-- Phase 0+ Binding Grant Invariants (FINAL_PLAN R3.16 D04, D09, D64, D66; SEC-09):
+--   1. svc_zone1: INSERT-only on ops.source_snapshots, ops.snapshot_fetches,
+--      ops.baseline_series; UPDATE ONLY on clustering columns of ops.story_clusters
+--      (NEVER cluster_state); ZERO DELETE/TRUNCATE; ZERO access to signing,
+--      control_records, or alerts schemas.
+--   2. svc_zone2: INSERT-only on ops.draft_bundles; ZERO write on image_licence_ledger;
+--      ZERO DELETE/TRUNCATE; ZERO access to signing, control_records, or alerts schemas.
+--   3. svc_zone3: READ-only on snapshots/settings/protocols; INSERT on publish_records
+--      and ops.security_and_policy_audit (append-only, BEFORE UPDATE/DELETE trigger).
+--   4. legal_ops_clear: sole role permitted to clear rise-only sensitive_event via
+--      signed R3.10 control record after 10-minute delay (SIG-07).

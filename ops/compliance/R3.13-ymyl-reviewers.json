@@ -1,0 +1,19 @@
+{
+  "$comment": "Reviewers the owner has registered (R3.13). None: no person reviews pages, so every page stays without ads (SPEC_AMENDMENT_2026-12-23 B2, B3). A reviewer needs reviewer_id, full_name, credentials and registered_at, and status ACTIVE. reviewedBy must never equal author.",
+  "schema_version": 1,
+  "status": "NO_REVIEWERS_ADS_OFF",
+  "ymyl_invariant": "reviewedBy !== author",
+  "blocking_before": "Any advertising",
+  "reviewers": [],
+  "required_per_page_added_value_fields": [
+    "slug",
+    "author_id",
+    "reviewed_by",
+    "statutory_sources",
+    "calculator_summary",
+    "worked_examples_count",
+    "year_over_year_delta_summary",
+    "plain_language_cliff_analysis",
+    "policy_11190248_mapping"
+  ]
+}

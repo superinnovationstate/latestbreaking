@@ -1,0 +1,82 @@
+name: Stage 0 Governance & Supply-Chain Gates
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# SUP-05: Default top-level permissions to empty; grant minimum per job.
+permissions: {}
+
+jobs:
+  stage0-governance:
+    name: stage0-governance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js (>= 26.15.1 LTS enforcing CVE-2026-143945 fix)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Verify Node LTS floor and Stage 0 governance invariants
+        run: |
+          node -e "const [maj,min,pat]=process.versions.node.split('.').map(Number); if (maj<26 || (maj===26 && (min<15 || (min===15 && pat<1)))) { console.error('Node >=26.15.1 required, got', process.versions.node); process.exit(1); }"
+          node scripts/verify-stage0.mjs --ci
+
+  no-same-pr-gate-weakening:
+    name: no-same-pr-gate-weakening
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout repository with base history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Enforce AGT-03 (No same-PR gate + non-gate source edits)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: node scripts/check-gate-pr.ts
+
+  osv-scanner:
+    name: osv-scanner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Install and run osv-scanner (T-01 / SUP-01)
+        run: |
+          OSV_VER="2.7.1"
+          curl -fsSL "https://github.com/google/osv-scanner/releases/download/v${OSV_VER}/osv-scanner_linux_amd64" -o /tmp/osv-scanner
+          # From osv-scanner_SHA256SUMS of the same release. Update both values together.
+          echo "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8  /tmp/osv-scanner" | sha256sum --check
+          chmod +x /tmp/osv-scanner
+          /tmp/osv-scanner --version
+          /tmp/osv-scanner scan source --lockfile=pnpm-lock.yaml --lockfile=step0/uv.lock

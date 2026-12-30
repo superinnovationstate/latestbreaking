@@ -1,0 +1,40 @@
+name: Weekly Pageviews (SPEC_AMENDMENT_2026-12-24)
+
+on:
+  schedule:
+    - cron: "0 7 * * 1" # Monday 07:00 UTC, for the week that ended at midnight
+  workflow_dispatch:
+
+# SUP-05: Default top-level permissions empty.
+permissions: {}
+
+jobs:
+  weekly-pageviews:
+    name: weekly-pageviews
+    # Shows as "skipped" until the site is live.
+    if: ${{ vars.LIVE_ORIGIN != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Holds CLOUDFLARE_ANALYTICS_READ_TOKEN (ops/secrets.yaml).
+    environment: step0-telemetry
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Post last week's totals to the "Weekly pageviews" issue
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ANALYTICS_READ_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_READ_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: node scripts/weekly-pageviews.ts

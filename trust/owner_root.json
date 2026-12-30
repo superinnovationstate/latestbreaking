@@ -1,0 +1,7 @@
+{
+  "$comment": "The pinned root of trust (R3.0 / R3.10). Written once by scripts/owner-key-ceremony.(ps1|sh). Raise minimum_registry_sequence with every new registry, so an old signed registry cannot come back.",
+  "schema_version": 1,
+  "purpose": "latestbreaking/r3.10/owner-root",
+  "minimum_registry_sequence": 0,
+  "owner_root": null
+}

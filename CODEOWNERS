@@ -1,0 +1,51 @@
+# LatestBreaking CODEOWNERS (AGT-02 / R3.0 Enforcer Protection)
+# HUMANS ONLY — zero bot accounts, zero agent tokens, zero GitHub Apps.
+# Repository owner: @superinnovationstate (protected via branch protection on main and production environment).
+
+# R3.0 enforcers: canonicalizer, signature verifier, ad inserter, contracts, compiler
+/packages/signing/              @superinnovationstate
+/packages/contracts/            @superinnovationstate
+/packages/compiler/             @superinnovationstate
+/packages/ad-boot/              @superinnovationstate
+
+# Bylines, page signatures and the evidence of the calculators. Briefs and takedowns in /content/ are data that strict
+# readers check (SPEC_AMENDMENT_2026-12-24-NEWSROOM D4), and automated briefs never carry ads.
+/content/signatures/            @superinnovationstate
+/content/attributions.json      @superinnovationstate
+/content/evidence.json          @superinnovationstate
+
+# The newsroom: checks, decision rules, models and prompts
+/packages/newsroom/             @superinnovationstate
+/newsroom/                      @superinnovationstate
+/tests/                         @superinnovationstate
+
+# Trust root, key registry, and Step 0 pre-registration control record
+/trust/                         @superinnovationstate
+/step0/                         @superinnovationstate
+
+# Safety gates, fixtures, mutants, and verification scripts
+/gates/                         @superinnovationstate
+/scripts/                       @superinnovationstate
+
+# Edge worker, headers, CSP, and CDN configuration
+/edge/                          @superinnovationstate
+
+# CI/CD workflows, PR templates, and repository governance
+/.github/                       @superinnovationstate
+/CODEOWNERS                     @superinnovationstate
+/ops/                           @superinnovationstate
+
+# Supply-chain configuration and dependency ledger (SUP-02, SUP-06)
+/.gitattributes                 @superinnovationstate
+/.npmrc                         @superinnovationstate
+/.nvmrc                         @superinnovationstate
+/package.json                   @superinnovationstate
+/pnpm-lock.yaml                 @superinnovationstate
+/pnpm-workspace.yaml            @superinnovationstate
+
+# Binding engineering rules and spec amendments
+/engineering-rules/             @superinnovationstate
+/SPEC_AMENDMENT_2026-12-20.md   @superinnovationstate
+/SPEC_AMENDMENT_2026-12-23.md   @superinnovationstate
+/SPEC_AMENDMENT_2026-12-24.md   @superinnovationstate
+/SPEC_AMENDMENT_2026-12-24-NEWSROOM.md @superinnovationstate

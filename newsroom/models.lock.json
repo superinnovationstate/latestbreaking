@@ -1,0 +1,32 @@
+{
+  "$comment": "The exact models, prices and prompts of Lane B. Any change here starts Lane B in shadow again. Prices are dollars for a million tokens, read 2026-12-24 at platform.claude.com/docs/en/about-claude/pricing. A changed prompt needs its new SHA-256.",
+  "api_version": "2026-10-21",
+  "drafter": {
+    "id": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "price": {
+      "input": 4,
+      "output": 20
+    }
+  },
+  "verifier": {
+    "id": "claude-sonnet-5-5",
+    "effort": "low",
+    "max_tokens": 1000,
+    "price": {
+      "input": 2,
+      "output": 10
+    }
+  },
+  "prompts": {
+    "draft": {
+      "file": "newsroom/prompts/draft.md",
+      "sha256": "729704fa0d16dd4221737500296ab0e9c05de6cf2956add08c8538cc8ed24bd2"
+    },
+    "verify": {
+      "file": "newsroom/prompts/verify.md",
+      "sha256": "08ea38c95fed698ca9670e918f8512fc653b1cda05e47c9a220c582c47faf25a"
+    }
+  }
+}

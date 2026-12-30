@@ -1,0 +1,61 @@
+{
+  "$comment": "Editorial orders of magnitude, used only to rank events. They are our own estimates, not official figures, and no page ever prints them. people: households or persons a typical change in this topic reaches. dollars: what it is worth to one of them in a year.",
+  "topics": {
+    "retirement-saving": {
+      "people": 30000000,
+      "dollars": 400
+    },
+    "tax-interest-and-payments": {
+      "people": 10000000,
+      "dollars": 100
+    },
+    "standard-mileage": {
+      "people": 15000000,
+      "dollars": 200
+    },
+    "income-tax": {
+      "people": 150000000,
+      "dollars": 150
+    },
+    "veterans-benefits": {
+      "people": 6000000,
+      "dollars": 600
+    },
+    "social-security": {
+      "people": 70000000,
+      "dollars": 600
+    },
+    "medicare": {
+      "people": 68000000,
+      "dollars": 200
+    },
+    "food-assistance": {
+      "people": 40000000,
+      "dollars": 500
+    },
+    "student-aid": {
+      "people": 40000000,
+      "dollars": 500
+    },
+    "federal-pay": {
+      "people": 4000000,
+      "dollars": 2000
+    },
+    "housing-loans": {
+      "people": 4000000,
+      "dollars": 1000
+    },
+    "poverty-guidelines": {
+      "people": 60000000,
+      "dollars": 100
+    },
+    "savings-bonds": {
+      "people": 5000000,
+      "dollars": 100
+    },
+    "health-coverage": {
+      "people": 22000000,
+      "dollars": 800
+    }
+  }
+}

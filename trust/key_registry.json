@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "purpose": "latestbreaking/r3.10/key-registry",
+  "sequence": 0,
+  "activation_delay_seconds": 600,
+  "signing_mode": "ed25519-sk-fido-up-uv",
+  "fido_required_flags_mask": 5,
+  "owner_root_key_fingerprint": null,
+  "status": "AWAITING_OWNER_HARDWARE_CEREMONY",
+  "updated_at": "2026-12-21T09:15:00Z",
+  "keys": []
+}

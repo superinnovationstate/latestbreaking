@@ -1,0 +1,9 @@
+{
+  "name": "@latestbreaking/ad-boot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/ad-boot.ts"
+  }
+}

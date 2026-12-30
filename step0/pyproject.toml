@@ -1,0 +1,11 @@
+[project]
+name = "latestbreaking-step0-gate"
+version = "0.1.0"
+description = "Pre-registered Step 0 Bayesian eRPM operating-characteristics simulator and evaluator (verbatim step0_sim.py, NumPy-only, F21)"
+requires-python = ">=3.13,<3.15"
+dependencies = [
+    "numpy==2.4.4",
+]
+
+[tool.uv]
+package = false

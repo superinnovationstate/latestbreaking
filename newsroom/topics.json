@@ -1,0 +1,202 @@
+{
+  "$comment": "What the newsroom covers: household taxes, benefits, pay, borrowing, saving and prices. Patterns are matched against titles, without regard to case. An update names the page that already states the figure or rule, so no second page appears. Read by packages/newsroom/src/decide.ts.",
+  "topics": [
+    {
+      "id": "retirement-saving",
+      "match": "saver.?s match|401\\(k\\)|\\bIRA\\b|retirement (?:plan|saving|security|account)|required minimum distribution|secure retirement|\\bHSA\\b|health savings account",
+      "calculators": [
+        "retirement-401k-ira-hsa-limits"
+      ],
+      "updates": [
+        {
+          "match": "(?:401\\(k\\)|IRA|HSA|contribution) limits? (?:increase|remain|rise|for)|limits? (?:increase|rise)s? to",
+          "page": "retirement-401k-ira-hsa-limits"
+        }
+      ]
+    },
+    {
+      "id": "tax-interest-and-payments",
+      "match": "interest rates? (?:increase|decrease|remain|unchanged)|underpayment|estimated tax|penalty relief for (?:individual|taxpayer)",
+      "calculators": [
+        "estimated-tax-safe-harbor"
+      ],
+      "updates": [
+        {
+          "match": "interest rates? (?:increase|decrease|remain)s?",
+          "page": "estimated-tax-safe-harbor"
+        }
+      ]
+    },
+    {
+      "id": "standard-mileage",
+      "match": "standard mileage rate",
+      "calculators": [
+        "standard-mileage-deduction-rates"
+      ],
+      "updates": [
+        {
+          "match": "standard mileage rate",
+          "page": "standard-mileage-deduction-rates"
+        }
+      ]
+    },
+    {
+      "id": "income-tax",
+      "match": "\\b(?:income tax|tax (?:credits?|deductions?|brackets?|refunds?|returns?|withholding|inflation adjustments)|filing season|itemize|child tax credit|earned income)\\b",
+      "calculators": [
+        "federal-income-tax-brackets"
+      ],
+      "updates": [
+        {
+          "match": "tax inflation adjustments",
+          "page": "federal-income-tax-brackets"
+        }
+      ]
+    },
+    {
+      "id": "veterans-benefits",
+      "match": "veterans?.{0,40}(?:cost.of.living|disability compensation|benefits? (?:increase|rate)|COLA)|(?:cost.of.living|COLA).{0,40}veterans?|VA (?:home loan|disability)",
+      "calculators": [
+        "va-combined-disability-rating",
+        "va-home-loan-funding-fee"
+      ],
+      "updates": [
+        {
+          "match": "cost.of.living|COLA",
+          "page": "va-combined-disability-rating"
+        },
+        {
+          "match": "funding fee",
+          "page": "va-home-loan-funding-fee"
+        }
+      ]
+    },
+    {
+      "id": "social-security",
+      "match": "social security|supplemental security income|\\bSSI\\b",
+      "calculators": [
+        "social-security-cola-adjustments"
+      ],
+      "updates": [
+        {
+          "match": "cost.of.living",
+          "page": "social-security-cola-adjustments"
+        }
+      ]
+    },
+    {
+      "id": "medicare",
+      "match": "\\bmedicare\\b.{0,60}(?:premium|deductible|open enrollment|part [abd])|(?:premium|deductible).{0,60}\\bmedicare\\b",
+      "calculators": [
+        "medicare-part-a-b-d-costs"
+      ],
+      "updates": [
+        {
+          "match": "premiums?|deductibles?",
+          "page": "medicare-part-a-b-d-costs"
+        }
+      ]
+    },
+    {
+      "id": "food-assistance",
+      "match": "\\bSNAP\\b|supplemental nutrition assistance|food stamps?",
+      "calculators": [],
+      "updates": []
+    },
+    {
+      "id": "student-aid",
+      "match": "student (?:loans?|aid)|\\bFAFSA\\b|pell grants?|income.driven repayment",
+      "calculators": [
+        "federal-student-loan-idr-payments",
+        "fafsa-student-aid-index"
+      ],
+      "updates": []
+    },
+    {
+      "id": "federal-pay",
+      "match": "(?:general schedule|federal (?:civilian )?employees?|locality|military).{0,60}(?:\\bpay\\b|raise)|rates of pay",
+      "calculators": [
+        "general-schedule-locality-pay",
+        "military-bah-and-base-pay"
+      ],
+      "updates": [
+        {
+          "match": "pay (?:schedules?|tables?|adjustments?|rates?)|rates of pay",
+          "page": "general-schedule-locality-pay"
+        }
+      ]
+    },
+    {
+      "id": "housing-loans",
+      "match": "conforming loan limits?|mortgage (?:insurance premium|rate|limit)|first.time home ?buyers?",
+      "calculators": [
+        "conforming-loan-limits-by-county"
+      ],
+      "updates": [
+        {
+          "match": "conforming loan limits?",
+          "page": "conforming-loan-limits-by-county"
+        }
+      ]
+    },
+    {
+      "id": "poverty-guidelines",
+      "match": "poverty guidelines",
+      "calculators": [
+        "federal-poverty-guidelines"
+      ],
+      "updates": [
+        {
+          "match": "poverty guidelines",
+          "page": "federal-poverty-guidelines"
+        }
+      ]
+    },
+    {
+      "id": "savings-bonds",
+      "match": "savings bonds?|series (?:i|ee) bonds?",
+      "calculators": [
+        "series-i-savings-bond-rates"
+      ],
+      "updates": [
+        {
+          "match": "rates?",
+          "page": "series-i-savings-bond-rates"
+        }
+      ]
+    },
+    {
+      "id": "health-coverage",
+      "match": "marketplace (?:coverage|premiums?|open enrollment)|premium tax credit|advance premium|affordable care act",
+      "calculators": [],
+      "updates": []
+    }
+  ],
+  "excluded": [
+    {
+      "class": "named-person allegations and courts",
+      "match": "\\b(?:indict(?:ed|ment)|charged with|pleads? guilty|plead(?:ed)? guilty|convicted|sentenced|arrest(?:ed|s)?|lawsuits?|sues?|court|settlements?|alleg(?:es|ed|ations?)|fraud scheme|consent (?:decree|judgment)|ordered to pay|back wages)\\b"
+    },
+    {
+      "class": "elections",
+      "match": "\\b(?:elections?|ballots?|voters?|voting|campaign finance)\\b"
+    },
+    {
+      "class": "tragedies",
+      "match": "\\b(?:killed|deaths?|fatal(?:ity|ities)?|shooting|crash|wildfires?|hurricanes?|tornado(?:es)?|disaster relief)\\b"
+    },
+    {
+      "class": "medical advice",
+      "match": "\\b(?:drug approvals?|vaccin(?:e|es|ation)|symptoms?|treatments? for|clinical trials?|recall(?:s|ed)?)\\b"
+    },
+    {
+      "class": "market forecasts",
+      "match": "\\b(?:market outlook|forecasts?|economic projections?|price targets?)\\b"
+    }
+  ],
+  "political": [
+    "white-house-actions"
+  ],
+  "stale_news": "\\b(?:reminder|remind(?:s|ed)?|marks \\d+ years|new resources|frequently asked questions|FAQs?|seminars?|advisory (?:council|committee)|grants?|annual (?:public )?report|information collection|comment request|correction|proclamation|observance)\\b",
+  "reader_action": "\\b(?:deadline|due dates?|must (?:file|claim|apply|enroll)|begins?|starts?|takes? effect|effective|open enrollment|claim(?:s|ing)?|apply|eligib(?:le|ility)|extends?)\\b"
+}

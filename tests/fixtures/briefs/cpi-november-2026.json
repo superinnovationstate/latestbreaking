@@ -1,0 +1,1013 @@
+{
+ "schema": 1,
+ "slug": "cpi-november-2026",
+ "eventKey": "bls:cpi:2026-11",
+ "lane": "A",
+ "template": {
+  "id": "bls-cpi",
+  "version": 1
+ },
+ "agency": "BLS",
+ "publishedUtc": "2026-12-23T10:00:00Z",
+ "updatedUtc": "2026-12-24T15:24:38Z",
+ "release": {
+  "releasedOn": "2026-12-10",
+  "referencePeriod": "November 2026",
+  "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
+ },
+ "sources": [
+  {
+   "agency": "BLS",
+   "title": "Consumer Price Index news release, November 2026",
+   "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
+  }
+ ],
+ "calculators": [
+  "cpi-u-purchasing-power",
+  "social-security-cola-adjustments",
+  "series-i-savings-bond-rates"
+ ],
+ "facts": [
+  {
+   "id": "period",
+   "value": "2026-11",
+   "unit": "month",
+   "basis": "as announced",
+   "period": "2026-11",
+   "vintage": "2026-12-10",
+   "snapshotSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+   "locator": "title",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "all.month",
+   "value": "-0.1",
+   "unit": "percent",
+   "basis": "seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-10",
+   "snapshotSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+   "locator": "Table A, All items, November",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "all.year",
+   "value": "3.7",
+   "unit": "percent",
+   "basis": "not seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-10",
+   "snapshotSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+   "locator": "Table A, All items, 12 months",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "food.month",
+   "value": "0.5",
+   "unit": "percent",
+   "basis": "seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-10",
+   "snapshotSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+   "locator": "Table A, Food, November",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "food.year",
+   "value": "3.4",
+   "unit": "percent",
+   "basis": "not seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-10",
+   "snapshotSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+   "locator": "Table A, Food, 12 months",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "energy.month",
+   "value": "-4.6",
+   "unit": "percent",
+   "basis": "seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-10",
+   "snapshotSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+   "locator": "Table A, Energy, November",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "energy.year",
+   "value": "13.9",
+   "unit": "percent",
+   "basis": "not seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-10",
+   "snapshotSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+   "locator": "Table A, Energy, 12 months",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "gasoline.month",
+   "value": "-8.6",
+   "unit": "percent",
+   "basis": "seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-10",
+   "snapshotSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+   "locator": "Table A, Gasoline, all types, November",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "gasoline.year",
+   "value": "22.2",
+   "unit": "percent",
+   "basis": "not seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-10",
+   "snapshotSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+   "locator": "Table A, Gasoline, all types, 12 months",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "shelter.month",
+   "value": "0.4",
+   "unit": "percent",
+   "basis": "seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-10",
+   "snapshotSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+   "locator": "Table A, Shelter, November",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "shelter.year",
+   "value": "3.7",
+   "unit": "percent",
+   "basis": "not seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-10",
+   "snapshotSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+   "locator": "Table A, Shelter, 12 months",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "core.month",
+   "value": "0.2",
+   "unit": "percent",
+   "basis": "seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-10",
+   "snapshotSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+   "locator": "Table A, All items less food and energy, November",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "core.year",
+   "value": "2.9",
+   "unit": "percent",
+   "basis": "not seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-10",
+   "snapshotSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+   "locator": "Table A, All items less food and energy, 12 months",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "next.date",
+   "value": "2027-01-13",
+   "unit": "date",
+   "basis": "as announced",
+   "period": "2027-01-13",
+   "vintage": "2026-12-10",
+   "snapshotSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+   "locator": "notice of the next release",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "next.time",
+   "value": "08:30",
+   "unit": "time",
+   "basis": "as announced",
+   "period": "2027-01-13",
+   "vintage": "2026-12-10",
+   "snapshotSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+   "locator": "notice of the next release",
+   "evidence": {
+    "kind": "release"
+   }
+  }
+ ],
+ "passages": [
+  {
+   "id": "seasonal",
+   "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+   "snapshotSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+   "start": 19481,
+   "end": 19821,
+   "text": "For analyzing short-term price trends in the economy, seasonally adjusted changes are usually preferred since they eliminate the effect of changes that normally occur at the same time and in about the same magnitude every year-such as price movements resulting from weather events, production cycles, model changeovers, holidays, and sales."
+  },
+  {
+   "id": "factors",
+   "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+   "snapshotSha256": "c2695ca1b91c7db17593d57c91713566b9d3a89ad6665a96ca060413f10f7c73",
+   "start": 18891,
+   "end": 19020,
+   "text": "These factors are updated each February, and the new factors are used to revise the previous 5 years of seasonally adjusted data."
+  },
+  {
+   "id": "ssa_cola",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+   "snapshotSha256": "89b04bc216c7b616187ae611e614b43870116abcf3fb06536c0229c484bcef7c",
+   "start": 6844,
+   "end": 7045,
+   "text": "The law states that a cost-of-living increase for benefits is determined based on the percentage increase, if any, in the CPI from the last computation quarter to the third quarter of the current year."
+  },
+  {
+   "id": "ssa_cpiw",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm",
+   "snapshotSha256": "89b04bc216c7b616187ae611e614b43870116abcf3fb06536c0229c484bcef7c",
+   "start": 5987,
+   "end": 6198,
+   "text": "At the time the Act was amended to provide automatic cost- of-living increases starting in 1975, only one CPI existed, namely the index now referred to as CPI for Urban Wage Earners and Clerical Workers (CPI-W)."
+  },
+  {
+   "id": "ibond_rate",
+   "url": "https://www.treasurydirect.gov/savings-bonds/i-bonds/i-bonds-interest-rates/",
+   "snapshotSha256": "c1ce83c1595d643a8ab4224f3071afde34ecb523b2e28f1484520b8d0c64fb06",
+   "start": 2989,
+   "end": 3152,
+   "text": "We base the inflation rate on changes in the non-seasonally adjusted Consumer Price Index for all Urban Consumers (CPI-U) for all items, including food and energy."
+  }
+ ],
+ "watch": [
+  {
+   "fact": "all.month",
+   "series": "CUSR0000SA0",
+   "measure": "percent_change",
+   "period": "2026-11",
+   "from": "2026-10"
+  },
+  {
+   "fact": "all.year",
+   "series": "CUUR0000SA0",
+   "measure": "percent_change",
+   "period": "2026-11",
+   "from": "2025-11"
+  },
+  {
+   "fact": "food.month",
+   "series": "CUSR0000SAF1",
+   "measure": "percent_change",
+   "period": "2026-11",
+   "from": "2026-10"
+  },
+  {
+   "fact": "food.year",
+   "series": "CUUR0000SAF1",
+   "measure": "percent_change",
+   "period": "2026-11",
+   "from": "2025-11"
+  },
+  {
+   "fact": "energy.month",
+   "series": "CUSR0000SA0E",
+   "measure": "percent_change",
+   "period": "2026-11",
+   "from": "2026-10"
+  },
+  {
+   "fact": "energy.year",
+   "series": "CUUR0000SA0E",
+   "measure": "percent_change",
+   "period": "2026-11",
+   "from": "2025-11"
+  },
+  {
+   "fact": "gasoline.month",
+   "series": "CUSR0000SETB01",
+   "measure": "percent_change",
+   "period": "2026-11",
+   "from": "2026-10"
+  },
+  {
+   "fact": "gasoline.year",
+   "series": "CUUR0000SETB01",
+   "measure": "percent_change",
+   "period": "2026-11",
+   "from": "2025-11"
+  },
+  {
+   "fact": "shelter.month",
+   "series": "CUSR0000SAH1",
+   "measure": "percent_change",
+   "period": "2026-11",
+   "from": "2026-10"
+  },
+  {
+   "fact": "shelter.year",
+   "series": "CUUR0000SAH1",
+   "measure": "percent_change",
+   "period": "2026-11",
+   "from": "2025-11"
+  },
+  {
+   "fact": "core.month",
+   "series": "CUSR0000SA0L1E",
+   "measure": "percent_change",
+   "period": "2026-11",
+   "from": "2026-10"
+  },
+  {
+   "fact": "core.year",
+   "series": "CUUR0000SA0L1E",
+   "measure": "percent_change",
+   "period": "2026-11",
+   "from": "2025-11"
+  }
+ ],
+ "confirmations": [
+  {
+   "fact": "all.month",
+   "value": "-0.1",
+   "surface": "the text of the news release"
+  },
+  {
+   "fact": "all.year",
+   "value": "3.7",
+   "surface": "the text of the news release"
+  }
+ ],
+ "title": {
+  "phrases": [
+   {
+    "text": "Consumer Prices in "
+   },
+   {
+    "fact": "period",
+    "as": "level"
+   },
+   {
+    "text": ": "
+   },
+   {
+    "fact": "all.year",
+    "as": "change",
+    "form": "adverb",
+    "capital": true
+   },
+   {
+    "text": " Over the Year"
+   }
+  ],
+  "basis": "computed"
+ },
+ "description": {
+  "phrases": [
+   {
+    "text": "Consumer prices "
+   },
+   {
+    "fact": "all.year",
+    "as": "change",
+    "form": "past"
+   },
+   {
+    "text": " over the year to "
+   },
+   {
+    "fact": "period",
+    "as": "level"
+   },
+   {
+    "text": " and "
+   },
+   {
+    "fact": "all.month",
+    "as": "change",
+    "form": "past"
+   },
+   {
+    "text": " over the month"
+   },
+   {
+    "text": ", with food, energy, gasoline, and shelter."
+   }
+  ],
+  "basis": "computed"
+ },
+ "lead": [
+  {
+   "phrases": [
+    {
+     "text": "Consumer prices were "
+    },
+    {
+     "fact": "all.year",
+     "as": "change",
+     "form": "comparative"
+    },
+    {
+     "text": " in "
+    },
+    {
+     "fact": "period",
+     "as": "level"
+    },
+    {
+     "text": " than a year earlier."
+    }
+   ],
+   "basis": "computed"
+  },
+  {
+   "phrases": [
+    {
+     "text": "From October to November they "
+    },
+    {
+     "fact": "all.month",
+     "as": "change",
+     "form": "past"
+    },
+    {
+     "text": " after seasonal adjustment."
+    }
+   ],
+   "basis": "computed"
+  }
+ ],
+ "blocks": [
+  {
+   "kind": "heading",
+   "id": "main-figures",
+   "text": {
+    "phrases": [
+     {
+      "text": "The Main Figures"
+     }
+    ],
+    "basis": "label"
+   }
+  },
+  {
+   "kind": "paragraph",
+   "sentences": [
+    {
+     "phrases": [
+      {
+       "text": "Energy prices "
+      },
+      {
+       "fact": "energy.month",
+       "as": "change",
+       "form": "past"
+      },
+      {
+       "text": " over the month"
+      },
+      {
+       "text": " and "
+      },
+      {
+       "fact": "energy.year",
+       "as": "change",
+       "form": "past"
+      },
+      {
+       "text": " over the year"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "basis": "computed"
+    },
+    {
+     "phrases": [
+      {
+       "text": "Gasoline prices "
+      },
+      {
+       "fact": "gasoline.month",
+       "as": "change",
+       "form": "past"
+      },
+      {
+       "text": " over the month"
+      },
+      {
+       "text": " and "
+      },
+      {
+       "fact": "gasoline.year",
+       "as": "change",
+       "form": "past"
+      },
+      {
+       "text": " over the year"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "basis": "computed"
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "sentences": [
+    {
+     "phrases": [
+      {
+       "text": "Food prices "
+      },
+      {
+       "fact": "food.month",
+       "as": "change",
+       "form": "past"
+      },
+      {
+       "text": " over the month"
+      },
+      {
+       "text": " and "
+      },
+      {
+       "fact": "food.year",
+       "as": "change",
+       "form": "past"
+      },
+      {
+       "text": " over the year"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "basis": "computed"
+    },
+    {
+     "phrases": [
+      {
+       "text": "Shelter costs "
+      },
+      {
+       "fact": "shelter.month",
+       "as": "change",
+       "form": "past"
+      },
+      {
+       "text": " over the month"
+      },
+      {
+       "text": " and "
+      },
+      {
+       "fact": "shelter.year",
+       "as": "change",
+       "form": "past"
+      },
+      {
+       "text": " over the year"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "basis": "computed"
+    },
+    {
+     "phrases": [
+      {
+       "text": "Without food and energy, prices "
+      },
+      {
+       "fact": "core.month",
+       "as": "change",
+       "form": "past"
+      },
+      {
+       "text": " over the month"
+      },
+      {
+       "text": " and "
+      },
+      {
+       "fact": "core.year",
+       "as": "change",
+       "form": "past"
+      },
+      {
+       "text": " over the year"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "basis": "computed"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "caption": {
+    "phrases": [
+     {
+      "text": "Consumer Price Index for All Urban Consumers, "
+     },
+     {
+      "fact": "period",
+      "as": "level"
+     }
+    ],
+    "basis": "computed"
+   },
+   "headers": [
+    {
+     "phrases": [
+      {
+       "text": "Group"
+      }
+     ],
+     "basis": "label"
+    },
+    {
+     "phrases": [
+      {
+       "text": "From October"
+      }
+     ],
+     "basis": "label"
+    },
+    {
+     "phrases": [
+      {
+       "text": "From a year earlier"
+      }
+     ],
+     "basis": "label"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "phrases": [
+       {
+        "text": "All items"
+       }
+      ],
+      "basis": "label"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "all.month",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "all.year",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     }
+    ],
+    [
+     {
+      "phrases": [
+       {
+        "text": "Food"
+       }
+      ],
+      "basis": "label"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "food.month",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "food.year",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     }
+    ],
+    [
+     {
+      "phrases": [
+       {
+        "text": "Energy"
+       }
+      ],
+      "basis": "label"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "energy.month",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "energy.year",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     }
+    ],
+    [
+     {
+      "phrases": [
+       {
+        "text": "Gasoline, all types"
+       }
+      ],
+      "basis": "label"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "gasoline.month",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "gasoline.year",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     }
+    ],
+    [
+     {
+      "phrases": [
+       {
+        "text": "Shelter"
+       }
+      ],
+      "basis": "label"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "shelter.month",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "shelter.year",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     }
+    ],
+    [
+     {
+      "phrases": [
+       {
+        "text": "All items less food and energy"
+       }
+      ],
+      "basis": "label"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "core.month",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "core.year",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     }
+    ]
+   ],
+   "footnote": [
+    {
+     "phrases": [
+      {
+       "text": "Monthly changes are seasonally adjusted."
+      }
+     ],
+     "basis": "definition"
+    },
+    {
+     "phrases": [
+      {
+       "text": "Changes over the year are not."
+      }
+     ],
+     "basis": "definition"
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "id": "two-measures",
+   "text": {
+    "phrases": [
+     {
+      "text": "Why There Are Two Kinds of Change"
+     }
+    ],
+    "basis": "label"
+   }
+  },
+  {
+   "kind": "paragraph",
+   "sentences": [
+    {
+     "phrases": [
+      {
+       "text": "Seasonal adjustment takes out price moves that come at the same time and in about the same size every year, such as those from holidays and sales."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "seasonal"
+     ]
+    },
+    {
+     "phrases": [
+      {
+       "text": "That makes one month comparable with the next."
+      }
+     ],
+     "basis": "definition"
+    },
+    {
+     "phrases": [
+      {
+       "text": "The figure over the year compares the same month in two years, so it needs no adjustment."
+      }
+     ],
+     "basis": "definition"
+    },
+    {
+     "phrases": [
+      {
+       "text": "Each February, BLS uses new factors to revise the previous 5 years of adjusted figures."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "factors"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "id": "who-uses-it",
+   "text": {
+    "phrases": [
+     {
+      "text": "What Uses the Index"
+     }
+    ],
+    "basis": "label"
+   }
+  },
+  {
+   "kind": "paragraph",
+   "sentences": [
+    {
+     "phrases": [
+      {
+       "text": "Social Security's cost-of-living increase follows a related index, the CPI-W, from one third quarter to the next."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "ssa_cola",
+      "ssa_cpiw"
+     ]
+    },
+    {
+     "phrases": [
+      {
+       "text": "Prices in other months do not enter that comparison."
+      }
+     ],
+     "basis": "definition"
+    },
+    {
+     "phrases": [
+      {
+       "text": "The inflation rate on Series I savings bonds is based on the CPI-U for all items, before seasonal adjustment."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "ibond_rate"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "id": "next-release",
+   "text": {
+    "phrases": [
+     {
+      "text": "What Comes Next"
+     }
+    ],
+    "basis": "label"
+   }
+  },
+  {
+   "kind": "paragraph",
+   "sentences": [
+    {
+     "phrases": [
+      {
+       "text": "The next Consumer Price Index release is scheduled for "
+      },
+      {
+       "fact": "next.date",
+       "as": "level"
+      },
+      {
+       "text": ", at "
+      },
+      {
+       "fact": "next.time",
+       "as": "level"
+      },
+      {
+       "text": " Eastern Time."
+      }
+     ],
+     "basis": "computed"
+    }
+   ]
+  }
+ ],
+ "revisions": [],
+ "verification": null
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://latestbreaking.com/schemas/gates-registry.schema.json",
+  "title": "LatestBreaking Authoritative Gate Registry Schema (TEST-01)",
+  "type": "object",
+  "required": ["schema_version", "updated_at", "precedence_doc", "gates", "engineering_rules"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "updated_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+    "precedence_doc": { "type": "string", "minLength": 1 },
+    "gates": {
+      "type": "array",
+      "minItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "defined_by", "tier", "stage", "owner", "mutants_required", "pass_criterion"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^T-\\d{2}$" },
+          "status": { "type": "string", "enum": ["active", "phase0_deferred", "retired"] },
+          "defined_by": { "type": "string", "minLength": 1 },
+          "tier": { "type": "string", "enum": ["pr", "staging-release", "production-cron", "nightly", "manual", "retired"] },
+          "stage": { "type": "string", "enum": ["stage0", "stage1", "stage2", "stage3", "phase0", "retired"] },
+          "owner": { "type": "string", "minLength": 1 },
+          "command": { "type": ["string", "null"] },
+          "test_path": { "type": ["string", "null"] },
+          "mutants_required": { "type": "boolean" },
+          "pass_criterion": { "type": "string", "minLength": 5 },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "engineering_rules": {
+      "type": "array",
+      "minItems": 40,
+      "items": {
+        "type": "object",
+        "required": ["id", "family", "status", "stage", "enforced_by", "source_file"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^(SIG|SEC|SUP|DATA|EDGE|CMS|MAIL|OPS|TEST|AGT|STY)-\\d{2}$" },
+          "family": { "type": "string", "enum": ["SIG", "SEC", "SUP", "DATA", "EDGE", "CMS", "MAIL", "OPS", "TEST", "AGT", "STY"] },
+          "status": { "type": "string", "enum": ["active", "phase0_deferred", "retired"] },
+          "stage": { "type": "string", "enum": ["stage0", "stage1", "stage2", "stage3", "phase0", "retired"] },
+          "enforced_by": { "type": "string", "minLength": 3 },
+          "source_file": { "type": "string", "minLength": 3 }
+        }
+      }
+    }
+  }
+}

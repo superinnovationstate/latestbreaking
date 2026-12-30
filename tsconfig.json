@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/signing/canonical.ts",
+    "packages/*/tests/**/*.ts",
+    "edge/worker/tests/**/*.ts",
+    "scripts/**/*.ts",
+    "tests/**/*.ts",
+    "gates/mutants/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "audit-2026-12-05",
+    "archive",
+    "packages/calculators/src/client/**/*.ts",
+    "packages/ad-boot/src/**/*.ts"
+  ]
+}

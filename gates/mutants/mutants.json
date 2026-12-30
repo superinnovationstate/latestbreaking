@@ -1,0 +1,5387 @@
+{
+  "$comment": "Mutants for gates/mutants/run-mutants.ts (TEST-02). If one survives, strengthen the test. Never delete or soften a mutant to make the run green.",
+  "schema_version": 1,
+  "mutants": [
+    {
+      "id": "M-T02-01",
+      "gate": "T-02",
+      "breaks": "text reaches the page without HTML escaping",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "    .replaceAll(\"<\", \"&lt;\")",
+      "replace": "    .replaceAll(\"<\", \"<\")",
+      "tests": [
+        "tests/gates/t02.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T02-02",
+      "gate": "T-02",
+      "breaks": "attribute quotes are not escaped",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": ".replaceAll('\"', \"&quot;\")",
+      "replace": ".replaceAll('\"', '\"')",
+      "tests": [
+        "tests/gates/t02.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T02-03",
+      "gate": "T-02",
+      "breaks": "internal links may leave the site",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "if (!INTERNAL_HREF_RE.test(link.href))",
+      "replace": "if (false)",
+      "tests": [
+        "tests/gates/t02.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T02-04",
+      "gate": "T-02",
+      "breaks": "a second module calls createHash",
+      "file": "packages/contracts/src/controlPlane.ts",
+      "find": "const MAX_SEQUENCE = 9_999_999_999;",
+      "replace": "const MAX_SEQUENCE = 9_999_999_999;\nexport const digest = (c: { createHash(a: string): unknown }): unknown => c.createHash(\"sha256\");",
+      "tests": [
+        "tests/gates/t02.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T04-01",
+      "gate": "T-04",
+      "breaks": "cloud metadata addresses are allowed",
+      "file": "packages/contracts/src/safeFetch.ts",
+      "find": "if (a === 169 && b === 254) return true;",
+      "replace": "if (a === 169 && b === 253) return true;",
+      "tests": [
+        "tests/gates/t04.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T04-02",
+      "gate": "T-04",
+      "breaks": "compressed bodies are accepted",
+      "file": "packages/contracts/src/safeFetch.ts",
+      "find": "if (encoding !== \"\" && encoding !== \"identity\" && !zipped)",
+      "replace": "if (encoding === \"never\")",
+      "tests": [
+        "tests/gates/t04.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T04-03",
+      "gate": "T-04",
+      "breaks": "the checked DNS answer is not pinned",
+      "file": "packages/contracts/src/safeFetch.ts",
+      "find": "      connect: {\n        lookup: (_host, _opts, cb) => {\n          cb(null, [{ address: pinned.address, family: pinned.family }]);\n        },\n      },",
+      "replace": "      connect: {},",
+      "tests": [
+        "tests/gates/t04.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T04-04",
+      "gate": "T-04",
+      "breaks": "requests have no deadline",
+      "file": "packages/contracts/src/safeFetch.ts",
+      "find": "signal: AbortSignal.timeout(timeoutMs),",
+      "replace": "signal: AbortSignal.timeout(600_000),",
+      "tests": [
+        "tests/gates/t04.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T04-05",
+      "gate": "T-04",
+      "breaks": "any host is allowed",
+      "file": "packages/contracts/src/safeFetch.ts",
+      "find": "if (!allowedSet.has(hostname))",
+      "replace": "if (false)",
+      "tests": [
+        "tests/gates/t04.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T04-06",
+      "gate": "T-04",
+      "breaks": "redirects are unlimited",
+      "file": "packages/contracts/src/safeFetch.ts",
+      "find": "if (redirectCount > (options.jsonBody === undefined ? maxRedirects : 0))",
+      "replace": "if (false)",
+      "tests": [
+        "tests/gates/t04.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T25-01",
+      "gate": "T-25",
+      "breaks": "impersonation titles are allowed",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": ".some((t) => FORBIDDEN_IMPERSONATION_RE.test(t))",
+      "replace": ".some((t) => t === \"never\")",
+      "tests": [
+        "tests/gates/t25.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T25-02",
+      "gate": "T-25",
+      "breaks": "an agency may appear to own a tool",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "if (titles.some((t) => AGENCY_OWNED_TOOL_RE.test(t)))",
+      "replace": "if (false)",
+      "tests": [
+        "tests/gates/t25.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T25-03",
+      "gate": "T-25",
+      "breaks": "source hosts are not checked against the agency",
+      "file": "packages/contracts/src/sourceRef.ts",
+      "find": "} else if (!allowed.includes(host)) {",
+      "replace": "} else if (false) {",
+      "tests": [
+        "tests/gates/t25.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T25-04",
+      "gate": "T-25",
+      "breaks": "the disclaimer is dropped",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "    disclaimerHtml,\n",
+      "replace": "",
+      "tests": [
+        "tests/gates/t25.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T25-05",
+      "gate": "T-25",
+      "breaks": "an unreviewed page claims a review",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "return \"Written with AI from official records and checked against them by automated tests. No person has reviewed this page.\";",
+      "replace": "return \"Drafted with AI assistance from official records; reviewed and approved by our editors.\";",
+      "tests": [
+        "tests/gates/t25.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T25-06",
+      "gate": "T-25",
+      "breaks": "an author may review their own page",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "if (page.attribution.kind === \"named\" && page.attribution.authorId === page.attribution.reviewerId)",
+      "replace": "if (false)",
+      "tests": [
+        "tests/gates/t25.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T25-07",
+      "gate": "T-25",
+      "breaks": "thin pages can carry ads",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "if (verification.status === \"verified\" && missingPrerequisites.length > 0)",
+      "replace": "if (false)",
+      "tests": [
+        "tests/gates/t25.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T25-08",
+      "gate": "T-25",
+      "breaks": "the 600-word minimum is gone",
+      "file": "packages/compiler/src/addedValue.ts",
+      "find": "if (words < MIN_ANALYSIS_WORDS)",
+      "replace": "if (words < 0)",
+      "tests": [
+        "tests/gates/t25.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T32-01",
+      "gate": "T-32",
+      "breaks": "pages are marked as not free",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "isAccessibleForFree: true",
+      "replace": "isAccessibleForFree: false",
+      "tests": [
+        "tests/gates/t32.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T32-02",
+      "gate": "T-32",
+      "breaks": "the static reference table loses a row",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "rows: page.calculator.fallbackRows,",
+      "replace": "rows: page.calculator.fallbackRows.slice(1),",
+      "tests": [
+        "tests/gates/t32.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T34-01",
+      "gate": "T-34",
+      "breaks": "the mobile ad may follow the first paragraph",
+      "file": "packages/compiler/src/addedValue.ts",
+      "find": "export const MIN_PARAGRAPHS_BEFORE_MOBILE_AD = 3;",
+      "replace": "export const MIN_PARAGRAPHS_BEFORE_MOBILE_AD = 1;",
+      "tests": [
+        "tests/gates/t34.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T34-02",
+      "gate": "T-34",
+      "breaks": "the 640px rule for the mobile ad is ignored",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "const MOBILE_AD_MIN_OFFSET_PX = 640;",
+      "replace": "const MOBILE_AD_MIN_OFFSET_PX = 0;",
+      "tests": [
+        "tests/gates/t34.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T34-03",
+      "gate": "T-34",
+      "breaks": "the rail unit shows on short screens",
+      "file": "packages/contracts/src/adMarkup.ts",
+      "find": "\"(min-width:1024px) and (min-height:720px)\"",
+      "replace": "\"(min-width:1024px)\"",
+      "tests": [
+        "tests/gates/t34.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T34-04",
+      "gate": "T-34",
+      "breaks": "the ad loses its 48px of clear space",
+      "file": "packages/contracts/src/adMarkup.ts",
+      "find": "margin:48px 0;",
+      "replace": "margin:8px 0;",
+      "tests": [
+        "tests/gates/t34.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T34-05",
+      "gate": "T-34",
+      "breaks": "hidden units are not display:none by default",
+      "file": "packages/contracts/src/adMarkup.ts",
+      "find": "`${slot}{display:none;}`,",
+      "replace": "`${slot}{visibility:hidden;}`,",
+      "tests": [
+        "tests/gates/t34.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T34-06",
+      "gate": "T-34",
+      "breaks": "the breakpoint is never locked",
+      "file": "packages/ad-boot/src/ad-boot.ts",
+      "find": "document.documentElement.setAttribute(\"data-apx-bp\", desktop ? (tall ? \"desktop\" : \"desktop_short\") : \"mobile\");",
+      "replace": "void [desktop, tall];",
+      "tests": [
+        "tests/gates/t34.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T34-07",
+      "gate": "T-34",
+      "breaks": "the label is singular",
+      "file": "packages/contracts/src/adMarkup.ts",
+      "find": "\">Advertisements</div>`,",
+      "replace": "\">Advertisement</div>`,",
+      "tests": [
+        "tests/gates/t34.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T35-01",
+      "gate": "T-35",
+      "breaks": "a publisher ID in page content is not caught",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "if (/ca-pub-/i.test(html))",
+      "replace": "if (false)",
+      "tests": [
+        "tests/gates/t35.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T35-02",
+      "gate": "T-35",
+      "breaks": "staging gets an ads.txt record",
+      "file": "edge/worker/src/index.ts",
+      "find": "publisherId && VALID_PUBLISHER_ID_RE.test(publisherId)\n      ? `google.com, ${publisherId.replace(/^ca-/, \"\")}, DIRECT",
+      "replace": "true\n      ? `google.com, ${(publisherId ?? \"ca-pub-0000000000000000\").replace(/^ca-/, \"\")}, DIRECT",
+      "tests": [
+        "tests/gates/t35.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T36-01",
+      "gate": "T-36",
+      "breaks": "one push for all units",
+      "file": "packages/ad-boot/src/ad-boot.ts",
+      "find": "for (let i = 0; i < units.length; i++) queue.push({});",
+      "replace": "queue.push({});",
+      "tests": [
+        "tests/gates/t36.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T36-02",
+      "gate": "T-36",
+      "breaks": "ads are requested before the curtain opens",
+      "file": "packages/ad-boot/src/ad-boot.ts",
+      "find": "waitForLcpCurtain(requestAds);",
+      "replace": "requestAds();",
+      "tests": [
+        "tests/gates/t36.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T36-03",
+      "gate": "T-36",
+      "breaks": "the script may run twice",
+      "file": "packages/ad-boot/src/ad-boot.ts",
+      "find": "if (!window.__lbAdBootRan) {",
+      "replace": "if (true) {",
+      "tests": [
+        "tests/gates/t36.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T36-04",
+      "gate": "T-36",
+      "breaks": "the 1,100 ms cap is gone",
+      "file": "packages/ad-boot/src/ad-boot.ts",
+      "find": "if (now - startedAt >= CURTAIN_CAP_MS) openOnce();\n    else ",
+      "replace": "",
+      "tests": [
+        "tests/gates/t36.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T36-05",
+      "gate": "T-36",
+      "breaks": "non-US visitors request ads",
+      "file": "packages/ad-boot/src/ad-boot.ts",
+      "find": "if (!isOutsideUs()) {",
+      "replace": "if (true) {",
+      "tests": [
+        "tests/gates/t36.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T36-06",
+      "gate": "T-36",
+      "breaks": "ads are requested with no visible unit",
+      "file": "packages/ad-boot/src/ad-boot.ts",
+      "find": "if (!units.some((u) => u.offsetWidth > 0)) return;",
+      "replace": "",
+      "tests": [
+        "tests/gates/t36.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T36-07",
+      "gate": "T-36",
+      "breaks": "the rail collapses when unfilled",
+      "file": "packages/contracts/src/adMarkup.ts",
+      "find": "if (spec.position === \"below_fold_inline\") {",
+      "replace": "if (spec.position) {",
+      "tests": [
+        "tests/gates/t36.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T41-01",
+      "gate": "T-41",
+      "breaks": "a stale revision keeps its ads",
+      "file": "packages/signing/src/verify.ts",
+      "find": "if (params.expectedRevisionHash !== undefined && !sameHex(computed, params.expectedRevisionHash))",
+      "replace": "if (false)",
+      "tests": [
+        "tests/gates/t41.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T53-01",
+      "gate": "T-53",
+      "breaks": "changed page bytes keep their ads",
+      "file": "packages/signing/src/verify.ts",
+      "find": "if (!sameHex(computed, env.compositeHashSha256))",
+      "replace": "if (false)",
+      "tests": [
+        "tests/gates/t53.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T53-02",
+      "gate": "T-53",
+      "breaks": "calculator files are left out of the page hash",
+      "file": "packages/signing/canonical.ts",
+      "find": "    updateLengthPrefixed(hash, asset.sha256.toLowerCase());\n",
+      "replace": "",
+      "tests": [
+        "tests/gates/t53.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T53-03",
+      "gate": "T-53",
+      "breaks": "ads can be emitted without the verifier",
+      "file": "packages/compiler/src/adEmitter.ts",
+      "find": "  assertMintedSignature(verified);\n",
+      "replace": "",
+      "tests": [
+        "tests/gates/t53.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T53-04",
+      "gate": "T-53",
+      "breaks": "extra bytes inside a marker pass",
+      "file": "packages/contracts/src/adMarkup.ts",
+      "find": "if (region.regionHtml !== renderAdMarkerRegion(",
+      "replace": "if (false && region.regionHtml !== renderAdMarkerRegion(",
+      "tests": [
+        "tests/gates/t53.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T53-05",
+      "gate": "T-53",
+      "breaks": "missing or repeated regions pass",
+      "file": "packages/contracts/src/adMarkup.ts",
+      "find": "if (params.regions.length !== params.slotPlan.length)",
+      "replace": "if (false)",
+      "tests": [
+        "tests/gates/t53.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T53-06",
+      "gate": "T-53",
+      "breaks": "ad code outside the markers passes",
+      "file": "packages/compiler/src/adEmitter.ts",
+      "find": "if (/<!--ad:|adsbygoogle|googlesyndication|data-ad-|__LB_EDGE_/.test(htmlOutsideMarkers))",
+      "replace": "if (false)",
+      "tests": [
+        "tests/gates/t53.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T53-07",
+      "gate": "T-53",
+      "breaks": "nested markers are accepted",
+      "file": "packages/contracts/src/adMarkup.ts",
+      "find": "if (nestedBegin !== -1 && nestedBegin < closeIdx)",
+      "replace": "if (false)",
+      "tests": [
+        "tests/gates/t53.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T53-08",
+      "gate": "T-53",
+      "breaks": "the ad loader may come from any path",
+      "file": "packages/contracts/src/adMarkup.ts",
+      "find": "if (boot && (!VALID_BOOT_PATH_RE.test(boot.publicPath) || !VALID_SRI_RE.test(boot.sriSha384)))",
+      "replace": "if (false)",
+      "tests": [
+        "tests/gates/t53.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T53-09",
+      "gate": "T-53",
+      "breaks": "Fact Sheets can carry ads",
+      "file": "packages/signing/src/verify.ts",
+      "find": "  if (plane !== \"utility_reference\" && plane !== \"editorial_dispatch\") {\n    throw",
+      "replace": "  if (plane === \"fact_sheet\") return { plane: \"editorial_dispatch\", cohort: \"news\", channel: \"step0_news\" };\n  if (plane !== \"utility_reference\" && plane !== \"editorial_dispatch\") {\n    throw",
+      "tests": [
+        "tests/gates/t53.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T55-01",
+      "gate": "T-55",
+      "breaks": "digits pass the prose quarantine",
+      "file": "packages/contracts/src/proseLinter.ts",
+      "find": "if (DIGIT_RE.test(text)) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/gates/t55.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T55-02",
+      "gate": "T-55",
+      "breaks": "raw URLs pass the prose quarantine",
+      "file": "packages/contracts/src/proseLinter.ts",
+      "find": "for (const m of text.matchAll(RAW_URL_RE)) {",
+      "replace": "for (const m of [] as RegExpMatchArray[]) {",
+      "tests": [
+        "tests/gates/t55.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T55-03",
+      "gate": "T-55",
+      "breaks": "change verbs pass the prose quarantine",
+      "file": "packages/contracts/src/proseLinter.ts",
+      "find": "for (const m of text.matchAll(MAGNITUDE_VERB_RE)) {",
+      "replace": "for (const m of [] as RegExpMatchArray[]) {",
+      "tests": [
+        "tests/gates/t55.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T58-01",
+      "gate": "T-58",
+      "breaks": "ad density is never enforced",
+      "file": "packages/compiler/src/adEmitter.ts",
+      "find": "if (!(density.mobileRatio <= MAX_MOBILE_AD_DENSITY) || !(density.desktopRatio <= MAX_DESKTOP_AD_DENSITY))",
+      "replace": "if (false)",
+      "tests": [
+        "tests/gates/t58.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T58-02",
+      "gate": "T-58",
+      "breaks": "the ad label is not counted",
+      "file": "packages/compiler/src/adEmitter.ts",
+      "find": "export const AD_LABEL_HEIGHT_PX = 24;",
+      "replace": "export const AD_LABEL_HEIGHT_PX = 0;",
+      "tests": [
+        "tests/gates/t58.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T58-03",
+      "gate": "T-58",
+      "breaks": "the desktop limit is raised to 40%",
+      "file": "packages/compiler/src/adEmitter.ts",
+      "find": "export const MAX_DESKTOP_AD_DENSITY = 0.25;",
+      "replace": "export const MAX_DESKTOP_AD_DENSITY = 0.4;",
+      "tests": [
+        "tests/gates/t58.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T59-01",
+      "gate": "T-59",
+      "breaks": "the 10-minute delay is not enforced on records",
+      "file": "packages/signing/src/controlRecord.ts",
+      "find": "if (notBeforeMs - signedAtMs < minDelayMs) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/gates/t59.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T59-02",
+      "gate": "T-59",
+      "breaks": "replayed records are accepted",
+      "file": "packages/signing/src/controlRecord.ts",
+      "find": "if (!Number.isInteger(rec.sequence) || rec.sequence !== params.lastAppliedSequence + 1)",
+      "replace": "if (false)",
+      "tests": [
+        "tests/gates/t59.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T59-03",
+      "gate": "T-59",
+      "breaks": "the edge trusts the record's own risk label",
+      "file": "packages/contracts/src/controlPlane.ts",
+      "find": "const increases = truncated ? record.riskDirection === \"risk_increasing\" : params.increasesRisk(state, record.payload);",
+      "replace": "const increases = record.riskDirection === \"risk_increasing\";",
+      "tests": [
+        "tests/gates/t59.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T59-04",
+      "gate": "T-59",
+      "breaks": "a pending record outside the window is ignored",
+      "file": "packages/contracts/src/controlPlane.ts",
+      "find": "    } else if (truncated) {\n      return null;\n    }",
+      "replace": "    }",
+      "tests": [
+        "tests/gates/t59.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T59-05",
+      "gate": "T-59",
+      "breaks": "new keys work at once",
+      "file": "packages/signing/src/keyRegistry.ts",
+      "find": "if (notBefore - added < RISK_INCREASING_MIN_DELAY_SECONDS * 1000) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/gates/t59.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T59-06",
+      "gate": "T-59",
+      "breaks": "an old key registry can come back",
+      "file": "packages/signing/src/keyRegistry.ts",
+      "find": "if (!Number.isInteger(doc.sequence) || doc.sequence < Math.max(1, params.minimumSequence)) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/gates/t59.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T59-07",
+      "gate": "T-59",
+      "breaks": "the registry signature is not checked",
+      "file": "packages/signing/src/keyRegistry.ts",
+      "find": "if (authenticity.kind === \"failed\") return reject(authenticity.detail);",
+      "replace": "",
+      "tests": [
+        "tests/gates/t59.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T59-08",
+      "gate": "T-59",
+      "breaks": "bringing back a removed page counts as safe",
+      "file": "packages/contracts/src/controlPlane.ts",
+      "find": "return Object.keys(current.tombstones).some((p) => !Object.hasOwn(next.tombstones, p));",
+      "replace": "return false;",
+      "tests": [
+        "tests/gates/t59.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T60-01",
+      "gate": "T-60",
+      "breaks": "Global Privacy Control is ignored at the edge",
+      "file": "edge/worker/src/privacy.ts",
+      "find": "if (gpc === \"1\") return true;",
+      "replace": "",
+      "tests": [
+        "tests/gates/t60.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T60-02",
+      "gate": "T-60",
+      "breaks": "Global Privacy Control is ignored in the browser",
+      "file": "packages/ad-boot/src/ad-boot.ts",
+      "find": "return navigator.globalPrivacyControl === true || ",
+      "replace": "return ",
+      "tests": [
+        "tests/gates/t60.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T60-03",
+      "gate": "T-60",
+      "breaks": "another site can cancel an opt-out",
+      "file": "edge/worker/src/privacy.ts",
+      "find": "if (clearOptOut && !isSameOriginRequest(request, canonicalOrigin)) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/gates/t60.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T60-04",
+      "gate": "T-60",
+      "breaks": "the opt-out cookie is hidden from ad-boot",
+      "file": "edge/worker/src/privacy.ts",
+      "find": "\"lb_rdp=1; Path=/; Secure; SameSite=Lax; Max-Age=31536000\"",
+      "replace": "\"lb_rdp=1; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=31536000\"",
+      "tests": [
+        "tests/gates/t60.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T61-01",
+      "gate": "T-61",
+      "breaks": "a page may link to the other cohort",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "if (block.kind === \"link_list\" && otherCohort && block.items.some((i) => i.href.startsWith(otherCohort)))",
+      "replace": "if (false)",
+      "tests": [
+        "tests/gates/t61.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T61-02",
+      "gate": "T-61",
+      "breaks": "the cohort order never alternates",
+      "file": "packages/contracts/src/cohortPath.ts",
+      "find": "return Math.floor(ms / 86_400_000) % 2 === 0 ? \"utility_first\" : \"news_first\";",
+      "replace": "return \"utility_first\";",
+      "tests": [
+        "tests/gates/t61.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T61-03",
+      "gate": "T-61",
+      "breaks": "one directory entry is missing",
+      "file": "packages/compiler/src/content/wave1Catalog.ts",
+      "find": "items: calculatorLinks(topic.slugs) }",
+      "replace": "items: calculatorLinks(topic.slugs.slice(1)) }",
+      "tests": [
+        "tests/gates/t61.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T61-04",
+      "gate": "T-61",
+      "breaks": "the calculator frame may touch its parent",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "sandbox=\"allow-scripts\" loading",
+      "replace": "sandbox=\"allow-scripts allow-same-origin\" loading",
+      "tests": [
+        "tests/gates/t61.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T61-05",
+      "gate": "T-61",
+      "breaks": "a calculator talks to its parent",
+      "file": "packages/calculators/src/client/dom.ts",
+      "find": "  root.replaceChildren(",
+      "replace": "  window.parent.postMessage(\"ready\", \"*\");\n  root.replaceChildren(",
+      "tests": [
+        "tests/gates/t61.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-01",
+      "gate": "T-62",
+      "breaks": "signature bytes are not checked",
+      "file": "packages/signing/src/verify.ts",
+      "find": "if (sig.byteLength !== 64 || !crypto.verify(null, message, crypto.createPublicKey(key.publicKey), sig)) {",
+      "replace": "if (sig.byteLength !== 64) {",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-02",
+      "gate": "T-62",
+      "breaks": "revoked keys keep working",
+      "file": "packages/signing/src/verify.ts",
+      "find": "if (key.revokedAt !== null && now >= Date.parse(key.revokedAt)) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-03",
+      "gate": "T-62",
+      "breaks": "a key can sign before it is active",
+      "file": "packages/signing/src/verify.ts",
+      "find": "if (now < notBefore || signedAt < notBefore) {",
+      "replace": "if (now < notBefore) {",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-04",
+      "gate": "T-62",
+      "breaks": "signatures dated in the future pass",
+      "file": "packages/signing/src/verify.ts",
+      "find": "if (signedAt > now) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-05",
+      "gate": "T-62",
+      "breaks": "touch without PIN is enough",
+      "file": "packages/signing/src/sshsig.ts",
+      "find": "if (!parsed.userVerification) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-06",
+      "gate": "T-62",
+      "breaks": "touch is not required",
+      "file": "packages/signing/src/sshsig.ts",
+      "find": "if (!parsed.userPresence) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-07",
+      "gate": "T-62",
+      "breaks": "OpenSSH's verdict is ignored",
+      "file": "packages/signing/src/sshsig.ts",
+      "find": "return verified ? { kind: \"ok\" } :",
+      "replace": "return true ? { kind: \"ok\" } :",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-08",
+      "gate": "T-62",
+      "breaks": "any registry object is trusted",
+      "file": "packages/signing/src/verify.ts",
+      "find": "if (!registry || !isVerifiedKeyRegistry(registry)) {",
+      "replace": "if (!registry) {",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-09",
+      "gate": "T-62",
+      "breaks": "a signature can move to another page",
+      "file": "packages/signing/src/verify.ts",
+      "find": "if (env.urlPath !== params.urlPath) throw",
+      "replace": "if (false) throw",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-10",
+      "gate": "T-62",
+      "breaks": "a missing sensitiveEvent counts as none",
+      "file": "packages/signing/src/verify.ts",
+      "find": "if (params.sensitiveEvent === undefined) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-11",
+      "gate": "T-62",
+      "breaks": "the reviewer is not part of the signed message",
+      "file": "packages/signing/canonical.ts",
+      "find": "      reviewerId: fields.reviewerId,\n",
+      "replace": "",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-12",
+      "gate": "T-62",
+      "breaks": "one person may be author and reviewer",
+      "file": "packages/signing/src/verify.ts",
+      "find": "if (sameId(attribution.authorId, attribution.reviewerId) || sameId(attribution.authorName, attribution.reviewerName)) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-13",
+      "gate": "T-62",
+      "breaks": "the byline may differ from the signature",
+      "file": "packages/signing/src/verify.ts",
+      "find": "if (env.authorId !== attribution.authorId || env.reviewerId !== attribution.reviewerId) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-14",
+      "gate": "T-62",
+      "breaks": "a key may sign for another editor",
+      "file": "packages/signing/src/verify.ts",
+      "find": "if (key.editorId !== env.editorId) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T63-01",
+      "gate": "T-63",
+      "breaks": "takedowns are ignored",
+      "file": "edge/worker/src/index.ts",
+      "find": "if (removed.includes(pathname)) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/gates/t63.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-01",
+      "gate": "EDGE",
+      "breaks": "visitors outside the US get ads",
+      "file": "edge/worker/src/index.ts",
+      "find": "return country === \"US\" && VALID",
+      "replace": "return VALID",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-02",
+      "gate": "EDGE",
+      "breaks": "the kill-switch is ignored",
+      "file": "edge/worker/src/index.ts",
+      "find": "if (kill.globalKilled || kill.killedPaths.includes(pathname)) return",
+      "replace": "if (false) return",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-03",
+      "gate": "EDGE",
+      "breaks": "unsigned pages get ads",
+      "file": "edge/worker/src/index.ts",
+      "find": "if (!page || page.monetization !== \"signed_ads\") return",
+      "replace": "if (!page) return",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-04",
+      "gate": "EDGE",
+      "breaks": "R2 bytes are not compared with the manifest",
+      "file": "edge/worker/src/index.ts",
+      "find": "if (page.htmlSha256 !== (await sha256Hex(htmlBytes))) {",
+      "replace": "if (false) {",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-05",
+      "gate": "EDGE",
+      "breaks": "an unreadable takedown list is treated as empty",
+      "file": "edge/worker/src/killSwitch.ts",
+      "find": "return lastGoodTombstones ?? state;",
+      "replace": "return lastGoodTombstones ?? { kind: \"in_force\", payload: { tombstones: {} }, signedPayloads: [] };",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-06",
+      "gate": "EDGE",
+      "breaks": "a tampered calculator frame is served",
+      "file": "edge/worker/src/index.ts",
+      "find": "if (signed.length > 0 && !signed.some((m) => m.calculatorFrames[slug] === hash)) {",
+      "replace": "if (false) {",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-07",
+      "gate": "EDGE",
+      "breaks": "a new calculator frame is refused during the delay",
+      "file": "edge/worker/src/index.ts",
+      "find": "const signed = manifest.kind === \"in_force\" ? manifest.signedPayloads : [];",
+      "replace": "const signed = manifest.kind === \"in_force\" ? [manifest.payload] : [];",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-08",
+      "gate": "EDGE",
+      "breaks": "internal object names are public",
+      "file": "edge/worker/src/index.ts",
+      "find": "if (NON_PUBLIC_PATH_RE.test(pathname))",
+      "replace": "if (false)",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-09",
+      "gate": "EDGE",
+      "breaks": "the news-first copy is never served",
+      "file": "edge/worker/src/index.ts",
+      "find": "cohortOrderForDay(dayInAdsenseTzOf(now)) === \"news_first\"",
+      "replace": "false",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-10",
+      "gate": "EDGE",
+      "breaks": "control record signatures are not checked",
+      "file": "edge/worker/src/killSwitch.ts",
+      "find": "if (!(await crypto.subtle.verify(\"Ed25519\", verifyKey, base64ToBytes(record[\"signatureBase64\"]), message))) {",
+      "replace": "if (false) {",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-11",
+      "gate": "EDGE",
+      "breaks": "a deleted newest record rolls the state back",
+      "file": "edge/worker/src/killSwitch.ts",
+      "find": "if (newest < (highestSeen.get(kind.prefix) ?? 0)) throw",
+      "replace": "if (false) throw",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-12",
+      "gate": "EDGE",
+      "breaks": "gaps in the record sequence pass",
+      "file": "edge/worker/src/killSwitch.ts",
+      "find": "if (newestFirst.some((e, i) => i > 0 && e.sequence !== newestFirst[i - 1]!.sequence - 1)) {",
+      "replace": "if (false) {",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-13",
+      "gate": "EDGE",
+      "breaks": "the CI key can sign kill-sheets",
+      "file": "edge/worker/src/killSwitch.ts",
+      "find": "cachedControlState(env, KILL_SHEET, env.OWNER_ROOT_PUBLIC_KEY_PEM, nowMs)",
+      "replace": "cachedControlState(env, KILL_SHEET, env.MANIFEST_PUBLIC_KEY_PEM, nowMs)",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-14",
+      "gate": "EDGE",
+      "breaks": "takedowns lapse during an outage",
+      "file": "edge/worker/src/killSwitch.ts",
+      "find": "return lastGoodTombstones ?? state;",
+      "replace": "return state;",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-15",
+      "gate": "EDGE",
+      "breaks": "stored ad markup is stamped without a template check",
+      "file": "edge/worker/src/markerTransform.ts",
+      "find": "if (mismatch) return refuse(mismatch);",
+      "replace": "",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-16",
+      "gate": "EDGE",
+      "breaks": "a malformed slot ID is served",
+      "file": "edge/worker/src/markerTransform.ts",
+      "find": "if (!slotId || !NUMERIC_AD_SLOT_ID_RE.test(slotId)) return",
+      "replace": "if (!slotId) return",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-17",
+      "gate": "EDGE",
+      "breaks": "the ad policy blocks Google's frames",
+      "file": "edge/worker/src/headers.ts",
+      "find": "    \"object-src 'none'\",\n    `script-src 'nonce-",
+      "replace": "    \"frame-src 'self'\",\n    \"object-src 'none'\",\n    `script-src 'nonce-",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-18",
+      "gate": "EDGE",
+      "breaks": "every response reuses one nonce",
+      "file": "edge/worker/src/headers.ts",
+      "find": "crypto.getRandomValues(bytes);",
+      "replace": "",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-19",
+      "gate": "EDGE",
+      "breaks": "bots count as pageviews",
+      "file": "edge/worker/src/logpush.ts",
+      "find": "return EXCLUDED_UA_SUBSTRINGS.some((s) => ua.includes(s));",
+      "replace": "return false;",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-20",
+      "gate": "EDGE",
+      "breaks": "prefetches count as pageviews",
+      "file": "edge/worker/src/logpush.ts",
+      "find": "if (EXCLUDED_SEC_PURPOSE.some((token) => purpose.includes(token))) return true;",
+      "replace": "",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-21",
+      "gate": "EDGE",
+      "breaks": "query strings reach the log",
+      "file": "edge/worker/src/logpush.ts",
+      "find": "path: pathname,",
+      "replace": "path: pathname + new URL(request.url).search,",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-22",
+      "gate": "EDGE",
+      "breaks": "pages with ads are cacheable",
+      "file": "edge/worker/src/index.ts",
+      "find": "headers.set(\"Cache-Control\", \"private, no-cache, no-transform\");",
+      "replace": "headers.set(\"Cache-Control\", \"public, max-age=60, no-transform\");",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STEP0-01",
+      "gate": "STEP0",
+      "breaks": "the first look's decision can be overturned",
+      "file": "packages/step0-gate/src/index.ts",
+      "find": "for (const lookDay of STEP0_INTERIM_LOOK_DAYS) {",
+      "replace": "for (const lookDay of STEP0_INTERIM_LOOK_DAYS.filter((d) => d === settled.length)) {",
+      "tests": [
+        "packages/step0-gate/tests/step0-gate.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STEP0-02",
+      "gate": "STEP0",
+      "breaks": "the 72-hour lag is skipped",
+      "file": "packages/step0-gate/src/index.ts",
+      "find": "export const STEP0_IVT_LAG_DAYS = 3;",
+      "replace": "export const STEP0_IVT_LAG_DAYS = 0;",
+      "tests": [
+        "packages/step0-gate/tests/step0-gate.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STEP0-03",
+      "gate": "STEP0",
+      "breaks": "the eight-week minimum is gone",
+      "file": "packages/step0-gate/src/index.ts",
+      "find": "export const STEP0_MIN_QUALIFYING_WEEKS = 8;",
+      "replace": "export const STEP0_MIN_QUALIFYING_WEEKS = 0;",
+      "tests": [
+        "packages/step0-gate/tests/step0-gate.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STEP0-04",
+      "gate": "STEP0",
+      "breaks": "the final P(>= 3.5) hurdle drops to 0.5",
+      "file": "packages/step0-gate/src/index.ts",
+      "find": "export const STEP0_FINAL_PASS_P35 = 0.95;",
+      "replace": "export const STEP0_FINAL_PASS_P35 = 0.5;",
+      "tests": [
+        "packages/step0-gate/tests/step0-gate.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STEP0-05",
+      "gate": "STEP0",
+      "breaks": "incident days never extend the window",
+      "file": "packages/step0-gate/src/index.ts",
+      "find": "export const STEP0_INCIDENT_EXTENSION_TRIGGER_DAYS = 21;",
+      "replace": "export const STEP0_INCIDENT_EXTENSION_TRIGGER_DAYS = 999;",
+      "tests": [
+        "packages/step0-gate/tests/step0-gate.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STEP0-06",
+      "gate": "STEP0",
+      "breaks": "incident days stay in the figures",
+      "file": "packages/step0-gate/src/index.ts",
+      "find": "return o.incidentDay\n",
+      "replace": "return o.incidentDay && o.usPageviews < 0\n",
+      "tests": [
+        "packages/step0-gate/tests/step0-gate.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STEP0-07",
+      "gate": "STEP0",
+      "breaks": "finalized earnings can add money",
+      "file": "packages/step0-gate/src/index.ts",
+      "find": "const multiplier = Math.min(1, m.finalizedTotalUsd / m.estimatedTotalUsd);",
+      "replace": "const multiplier = m.finalizedTotalUsd / m.estimatedTotalUsd;",
+      "tests": [
+        "packages/step0-gate/tests/step0-gate.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STEP0-08",
+      "gate": "STEP0",
+      "breaks": "thin traffic reads as a failure",
+      "file": "packages/step0-gate/src/index.ts",
+      "find": "      decision: \"NOT_MEASURED\",",
+      "replace": "      decision: \"FAIL\",\n      isInterim: false,",
+      "tests": [
+        "packages/step0-gate/tests/step0-gate.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STEP0-09",
+      "gate": "STEP0",
+      "breaks": "weeks without ads count",
+      "file": "packages/step0-gate/src/index.ts",
+      "find": " && adWeeks[w]! > 0)",
+      "replace": ")",
+      "tests": [
+        "packages/step0-gate/tests/step0-gate.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STEP0-10",
+      "gate": "STEP0",
+      "breaks": "the drift tolerance triples",
+      "file": "packages/step0-telemetry/src/adsenseReconciler.ts",
+      "find": "export const T61_MAX_RECONCILIATION_DRIFT_PCT = 1;",
+      "replace": "export const T61_MAX_RECONCILIATION_DRIFT_PCT = 3;",
+      "tests": [
+        "packages/step0-telemetry/tests/telemetry.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STEP0-11",
+      "gate": "STEP0",
+      "breaks": "a failed unit mapping is ignored",
+      "file": "packages/step0-telemetry/src/adsenseReconciler.ts",
+      "find": "if (!bijection.ok) incidentReasons.push(\"T-61 channel/unit bijection failed\");",
+      "replace": "",
+      "tests": [
+        "packages/step0-telemetry/tests/telemetry.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STEP0-12",
+      "gate": "STEP0",
+      "breaks": "days without logs count as zero traffic",
+      "file": "packages/step0-telemetry/src/adsenseReconciler.ts",
+      "find": "if (!logs) incidentReasons.push(\"no edge logs for this day\");",
+      "replace": "",
+      "tests": [
+        "packages/step0-telemetry/tests/telemetry.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STEP0-13",
+      "gate": "STEP0",
+      "breaks": "reports without a time zone are accepted",
+      "file": "packages/step0-telemetry/src/adsenseReconciler.ts",
+      "find": "if (report.reportingTimeZone !== \"GOOGLE_TIME_ZONE\") {",
+      "replace": "if (report.reportingTimeZone && report.reportingTimeZone !== \"GOOGLE_TIME_ZONE\") {",
+      "tests": [
+        "packages/step0-telemetry/tests/telemetry.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STEP0-14",
+      "gate": "STEP0",
+      "breaks": "malformed earnings are skipped",
+      "file": "packages/step0-telemetry/src/adsenseReconciler.ts",
+      "find": ".test(text)) throw new Error(`Malformed ESTIMATED_EARNINGS",
+      "replace": ".test(text)) return 0;\n  if (text === \"never\") throw new Error(`Malformed ESTIMATED_EARNINGS",
+      "tests": [
+        "packages/step0-telemetry/tests/telemetry.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STEP0-15",
+      "gate": "STEP0",
+      "breaks": "ineligible log lines are counted",
+      "file": "packages/step0-telemetry/src/logpushAggregator.ts",
+      "find": "if (!record.us_pv_eligible || ",
+      "replace": "if (",
+      "tests": [
+        "packages/step0-telemetry/tests/telemetry.spec.ts"
+      ]
+    },
+    {
+      "id": "M-MATH-01",
+      "gate": "MATH",
+      "breaks": "a 35% bracket edge is wrong",
+      "file": "packages/federal-math/data/irs.ts",
+      "find": "256_225, 384_350, INF]",
+      "replace": "256_225, 584_350, INF]",
+      "tests": [
+        "packages/federal-math/tests/official-totals.spec.ts"
+      ]
+    },
+    {
+      "id": "M-MATH-02",
+      "gate": "MATH",
+      "breaks": "the head-of-household 0% gains limit is wrong",
+      "file": "packages/federal-math/data/irs.ts",
+      "find": "head_of_household: { zeroMax: 66_200, fifteenMax: 579_600 }",
+      "replace": "head_of_household: { zeroMax: 99_999, fifteenMax: 579_600 }",
+      "tests": [
+        "packages/federal-math/tests/official-totals.spec.ts"
+      ]
+    },
+    {
+      "id": "M-MATH-03",
+      "gate": "MATH",
+      "breaks": "an IRMAA surcharge is wrong",
+      "file": "packages/federal-math/data/cms.ts",
+      "find": "partB: 324.6,",
+      "replace": "partB: 100,",
+      "tests": [
+        "packages/federal-math/tests/official-totals.spec.ts"
+      ]
+    },
+    {
+      "id": "M-MATH-04",
+      "gate": "MATH",
+      "breaks": "the joint EITC phase-out start is wrong",
+      "file": "packages/federal-math/data/irs.ts",
+      "find": "maxCredit: 4_427, phaseOutStart: 23_890, phaseOutStartJoint: 31_160",
+      "replace": "maxCredit: 4_427, phaseOutStart: 23_890, phaseOutStartJoint: 51_160",
+      "tests": [
+        "packages/federal-math/tests/official-totals.spec.ts"
+      ]
+    },
+    {
+      "id": "M-MATH-05",
+      "gate": "MATH",
+      "breaks": "a GS pay cell is wrong",
+      "file": "packages/federal-math/data/opm2026.ts",
+      "find": "[90_925, 93_956,",
+      "replace": "[90_937, 93_956,",
+      "tests": [
+        "packages/federal-math/tests/official-totals.spec.ts"
+      ]
+    },
+    {
+      "id": "M-MATH-06",
+      "gate": "MATH",
+      "breaks": "an RMD divisor is wrong",
+      "file": "packages/federal-math/data/irsRmd.ts",
+      "find": "90: 12.2,",
+      "replace": "90: 22.2,",
+      "tests": [
+        "packages/federal-math/tests/official-totals.spec.ts"
+      ]
+    },
+    {
+      "id": "M-MATH-07",
+      "gate": "MATH",
+      "breaks": "the Alaska poverty guideline is wrong",
+      "file": "packages/federal-math/data/hhsPoverty.ts",
+      "find": "alaska: { first: 19_950,",
+      "replace": "alaska: { first: 9_950,",
+      "tests": [
+        "packages/federal-math/tests/official-totals.spec.ts"
+      ]
+    },
+    {
+      "id": "M-MATH-08",
+      "gate": "MATH",
+      "breaks": "basic pay steps up a year early",
+      "file": "packages/federal-math/src/militaryBahBasePay.ts",
+      "find": "yearsOfService > over)",
+      "replace": "yearsOfService >= over)",
+      "tests": [
+        "packages/federal-math/tests/official-totals.spec.ts"
+      ]
+    },
+    {
+      "id": "M-MATH-09",
+      "gate": "MATH",
+      "breaks": "a VA fee rate is wrong",
+      "file": "packages/federal-math/data/vaFees.ts",
+      "find": "firstUse: { under5: 2.15, from5To10: 1.5,",
+      "replace": "firstUse: { under5: 2.15, from5To10: 1.75,",
+      "tests": [
+        "packages/federal-math/tests/official-totals.spec.ts"
+      ]
+    },
+    {
+      "id": "M-MATH-10",
+      "gate": "MATH",
+      "breaks": "the RAP rate rounds down",
+      "file": "packages/federal-math/src/studentLoanIdr.ts",
+      "find": "Math.ceil((adjustedGrossIncome - rap.lowIncomeCeiling)",
+      "replace": "Math.floor((adjustedGrossIncome - rap.lowIncomeCeiling)",
+      "tests": [
+        "packages/federal-math/tests/official-totals.spec.ts"
+      ]
+    },
+    {
+      "id": "M-MATH-11",
+      "gate": "MATH",
+      "breaks": "the 52-week bill formula is broken",
+      "file": "packages/federal-math/src/treasuryBills.ts",
+      "find": "(-t + disc)",
+      "replace": "(t + disc)",
+      "tests": [
+        "packages/federal-math/tests/official-totals.spec.ts"
+      ]
+    },
+    {
+      "id": "M-MATH-12",
+      "gate": "MATH",
+      "breaks": "the Medicare hospital coinsurance is last year's",
+      "file": "packages/federal-math/data/cms.ts",
+      "find": "inpatientDeductible: 1_776, coinsuranceDays61To90: 444,",
+      "replace": "inpatientDeductible: 1_776, coinsuranceDays61To90: 434,",
+      "tests": [
+        "packages/federal-math/tests/official-totals.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-01",
+      "gate": "PAGES",
+      "breaks": "a calculator reads the wrong field",
+      "file": "packages/calculators/src/definitions/medicare-part-a-b-d-costs.ts",
+      "find": "annualPartDRxCostsBeforeCap: num(v, \"partD\"),",
+      "replace": "annualPartDRxCostsBeforeCap: num(v, \"partB\"),",
+      "tests": [
+        "tests/unit/calculators.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-02",
+      "gate": "PAGES",
+      "breaks": "empty inputs count as zero",
+      "file": "packages/calculators/src/definitions/definition.ts",
+      "find": "const ok = value !== null && value >= min",
+      "replace": "const ok = (value ?? 0) >= min",
+      "tests": [
+        "tests/unit/calculators.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-03",
+      "gate": "PAGES",
+      "breaks": "prose states an outdated deduction",
+      "file": "packages/compiler/src/content/wave1Catalog.ts",
+      "find": "is $16,100 for Single and",
+      "replace": "is $15,750 for Single and",
+      "tests": [
+        "tests/unit/statutory-consistency.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-04",
+      "gate": "PAGES",
+      "breaks": "prose states a wrong rate",
+      "file": "packages/compiler/src/content/wave1Catalog.ts",
+      "find": "title: \"3.8% Net Investment Income Tax",
+      "replace": "title: \"3.9% Net Investment Income Tax",
+      "tests": [
+        "tests/unit/statutory-consistency.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-01",
+      "gate": "OPS",
+      "breaks": "a page kill lifts the global kill",
+      "file": "scripts/kill-ads.ts",
+      "find": "return next(current.globalKilled, [...current.killedPaths, assertSitePath(command.path)]);",
+      "replace": "return next(false, [...current.killedPaths, assertSitePath(command.path)]);",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-02",
+      "gate": "OPS",
+      "breaks": "a new kill forgets the earlier ones",
+      "file": "scripts/kill-ads.ts",
+      "find": "return next(current.globalKilled, [...current.killedPaths, assertSitePath(command.path)]);",
+      "replace": "return next(current.globalKilled, [assertSitePath(command.path)]);",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-03",
+      "gate": "OPS",
+      "breaks": "control records can be overwritten",
+      "file": "scripts/lib/controlHistory.ts",
+      "find": "{ encoding: \"utf8\", flag: \"wx\" }",
+      "replace": "{ encoding: \"utf8\", flag: \"w\" }",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-04",
+      "gate": "OPS",
+      "breaks": "a lift is signed with no delay",
+      "file": "scripts/lib/controlHistory.ts",
+      "find": "const raisesRisk = kind.increasesRisk(history.inForce, payload) || kind.increasesRisk(history.latest, payload);",
+      "replace": "const raisesRisk = false;",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-05",
+      "gate": "OPS",
+      "breaks": "an unfinished page can be signed",
+      "file": "scripts/sign-page.ts",
+      "find": "if (entry.missingPrerequisites.length > 0) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-06",
+      "gate": "OPS",
+      "breaks": "an unregistered reviewer is accepted",
+      "file": "packages/compiler/src/trustStore.ts",
+      "find": "if (!registered.has(reviewerId)) throw",
+      "replace": "if (false) throw",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-07",
+      "gate": "OPS",
+      "breaks": "the manifest marks unsigned pages as sellable",
+      "file": "scripts/sign-edge-manifest.ts",
+      "find": "p.verificationStatus === \"verified\" && p.adSlotsEmitted > 0 ?",
+      "replace": "true ?",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-08",
+      "gate": "OPS",
+      "breaks": "the live check skips the page hash",
+      "file": "scripts/verify-t53-live.ts",
+      "find": "if (!allowedHashes.includes(computed.compositeHashSha256)) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/integration/e2e-edge-http.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-09",
+      "gate": "OPS",
+      "breaks": "the live check skips the ad template",
+      "file": "scripts/verify-t53-live.ts",
+      "find": "if (mismatch) errors.push(`SIG-04: ${mismatch}`);",
+      "replace": "",
+      "tests": [
+        "tests/integration/e2e-edge-http.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-10",
+      "gate": "OPS",
+      "breaks": "the ceremony installs unverified files",
+      "file": "scripts/owner-key-ceremony.ts",
+      "find": "if (registryCheck.status !== \"verified\") throw",
+      "replace": "if (false) throw",
+      "tests": [
+        "tests/integration/sshsig-e2e.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-11",
+      "gate": "OPS",
+      "breaks": "the SBOM may skip packages",
+      "file": "scripts/generate-sbom.ts",
+      "find": "if (components.length === 0 || components.length !== listed) {",
+      "replace": "if (components.length === 0) {",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-12",
+      "gate": "OPS",
+      "breaks": "people who may bypass reviews go unnoticed",
+      "file": "scripts/check-branch-protection.ts",
+      "find": "if (Array.isArray(who) && who.length > 0) drift",
+      "replace": "if (Array.isArray(who) && who.length > 99) drift",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-13",
+      "gate": "OPS",
+      "breaks": "unknown fields in a signed trust file pass",
+      "file": "packages/compiler/src/trustStore.ts",
+      "find": "if (unknown.length > 0) throw",
+      "replace": "if (false) throw",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-14",
+      "gate": "OPS",
+      "breaks": "a key with no revocation field counts as valid",
+      "file": "packages/compiler/src/trustStore.ts",
+      "find": "revokedAt: r[\"revokedAt\"] === null ? null :",
+      "replace": "revokedAt: (r[\"revokedAt\"] ?? null) === null ? null :",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-05",
+      "gate": "PAGES",
+      "breaks": "phones get the desktop frame height",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "${page.calculator ? frameHeightCss(page.calculator.frameHeightsPx) : \"\"}",
+      "replace": "${page.calculator ? frameHeightCss(page.calculator.frameHeightsPx.slice(-1)) : \"\"}",
+      "tests": [
+        "tests/unit/layout.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-06",
+      "gate": "PAGES",
+      "breaks": "a calculator changes after it was measured",
+      "file": "packages/calculators/src/definitions/va-home-loan-funding-fee.ts",
+      "find": "  heading: \"",
+      "replace": "  heading: \"New: ",
+      "tests": [
+        "tests/unit/layout.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-07",
+      "gate": "PAGES",
+      "breaks": "the height estimate assumes phone-width lines on tablets",
+      "file": "packages/compiler/src/contentHeight.ts",
+      "find": "{ mobile: 150, desktop: 118 }",
+      "replace": "{ mobile: 58, desktop: 118 }",
+      "tests": [
+        "tests/unit/layout.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-08",
+      "gate": "PAGES",
+      "breaks": "a fall from last year is shown as a rise",
+      "file": "packages/compiler/src/content/yearOverYear.ts",
+      "find": "${to > from ? \"+\" : \"−\"}",
+      "replace": "${\"+\"}",
+      "tests": [
+        "tests/unit/statutory-consistency.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-09",
+      "gate": "PAGES",
+      "breaks": "this year's figures are compared with themselves",
+      "file": "packages/compiler/src/content/yearOverYear.ts",
+      "find": "const [before, after] = [math.EARNINGS_TEST[2026].value, math.EARNINGS_TEST[2027].value];",
+      "replace": "const [before, after] = [math.EARNINGS_TEST[2027].value, math.EARNINGS_TEST[2027].value];",
+      "tests": [
+        "tests/unit/statutory-consistency.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-10",
+      "gate": "PAGES",
+      "breaks": "the older figures have no source on the page",
+      "file": "packages/compiler/src/content/utilityPage.ts",
+      "find": "...comparison.sources.map(",
+      "replace": "...comparison.sources.slice(0, 0).map(",
+      "tests": [
+        "tests/unit/statutory-consistency.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-11",
+      "gate": "PAGES",
+      "breaks": "prose states a stale worked figure",
+      "file": "packages/compiler/src/content/wave1Catalog.ts",
+      "find": "the extra tax is $22.",
+      "replace": "the extra tax is $32.",
+      "tests": [
+        "tests/unit/statutory-consistency.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-12",
+      "gate": "PAGES",
+      "breaks": "pages awaiting human review count as ready",
+      "file": "packages/compiler/src/addedValue.ts",
+      "find": "if (page.attribution.kind === \"pending\") missing.push(REVIEW_PENDING);",
+      "replace": "",
+      "tests": [
+        "tests/gates/t25.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-13",
+      "gate": "PAGES",
+      "breaks": "the January CPI release is a day early",
+      "file": "packages/compiler/src/releaseCalendar.ts",
+      "find": "[13, 11, 10, 13, 12, 10,",
+      "replace": "[13, 10, 10, 13, 12, 10,",
+      "tests": [
+        "tests/unit/release-calendar.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-14",
+      "gate": "PAGES",
+      "breaks": "summer releases use winter time",
+      "file": "packages/compiler/src/releaseCalendar.ts",
+      "find": "daylight ? \"-04:00\" : \"-05:00\"",
+      "replace": "daylight ? \"-05:00\" : \"-05:00\"",
+      "tests": [
+        "tests/unit/release-calendar.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-15",
+      "gate": "PAGES",
+      "breaks": "calendar text is not escaped",
+      "file": "packages/compiler/src/releaseCalendar.ts",
+      "find": "(c) => `\\\\${c}`",
+      "replace": "(c) => c",
+      "tests": [
+        "tests/unit/release-calendar.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-16",
+      "gate": "PAGES",
+      "breaks": "long calendar lines are not folded",
+      "file": "packages/compiler/src/releaseCalendar.ts",
+      "find": "if (octets + size > 75) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/unit/release-calendar.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-17",
+      "gate": "PAGES",
+      "breaks": "a one-day deadline ends the day it starts",
+      "file": "packages/compiler/src/releaseCalendar.ts",
+      "find": "end.setUTCDate(end.getUTCDate() + when.days);",
+      "replace": "",
+      "tests": [
+        "tests/unit/release-calendar.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-18",
+      "gate": "PAGES",
+      "breaks": "frames ignore text that wraps early in another font",
+      "file": "packages/calculators/src/frameHeights.ts",
+      "find": "Math.max(0, index - 1), index + 2)",
+      "replace": "index, index + 1)",
+      "tests": [
+        "tests/unit/layout.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T61-06",
+      "gate": "T-61",
+      "breaks": "the cohort tag has another name",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "`<meta name=\"cohort\" content",
+      "replace": "`<meta name=\"lb-cohort\" content",
+      "tests": [
+        "tests/gates/t61.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T61-07",
+      "gate": "T-61",
+      "breaks": "the news feed is tagged as neutral",
+      "file": "packages/compiler/src/buildSite.ts",
+      "find": "return urlPath === \"/feeds/news.atom\" ? \"news\" : \"neutral\";",
+      "replace": "return \"neutral\";",
+      "tests": [
+        "tests/gates/t61.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T61-08",
+      "gate": "T-61",
+      "breaks": "a calculator may send what is typed to any server",
+      "file": "edge/worker/src/headers.ts",
+      "find": "img-src 'none'; connect-src 'none'; form-action 'none'",
+      "replace": "img-src 'none'; connect-src *; form-action 'none'",
+      "tests": [
+        "tests/integration/calculator-browser.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T61-09",
+      "gate": "T-61",
+      "breaks": "a calculator reports each result to the page",
+      "file": "packages/calculators/src/client/dom.ts",
+      "find": "      list.replaceChildren(\n",
+      "replace": "      parent.postMessage(rows, \"*\");\n      list.replaceChildren(\n",
+      "tests": [
+        "tests/integration/calculator-browser.spec.ts"
+      ]
+    },
+    {
+      "id": "M-MATH-13",
+      "gate": "MATH",
+      "breaks": "second-half miles use the January rate",
+      "file": "packages/federal-math/src/standardMileage.ts",
+      "find": "input.julyToDecember[use] * rates.julyToDecember[use]",
+      "replace": "input.julyToDecember[use] * rates.januaryToJune[use]",
+      "tests": [
+        "packages/federal-math/tests/official-totals.spec.ts"
+      ]
+    },
+    {
+      "id": "M-MATH-14",
+      "gate": "MATH",
+      "breaks": "small loan payments are not rounded",
+      "file": "packages/federal-math/src/studentLoanIdr.ts",
+      "find": "return calculated < 5 ? 0 :",
+      "replace": "return calculated < 0 ? 0 :",
+      "tests": [
+        "packages/federal-math/tests/official-totals.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-19",
+      "gate": "PAGES",
+      "breaks": "a calculator ignores the chosen year",
+      "file": "packages/calculators/src/definitions/definition.ts",
+      "find": "const year = RULE_YEARS.find((y) => String(y) === values[\"year\"]);",
+      "replace": "const year = RULE_YEARS.find((y) => values[\"year\"] !== undefined && y === 2027);",
+      "tests": [
+        "tests/unit/calculators.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-20",
+      "gate": "PAGES",
+      "breaks": "last year's need analysis is wrong",
+      "file": "packages/federal-math/data/prior2025.ts",
+      "find": "4: 43_870,",
+      "replace": "4: 43_780,",
+      "tests": [
+        "tests/unit/statutory-consistency.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PAGES-21",
+      "gate": "PAGES",
+      "breaks": "a 2027 figure is stated without its year",
+      "file": "packages/compiler/src/content/wave1Catalog.ts",
+      "find": "For 2027 it is $2,100 or $1,700.",
+      "replace": "It rises to $2,100 or $1,700.",
+      "tests": [
+        "tests/unit/statutory-consistency.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EVIDENCE-01",
+      "gate": "EVIDENCE",
+      "breaks": "text changes after it was checked",
+      "file": "packages/compiler/src/content/wave2Catalog.ts",
+      "find": "For 2027 the President has told Congress that basic pay will rise",
+      "replace": "For 2027 the President has decided that basic pay will rise",
+      "tests": [
+        "tests/unit/evidence.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EVIDENCE-02",
+      "gate": "EVIDENCE",
+      "breaks": "part of a figure counts as a match",
+      "file": "packages/newsroom/src/text.ts",
+      "find": "` ${documentText} `.includes(` ${passage} `)",
+      "replace": "documentText.includes(passage)",
+      "tests": [
+        "tests/unit/evidence.spec.ts",
+        "tests/unit/briefs.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EVIDENCE-03",
+      "gate": "EVIDENCE",
+      "breaks": "an empty quote matches every document",
+      "file": "packages/newsroom/src/text.ts",
+      "find": "return passage !== \"\" && ",
+      "replace": "return passage === \"\" || ",
+      "tests": [
+        "tests/unit/evidence.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EVIDENCE-04",
+      "gate": "EVIDENCE",
+      "breaks": "a figure that BLS revised goes unnoticed",
+      "file": "packages/newsroom/src/revisions.ts",
+      "find": "return now === null || Number(now) === Number(was) ? []",
+      "replace": "return now === null || Number(now) !== Number(was) ? []",
+      "tests": [
+        "tests/unit/evidence.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EVIDENCE-05",
+      "gate": "EVIDENCE",
+      "breaks": "a revision that already has its note is reported again",
+      "file": "packages/newsroom/src/revisions.ts",
+      "find": "doc.revisions.findLast((r) => r.change?.fact === fact.id)?.change?.now ?? fact.value",
+      "replace": "fact.value",
+      "tests": [
+        "tests/unit/evidence.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EVIDENCE-06",
+      "gate": "EVIDENCE",
+      "breaks": "a published figure goes unnoticed",
+      "file": "scripts/check-evidence.ts",
+      "find": "&& containsPassage(documentText, awaited.appears)) {",
+      "replace": "&& documentText === awaited.appears) {",
+      "tests": [
+        "tests/unit/evidence.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EVIDENCE-07",
+      "gate": "EVIDENCE",
+      "breaks": "an awaited figure is never looked at again",
+      "file": "scripts/check-evidence.ts",
+      "find": "return todayUtc >= awaited.recheck_by ?",
+      "replace": "return todayUtc >= \"9999\" ?",
+      "tests": [
+        "tests/unit/evidence.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EVIDENCE-08",
+      "gate": "EVIDENCE",
+      "breaks": "a figure that differs from its own release passes",
+      "file": "packages/newsroom/src/revisions.ts",
+      "find": "if (now?.value === fact.value && ",
+      "replace": "if (now?.value !== undefined && ",
+      "tests": [
+        "tests/unit/evidence.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EVIDENCE-09",
+      "gate": "EVIDENCE",
+      "breaks": "a revision is filed as the wrong kind",
+      "file": "packages/newsroom/src/revisions.ts",
+      "find": "series.startsWith(\"CUUR\") ? \"agency_correction\" : \"new_vintage\"",
+      "replace": "series.startsWith(\"CUUR\") ? \"new_vintage\" : \"new_vintage\"",
+      "tests": [
+        "tests/unit/evidence.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DEPLOY-01",
+      "gate": "DEPLOY",
+      "breaks": "a release with ads is deployed",
+      "file": "scripts/deploy-edge.ts",
+      "find": "if (withAds.length > 0) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/unit/deploy-edge.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DEPLOY-02",
+      "gate": "DEPLOY",
+      "breaks": "altered files are deployed",
+      "file": "scripts/deploy-edge.ts",
+      "find": "if (computeRawSha256Hex(bytes) !== sha256) throw",
+      "replace": "if (false) throw",
+      "tests": [
+        "tests/unit/deploy-edge.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DEPLOY-03",
+      "gate": "DEPLOY",
+      "breaks": "unlisted files are ignored",
+      "file": "scripts/deploy-edge.ts",
+      "find": "if (listed(\"html\") !== html.length || listed(\"assets\") !== files.length) throw",
+      "replace": "if (false) throw",
+      "tests": [
+        "tests/unit/deploy-edge.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DEPLOY-04",
+      "gate": "DEPLOY",
+      "breaks": "a page can vanish from the site without a takedown",
+      "file": "scripts/deploy-edge.ts",
+      "find": "  return dropped === undefined ? null : ",
+      "replace": "  return dropped !== undefined || dropped === undefined ? null : ",
+      "tests": [
+        "tests/unit/deploy-edge.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DEPLOY-05",
+      "gate": "DEPLOY",
+      "breaks": "a refusal is retried as if it were a busy server",
+      "file": "scripts/lib/cloudflare.ts",
+      "find": "const temporary = failure.status === 0 || failure.status === 429 || failure.status >= 500;",
+      "replace": "const temporary = true;",
+      "tests": [
+        "tests/unit/deploy-edge.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DEPLOY-06",
+      "gate": "DEPLOY",
+      "breaks": "pages go live although the Worker was refused",
+      "file": "scripts/deploy-edge.ts",
+      "find": "    await call(\"PUT\", `/workers/scripts/${target.scriptName}`, form);",
+      "replace": "    await call(\"PUT\", `/workers/scripts/${target.scriptName}`, form).catch(() => {});",
+      "tests": [
+        "tests/unit/deploy-edge.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DEPLOY-07",
+      "gate": "DEPLOY",
+      "breaks": "a deploy script needs a package the job does not install",
+      "file": "scripts/live-release.ts",
+      "find": "import { requiredFlag, runCli, UsageError } from \"./lib/cli.ts\";",
+      "replace": "import \"undici\";\nimport { requiredFlag, runCli, UsageError } from \"./lib/cli.ts\";",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DEPLOY-08",
+      "gate": "DEPLOY",
+      "breaks": "staging can appear in search results",
+      "file": "edge/worker/src/index.ts",
+      "find": "headers.set(\"X-Robots-Tag\", \"noindex\");",
+      "replace": "",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LAYOUT-01",
+      "gate": "LAYOUT",
+      "breaks": "wide tables push the page sideways",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "<div class=\"lb-tbl-wrap\"${scroll}><table>",
+      "replace": "<div><table style=\"min-width:900px\">",
+      "tests": [
+        "tests/integration/layout-browser.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LAYOUT-02",
+      "gate": "LAYOUT",
+      "breaks": "the reference table is closed without JavaScript",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "`<details open><summary>",
+      "replace": "`<details><summary>",
+      "tests": [
+        "tests/integration/layout-browser.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LAYOUT-03",
+      "gate": "LAYOUT",
+      "breaks": "an unfilled ad leaves its label behind",
+      "file": "packages/contracts/src/adMarkup.ts",
+      "find": "`${box}:has(ins[data-ad-status=\"unfilled\"]){display:none !important;}`,",
+      "replace": "",
+      "tests": [
+        "tests/integration/layout-browser.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CALC-01",
+      "gate": "CALC",
+      "breaks": "the income tax form ignores people aged 65 or older",
+      "file": "packages/calculators/src/definitions/federal-income-tax-brackets.ts",
+      "find": "age65OrOlderCount: num(v, \"seniors\") as 0 | 1 | 2,",
+      "replace": "age65OrOlderCount: 0,",
+      "tests": [
+        "tests/unit/calculator-oracles.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CALC-02",
+      "gate": "CALC",
+      "breaks": "married people who file separately get the deduction for seniors",
+      "file": "packages/federal-math/src/federalIncomeTax.ts",
+      "find": "if (filingStatus === \"married_filing_separately\" || year",
+      "replace": "if (year",
+      "tests": [
+        "tests/unit/calculator-oracles.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CALC-03",
+      "gate": "CALC",
+      "breaks": "the deduction for seniors shrinks once for a couple instead of once for each person",
+      "file": "packages/federal-math/src/federalIncomeTax.ts",
+      "find": "return roundCents(people * Math.max(0, rule.perPerson - reduction));",
+      "replace": "return roundCents(Math.max(0, people * rule.perPerson - reduction));",
+      "tests": [
+        "tests/unit/calculator-oracles.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CALC-04",
+      "gate": "CALC",
+      "breaks": "a leap year changes nothing for Treasury bills",
+      "file": "packages/calculators/src/definitions/treasury-bill-auction-yields.ts",
+      "find": "yearBasis: v[\"yearBasis\"] === \"366\" ? 366 : 365,",
+      "replace": "yearBasis: 365,",
+      "tests": [
+        "tests/unit/calculator-oracles.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CALC-05",
+      "gate": "CALC",
+      "breaks": "the W-4 second-job box is ignored",
+      "file": "packages/calculators/src/definitions/payroll-withholding-tables.ts",
+      "find": "step2CheckboxChecked: v[\"step2\"] === \"yes\",",
+      "replace": "step2CheckboxChecked: false,",
+      "tests": [
+        "tests/unit/calculator-oracles.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CALC-06",
+      "gate": "CALC",
+      "breaks": "two labels of a result are swapped",
+      "file": "packages/calculators/src/definitions/medicare-part-b-irmaa-brackets.ts",
+      "find": "label: \"Part D monthly IRMAA surcharge\", value: fmtUsd(r.partDIrmaaMonthly)",
+      "replace": "label: \"Part D monthly IRMAA surcharge\", value: fmtUsd(r.partBIrmaaMonthly)",
+      "tests": [
+        "tests/unit/calculator-oracles.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CALC-07",
+      "gate": "CALC",
+      "breaks": "entries outside a field's range are accepted",
+      "file": "packages/calculators/src/definitions/definition.ts",
+      "find": "if (problem !== null) throw new InputError(field.id, problem);",
+      "replace": "",
+      "tests": [
+        "tests/unit/calculators.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CALC-08",
+      "gate": "CALC",
+      "breaks": "1,5 is read as 15",
+      "file": "packages/calculators/src/definitions/definition.ts",
+      "find": "const plain = /^[-+]?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)?",
+      "replace": "const plain = /^[-+]?(?:[0-9,]+)?",
+      "tests": [
+        "tests/unit/calculators.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CALC-09",
+      "gate": "CALC",
+      "breaks": "a page promises a larger household than the calculator takes",
+      "file": "packages/calculators/src/definitions/federal-poverty-guidelines.ts",
+      "find": "min: 1, max: 20, multipleOf: 1",
+      "replace": "min: 1, max: 8, multipleOf: 1",
+      "tests": [
+        "tests/unit/calculators.spec.ts"
+      ]
+    },
+    {
+      "id": "M-A11Y-01",
+      "gate": "A11Y",
+      "breaks": "the wrong entry is not marked for a screen reader",
+      "file": "packages/calculators/src/client/dom.ts",
+      "find": "field?.setAttribute(\"aria-invalid\", \"true\");",
+      "replace": "",
+      "tests": [
+        "tests/integration/accessibility-browser.spec.ts"
+      ]
+    },
+    {
+      "id": "M-A11Y-02",
+      "gate": "A11Y",
+      "breaks": "the message is not tied to its field",
+      "file": "packages/calculators/src/client/dom.ts",
+      "find": "field?.setAttribute(\"aria-describedby\", error.id);",
+      "replace": "",
+      "tests": [
+        "tests/integration/accessibility-browser.spec.ts"
+      ]
+    },
+    {
+      "id": "M-A11Y-03",
+      "gate": "A11Y",
+      "breaks": "the calculator speaks over the typing",
+      "file": "packages/calculators/src/client/dom.ts",
+      "find": "announcement = setTimeout(() => (status.textContent = text), ANNOUNCE_AFTER_MS);",
+      "replace": "status.textContent = text;",
+      "tests": [
+        "tests/integration/accessibility-browser.spec.ts"
+      ]
+    },
+    {
+      "id": "M-A11Y-04",
+      "gate": "A11Y",
+      "breaks": "fields have no names",
+      "file": "packages/calculators/src/client/dom.ts",
+      "find": "{ for: f.id, class: \"lb-label\" }",
+      "replace": "{ class: \"lb-label\" }",
+      "tests": [
+        "tests/integration/accessibility-browser.spec.ts"
+      ]
+    },
+    {
+      "id": "M-A11Y-05",
+      "gate": "A11Y",
+      "breaks": "the skip link leads nowhere",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "<main id=\"main-content\" tabindex=\"-1\">",
+      "replace": "<main id=\"content\" tabindex=\"-1\">",
+      "tests": [
+        "tests/integration/accessibility-browser.spec.ts"
+      ]
+    },
+    {
+      "id": "M-A11Y-06",
+      "gate": "A11Y",
+      "breaks": "the keyboard cannot scroll a wide table",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "const scroll = block.headers.length > 2 ?",
+      "replace": "const scroll = false ?",
+      "tests": [
+        "tests/integration/accessibility-browser.spec.ts"
+      ]
+    },
+    {
+      "id": "M-A11Y-07",
+      "gate": "A11Y",
+      "breaks": "nothing shows where the keyboard is",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": ":focus-visible{outline:2px solid var(--acc);outline-offset:2px}",
+      "replace": "*:focus{outline:0}",
+      "tests": [
+        "tests/integration/accessibility-browser.spec.ts"
+      ]
+    },
+    {
+      "id": "M-A11Y-08",
+      "gate": "A11Y",
+      "breaks": "gray text is too pale",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "--mut:#4b5563",
+      "replace": "--mut:#9ca3af",
+      "tests": [
+        "tests/integration/accessibility-browser.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-23",
+      "gate": "EDGE",
+      "breaks": "ad-free pages cannot be compressed",
+      "file": "edge/worker/src/index.ts",
+      "find": "headers.set(\"Cache-Control\", \"public, max-age=60\");",
+      "replace": "headers.set(\"Cache-Control\", \"public, max-age=60, no-transform\");",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-24",
+      "gate": "EDGE",
+      "breaks": "Cloudflare may rewrite a page with ads",
+      "file": "edge/worker/src/index.ts",
+      "find": "headers.set(\"Cache-Control\", \"private, no-cache, no-transform\");",
+      "replace": "headers.set(\"Cache-Control\", \"private, no-cache\");",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-25",
+      "gate": "EDGE",
+      "breaks": "Cloudflare may rewrite a signed calculator frame",
+      "file": "edge/worker/src/headers.ts",
+      "find": "\"public, max-age=3600, no-transform\"",
+      "replace": "\"public, max-age=3600\"",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-26",
+      "gate": "EDGE",
+      "breaks": "an ETag that Cloudflare weakened no longer matches",
+      "file": "edge/worker/src/index.ts",
+      "find": "tag.trim().replace(/^W\\//, \"\")",
+      "replace": "tag.trim()",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-27",
+      "gate": "EDGE",
+      "breaks": "an address without a page is redirected anyway",
+      "file": "edge/worker/src/index.ts",
+      "find": "if (!removed.includes(other) && !(await headHtml(env, pointer, urlPathToR2HtmlKey(other)))) continue;",
+      "replace": "if (!removed.includes(other) && false) continue;",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-28",
+      "gate": "EDGE",
+      "breaks": "/tools leads to a 404",
+      "file": "edge/worker/src/index.ts",
+      "find": "return [plain, `${plain}/`].filter(",
+      "replace": "return [plain].filter(",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-29",
+      "gate": "EDGE",
+      "breaks": "a redirect keeps a second slash and can leave the site",
+      "file": "edge/worker/src/index.ts",
+      "find": ".replace(/\\/{2,}/g, \"/\")",
+      "replace": "",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-30",
+      "gate": "EDGE",
+      "breaks": "a visitor who may see ads gets a cached copy",
+      "file": "edge/worker/src/index.ts",
+      "find": "const cached = mayCarryAds(env, pathname, country) ? undefined : await",
+      "replace": "const cached = await",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-31",
+      "gate": "EDGE",
+      "breaks": "the two orders of a neutral page share one cached copy",
+      "file": "edge/worker/src/index.ts",
+      "find": "${newsFirst ? \"&order=news_first\" : \"\"}",
+      "replace": "",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-32",
+      "gate": "EDGE",
+      "breaks": "production has no edge cache",
+      "file": "edge/worker/src/index.ts",
+      "find": "EDGE_CACHE: env.EDGE_CACHE ?? cloudflareCache()",
+      "replace": "EDGE_CACHE: env.EDGE_CACHE",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-33",
+      "gate": "EDGE",
+      "breaks": "bots are counted as readers",
+      "file": "edge/worker/src/logpush.ts",
+      "find": "if (!isReaderPageview(input)) return null;",
+      "replace": "",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-34",
+      "gate": "EDGE",
+      "breaks": "the live check accepts an uncompressed page",
+      "file": "scripts/verify-t53-live.ts",
+      "find": "return /^(?:br|gzip|zstd)$/.test(encoding) ? null :",
+      "replace": "return encoding !== \"\" ? null :",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DISCOVERY-01",
+      "gate": "DISCOVERY",
+      "breaks": "a feed is not sorted, so it can lose its newest entries and its date",
+      "file": "packages/compiler/src/siteArtifacts.ts",
+      "find": "a.updatedUtc < b.updatedUtc ? 1 : a.updatedUtc > b.updatedUtc ? -1 : 0",
+      "replace": "a.updatedUtc < b.updatedUtc ? -1 : a.updatedUtc > b.updatedUtc ? 1 : 0",
+      "tests": [
+        "tests/unit/discovery.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DISCOVERY-02",
+      "gate": "DISCOVERY",
+      "breaks": "a calculator suggests itself",
+      "file": "packages/compiler/src/content/topics.ts",
+      "find": "\"cpi-u-purchasing-power\": [\"social-security-cola-adjustments\",",
+      "replace": "\"cpi-u-purchasing-power\": [\"cpi-u-purchasing-power\",",
+      "tests": [
+        "tests/unit/discovery.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DISCOVERY-03",
+      "gate": "DISCOVERY",
+      "breaks": "the trail skips the section",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "position: i + 1, name: l.label",
+      "replace": "position: 1, name: l.label",
+      "tests": [
+        "tests/unit/discovery.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DISCOVERY-04",
+      "gate": "DISCOVERY",
+      "breaks": "long titles are cut in search results",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "return full.length <= TITLE_LIMIT ? full : title;",
+      "replace": "return full;",
+      "tests": [
+        "tests/unit/discovery.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DISCOVERY-05",
+      "gate": "DISCOVERY",
+      "breaks": "a shared link shows a picture that does not exist",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "`${CANONICAL_SITE_ORIGIN}/share.png`",
+      "replace": "`${CANONICAL_SITE_ORIGIN}/share.jpg`",
+      "tests": [
+        "tests/unit/discovery.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DISCOVERY-06",
+      "gate": "DISCOVERY",
+      "breaks": "every page is dated today",
+      "file": "scripts/update-page-dates.ts",
+      "find": "const same = before?.contentSha256 === contentSha256;",
+      "replace": "const same = false;",
+      "tests": [
+        "tests/unit/discovery.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DISCOVERY-07",
+      "gate": "DISCOVERY",
+      "breaks": "a changed page keeps its old date",
+      "file": "packages/compiler/src/pageDates.ts",
+      "find": "      blocks,\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/discovery.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DISCOVERY-08",
+      "gate": "DISCOVERY",
+      "breaks": "the home page shows one cohort more than the other",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "if (utility.length !== news.length) throw",
+      "replace": "if (false) throw",
+      "tests": [
+        "tests/unit/discovery.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DISCOVERY-09",
+      "gate": "DISCOVERY",
+      "breaks": "the home page keeps one order every day",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "      return cohortLinks(order)\n",
+      "replace": "      return cohortLinks(\"utility_first\")\n",
+      "tests": [
+        "tests/unit/discovery.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EVIDENCE-10",
+      "gate": "EVIDENCE",
+      "breaks": "a sentence is folded into the one before it",
+      "file": "packages/compiler/src/evidence.ts",
+      "find": "sentences.push(line.slice(start, m.index + m[0].length).trim());",
+      "replace": "if (sentences.length === 0) sentences.push(line.slice(start, m.index + m[0].length).trim());",
+      "tests": [
+        "tests/unit/evidence.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EVIDENCE-11",
+      "gate": "EVIDENCE",
+      "breaks": "one decade of CPI averages is never reread",
+      "file": "scripts/check-evidence.ts",
+      "find": "/ 86_400_000) % decades)",
+      "replace": "/ 86_400_000) % (decades - 1))",
+      "tests": [
+        "tests/unit/evidence.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-15",
+      "gate": "OPS",
+      "breaks": "every failed source check opens another issue",
+      "file": "scripts/source-watch-issue.ts",
+      "find": "  if (!issue) {\n    await callGitHub(target, \"POST\", \"/issues\"",
+      "replace": "  if (issue || !issue) {\n    await callGitHub(target, \"POST\", \"/issues\"",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-16",
+      "gate": "OPS",
+      "breaks": "the issue stays open after the sources match",
+      "file": "scripts/source-watch-issue.ts",
+      "find": "{ state: \"closed\", state_reason: \"completed\" }",
+      "replace": "{ state: \"open\" }",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-17",
+      "gate": "OPS",
+      "breaks": "an issue that a person wrote is overwritten",
+      "file": "scripts/lib/github.ts",
+      "find": "&creator=${encodeURIComponent(\"github-actions[bot]\")}",
+      "replace": "&creator=someone",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-18",
+      "gate": "OPS",
+      "breaks": "some schedules are left to switch off",
+      "file": "scripts/source-watch-issue.ts",
+      "find": "for (const name of workflows) await",
+      "replace": "for (const name of workflows.slice(1)) await",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-19",
+      "gate": "OPS",
+      "breaks": "sampled pageviews are counted once",
+      "file": "scripts/weekly-pageviews.ts",
+      "find": "SUM(_sample_interval) AS views",
+      "replace": "COUNT() AS views",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-20",
+      "gate": "OPS",
+      "breaks": "the week starts on Sunday",
+      "file": "scripts/weekly-pageviews.ts",
+      "find": "((now.getUTCDay() + 6) % 7)",
+      "replace": "now.getUTCDay()",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-21",
+      "gate": "OPS",
+      "breaks": "a repeated run posts the week twice",
+      "file": "scripts/weekly-pageviews.ts",
+      "find": "if (recent.some((c) => c.body.startsWith(firstLine(week)))) return \"already posted\";",
+      "replace": "",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-22",
+      "gate": "OPS",
+      "breaks": "a takedown also skips the test suite",
+      "file": ".github/workflows/deploy-edge.yml",
+      "find": "      - name: Build and run every check\n",
+      "replace": "      - name: Build and run every check\n        if: ${{ inputs.takedown_reason == '' }}\n",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-23",
+      "gate": "OPS",
+      "breaks": "one part of the mutants never runs",
+      "file": ".github/workflows/mutants.yml",
+      "find": "          - \"--part 5/5\"\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-24",
+      "gate": "OPS",
+      "breaks": "a pull request can merge without the mutants",
+      "file": ".github/workflows/ci-stage1.yml",
+      "find": "[ \"$CHECKS\" = \"success\" ] && [ \"$MUTANTS\" = \"success\" ]",
+      "replace": "[ \"$CHECKS\" = \"success\" ]",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-30",
+      "gate": "OPS",
+      "breaks": "an environment that accepts every branch passes",
+      "file": "scripts/check-branch-protection.ts",
+      "find": "if (policy[\"custom_branch_policies\"] !== true || policy[\"protected_branches\"] !== false) return",
+      "replace": "if (false) return",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-31",
+      "gate": "OPS",
+      "breaks": "a second branch on an environment passes",
+      "file": "scripts/check-branch-protection.ts",
+      "find": "...(names.join() === want.join() ? []",
+      "replace": "...(want.every((w) => names.includes(w)) ? []",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-32",
+      "gate": "OPS",
+      "breaks": "a private file may enter the public repository",
+      "file": "scripts/lib/publicTree.ts",
+      "find": "if (PRIVATE_PATHS.some((re) => re.test(file)))",
+      "replace": "if (PRIVATE_PATHS.every((re) => re.test(file)))",
+      "tests": [
+        "tests/unit/public-tree.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-33",
+      "gate": "OPS",
+      "breaks": "a path of a personal computer may enter the public repository",
+      "file": "scripts/lib/publicTree.ts",
+      "find": "return line < 0 ? []",
+      "replace": "return line >= 0 ? []",
+      "tests": [
+        "tests/unit/public-tree.spec.ts"
+      ]
+    },
+    {
+      "id": "M-BRIEF-01",
+      "gate": "BRIEFS",
+      "breaks": "the title of a brief is not checked",
+      "file": "packages/newsroom/src/checks.ts",
+      "find": "  for (const s of surfaces) problems.push(",
+      "replace": "  for (const s of surfaces.filter((x) => x.name !== \"title\")) problems.push(",
+      "tests": [
+        "tests/unit/briefs.spec.ts"
+      ]
+    },
+    {
+      "id": "M-BRIEF-02",
+      "gate": "BRIEFS",
+      "breaks": "the word for a change ignores the sign",
+      "file": "packages/newsroom/src/phrases.ts",
+      "find": "return (sign > 0 ? up : sign < 0 ? down : none)",
+      "replace": "return (sign !== 0 ? up : none)",
+      "tests": [
+        "tests/unit/briefs.spec.ts"
+      ]
+    },
+    {
+      "id": "M-BRIEF-03",
+      "gate": "BRIEFS",
+      "breaks": "a figure that is missing from its passage passes",
+      "file": "packages/newsroom/src/checks.ts",
+      "find": "if (!everything.includes(` ${token} `)) problems.push(",
+      "replace": "if (false) problems.push(",
+      "tests": [
+        "tests/unit/briefs.spec.ts"
+      ]
+    },
+    {
+      "id": "M-BRIEF-04",
+      "gate": "BRIEFS",
+      "breaks": "\"will\" passes where the source says \"expects\"",
+      "file": "packages/newsroom/src/checks.ts",
+      "find": "if (PROMISE_RE.test(own) && !said.some((p) => PROMISE_RE.test(p)))",
+      "replace": "if (false)",
+      "tests": [
+        "tests/unit/briefs.spec.ts"
+      ]
+    },
+    {
+      "id": "M-BRIEF-05",
+      "gate": "BRIEFS",
+      "breaks": "a dropped \"not\" passes",
+      "file": "packages/newsroom/src/checks.ts",
+      "find": "if (isNegated(sentence) !== passages.some(isNegated))",
+      "replace": "if (false)",
+      "tests": [
+        "tests/unit/briefs.spec.ts"
+      ]
+    },
+    {
+      "id": "M-BRIEF-06",
+      "gate": "BRIEFS",
+      "breaks": "half a sentence passes as a passage",
+      "file": "packages/newsroom/src/checks.ts",
+      "find": "if (!isWholeSentence(p.text) || p.end - p.start !== p.text.length)",
+      "replace": "if (p.end - p.start !== p.text.length)",
+      "tests": [
+        "tests/unit/briefs.spec.ts"
+      ]
+    },
+    {
+      "id": "M-BRIEF-07",
+      "gate": "BRIEFS",
+      "breaks": "a typed figure passes",
+      "file": "packages/newsroom/src/checks.ts",
+      "find": "if (/\\d/.test(typed)) problems.push(",
+      "replace": "if (false) problems.push(",
+      "tests": [
+        "tests/unit/briefs.spec.ts"
+      ]
+    },
+    {
+      "id": "M-BRIEF-08",
+      "gate": "BRIEFS",
+      "breaks": "no second surface is needed for the headline",
+      "file": "packages/newsroom/src/checks.ts",
+      "find": "if (!added && !doc.confirmations.some((c) => c.fact === id))",
+      "replace": "if (false)",
+      "tests": [
+        "tests/unit/briefs.spec.ts"
+      ]
+    },
+    {
+      "id": "M-BRIEF-09",
+      "gate": "BRIEFS",
+      "breaks": "a sum is not added up again",
+      "file": "packages/newsroom/src/checks.ts",
+      "find": "return Number(now) === Number(fact.value) ? null",
+      "replace": "return Number(now) !== Number.NaN ? null",
+      "tests": [
+        "tests/unit/briefs.spec.ts"
+      ]
+    },
+    {
+      "id": "M-BRIEF-10",
+      "gate": "BRIEFS",
+      "breaks": "unknown fields reach the page unnoticed",
+      "file": "packages/newsroom/src/claims.ts",
+      "find": "if (unknown.length > 0) throw",
+      "replace": "if (unknown.length > 9) throw",
+      "tests": [
+        "tests/unit/briefs.spec.ts"
+      ]
+    },
+    {
+      "id": "M-BRIEF-11",
+      "gate": "BRIEFS",
+      "breaks": "a passage may name any address",
+      "file": "packages/newsroom/src/claims.ts",
+      "find": "!/\\.(?:gov|mil)$/.test(url.hostname)",
+      "replace": "false",
+      "tests": [
+        "tests/unit/briefs.spec.ts"
+      ]
+    },
+    {
+      "id": "M-BRIEF-12",
+      "gate": "BRIEFS",
+      "breaks": "\"up to\" and \"more than\" count as the same",
+      "file": "packages/newsroom/src/checks.ts",
+      "find": "if (bounds.floor && !theirBounds.some((b) => b.floor))",
+      "replace": "if (false)",
+      "tests": [
+        "tests/unit/lane-b.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-01",
+      "gate": "RELEASE",
+      "breaks": "the pointer switches before the upload is checked",
+      "file": "scripts/lib/releases.ts",
+      "find": "if (wrong.length > 0) throw",
+      "replace": "if (wrong.length < 0) throw",
+      "tests": [
+        "tests/unit/releases-r2.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-02",
+      "gate": "RELEASE",
+      "breaks": "a release without a record goes live",
+      "file": "scripts/lib/releases.ts",
+      "find": "if ((await readRecord(bucket, change.releaseId)) === null) throw",
+      "replace": "if (false) throw",
+      "tests": [
+        "tests/unit/releases-r2.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-03",
+      "gate": "RELEASE",
+      "breaks": "the pointer is overwritten whatever happened meanwhile",
+      "file": "scripts/lib/releases.ts",
+      "find": "when: change.seen === null ? \"absent\" : { etag: change.seen.etag }",
+      "replace": "when: undefined",
+      "tests": [
+        "tests/unit/releases-r2.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-04",
+      "gate": "RELEASE",
+      "breaks": "a rollback brings back a page that was taken down",
+      "file": "scripts/lib/releases.ts",
+      "find": "[...(live?.removedPaths ?? []), ...change.removedPaths]",
+      "replace": "[...change.removedPaths]",
+      "tests": [
+        "tests/unit/releases-r2.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-05",
+      "gate": "RELEASE",
+      "breaks": "a rollback goes to a release with missing files",
+      "file": "scripts/lib/releases.ts",
+      "find": "if (missing.length > 0) throw",
+      "replace": "if (missing.length < 0) throw",
+      "tests": [
+        "tests/unit/releases-r2.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-06",
+      "gate": "RELEASE",
+      "breaks": "the release before the live one is deleted",
+      "file": "scripts/lib/releases.ts",
+      "find": ".filter((id) => !kept.includes(id))",
+      "replace": ".filter((id) => id !== live.releaseId && id !== \"\")",
+      "tests": [
+        "tests/unit/releases-r2.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-07",
+      "gate": "RELEASE",
+      "breaks": "an upload in progress is deleted",
+      "file": "scripts/lib/releases.ts",
+      "find": "/^releases\\/([0-9a-f]{32})\\/release\\.json$/",
+      "replace": "/^releases\\/([0-9a-f]{32})\\/html\\/index\\.html$/",
+      "tests": [
+        "tests/unit/releases-r2.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-08",
+      "gate": "RELEASE",
+      "breaks": "a conditional write loses its condition",
+      "file": "scripts/lib/r2.ts",
+      "find": "when === \"absent\" ? { \"if-none-match\": \"*\" }",
+      "replace": "when === \"absent\" ? {}",
+      "tests": [
+        "tests/unit/releases-r2.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-09",
+      "gate": "RELEASE",
+      "breaks": "a long listing is cut short",
+      "file": "scripts/lib/r2.ts",
+      "find": "if (!/<IsTruncated>true<\\/IsTruncated>/.test(xml)) return",
+      "replace": "if (true) return",
+      "tests": [
+        "tests/unit/releases-r2.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-10",
+      "gate": "RELEASE",
+      "breaks": "a create whose answer was lost counts as lost",
+      "file": "scripts/lib/r2.ts",
+      "find": "const there = retried ? await get(key) : null;",
+      "replace": "const there = null as Awaited<ReturnType<typeof get>>;",
+      "tests": [
+        "tests/unit/releases-r2.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-11",
+      "gate": "RELEASE",
+      "breaks": "an old build replaces what was published since",
+      "file": "scripts/deploy-edge.ts",
+      "find": "if (Date.parse(live.switchedAtUtc) > Date.parse(release.builtAtUtc)) return",
+      "replace": "if (false) return",
+      "tests": [
+        "tests/unit/deploy-edge.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-12",
+      "gate": "RELEASE",
+      "breaks": "the content lane touches the Worker",
+      "file": "scripts/deploy-edge.ts",
+      "find": "const call = worker === null ? null : cloudflareApi(worker.access);",
+      "replace": "const call = cloudflareApi(worker?.access ?? { accountId: \"x\", apiToken: \"x\", fetchFn: async () => { throw new Error(\"touched\"); }, pause: async () => {} });",
+      "tests": [
+        "tests/unit/deploy-edge.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-13",
+      "gate": "RELEASE",
+      "breaks": "a takedown gives up when a release goes live",
+      "file": "scripts/takedown.ts",
+      "find": "if (attempt === ATTEMPTS) throw err;",
+      "replace": "throw err;",
+      "tests": [
+        "tests/unit/content-lane.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-14",
+      "gate": "RELEASE",
+      "breaks": "a file of any kind may come from the content branch",
+      "file": "scripts/lib/contentBranch.ts",
+      "find": "if (foreign) throw",
+      "replace": "if (foreign && foreign.name === \"\") throw",
+      "tests": [
+        "tests/unit/content-lane.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-15",
+      "gate": "RELEASE",
+      "breaks": "a brief from the content branch skips its checks",
+      "file": "scripts/lib/contentBranch.ts",
+      "find": "    if (problem) throw",
+      "replace": "    if (problem && name === \"\") throw",
+      "tests": [
+        "tests/unit/content-lane.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-16",
+      "gate": "RELEASE",
+      "breaks": "the content branch can take back a takedown",
+      "file": "scripts/lib/contentBranch.ts",
+      "find": "? mergeTakedowns(listed(own), listed(theirs))",
+      "replace": "? listed(theirs)",
+      "tests": [
+        "tests/unit/content-lane.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-17",
+      "gate": "RELEASE",
+      "breaks": "a manifest from a fork counts as the live release",
+      "file": "scripts/live-release.ts",
+      "find": " && a.workflow_run.head_repository_id === a.workflow_run.repository_id",
+      "replace": "",
+      "tests": [
+        "tests/unit/content-lane.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-18",
+      "gate": "RELEASE",
+      "breaks": "a deploy may cancel a waiting takedown",
+      "file": ".github/workflows/takedown.yml",
+      "find": "group: takedown-${{ inputs.path }}",
+      "replace": "group: release-content",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-19",
+      "gate": "RELEASE",
+      "breaks": "a failed live check leaves the bad release up",
+      "file": ".github/workflows/deploy-edge.yml",
+      "find": "steps.deploy.outcome == 'success' && steps.check.outcome == 'failure'",
+      "replace": "steps.deploy.outcome == 'failure' && steps.check.outcome == 'failure'",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-20",
+      "gate": "RELEASE",
+      "breaks": "every page is submitted to search engines each time",
+      "file": "scripts/ping-indexnow.ts",
+      "find": "[...changes.added, ...changes.changed, ...changes.removed]",
+      "replace": "[...changes.added, ...changes.changed]",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-21",
+      "gate": "RELEASE",
+      "breaks": "the live check forgets feeds, calendars and the sitemap",
+      "file": "scripts/verify-t53-live.ts",
+      "find": "manifest.files.filter((f) => !WORKER_FILES.has(f.path))",
+      "replace": "manifest.files.filter((f) => f.path.endsWith(\".js\"))",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-RELEASE-22",
+      "gate": "RELEASE",
+      "breaks": "a brief from the content branch may be an unchanged copy of one that changed",
+      "file": "scripts/check-evidence.ts",
+      "find": "before.get(p.urlPath) !== p.htmlSha256",
+      "replace": "!before.has(p.urlPath)",
+      "tests": [
+        "tests/unit/content-lane.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-40",
+      "gate": "EDGE",
+      "breaks": "a page that was taken down stays in the feed and the sitemap",
+      "file": "edge/worker/src/index.ts",
+      "find": "if (mentionsAny(text, removed)) body = ",
+      "replace": "if (false) body = ",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-41",
+      "gate": "EDGE",
+      "breaks": "a page that was taken down stays in lists",
+      "file": "edge/worker/src/index.ts",
+      "find": "const listsRemoved = mentionsAny(storedHtml, removed);",
+      "replace": "const listsRemoved = false;",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-42",
+      "gate": "EDGE",
+      "breaks": "the takedowns of the pointer are ignored",
+      "file": "edge/worker/src/index.ts",
+      "find": "...pointer.removedPaths])]",
+      "replace": "])]",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-43",
+      "gate": "EDGE",
+      "breaks": "a copy from before a takedown or a switch can come back",
+      "file": "edge/worker/src/index.ts",
+      "find": "${pathname}?version=${version}",
+      "replace": "${pathname}?version=1",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-44",
+      "gate": "EDGE",
+      "breaks": "a page in a cache loses its script when a release goes live",
+      "file": "edge/worker/src/release.ts",
+      "find": "return env.SITE_R2.get(fileObject(pointer.previousReleaseId, urlPath));",
+      "replace": "return null;",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-45",
+      "gate": "EDGE",
+      "breaks": "any file of the old release is still served",
+      "file": "edge/worker/src/release.ts",
+      "find": " || !isImmutableFile(urlPath)",
+      "replace": "",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-46",
+      "gate": "EDGE",
+      "breaks": "an outage of R2 takes the site down",
+      "file": "edge/worker/src/release.ts",
+      "find": "  } catch {\n    return cached?.pointer ?? null;",
+      "replace": "  } catch {\n    return null;",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-EDGE-47",
+      "gate": "EDGE",
+      "breaks": "the old address of a brief leads nowhere",
+      "file": "edge/worker/src/index.ts",
+      "find": "if (moved !== undefined) return redirectTo(moved);",
+      "replace": "",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-SENSE-01",
+      "gate": "SENSE",
+      "breaks": "old data counts as fresh",
+      "file": "packages/newsroom/src/sense.ts",
+      "find": "return age > source.maxAgeHours ?",
+      "replace": "return age < 0 ?",
+      "tests": [
+        "tests/unit/newsroom-sense.spec.ts"
+      ]
+    },
+    {
+      "id": "M-SENSE-02",
+      "gate": "SENSE",
+      "breaks": "a link to another host is accepted",
+      "file": "packages/newsroom/src/adapters/found.ts",
+      "find": "&& allowedHosts.includes(url.hostname) ?",
+      "replace": "?",
+      "tests": [
+        "tests/unit/newsroom-sense.spec.ts"
+      ]
+    },
+    {
+      "id": "M-SENSE-03",
+      "gate": "SENSE",
+      "breaks": "the ledger lets an event go to any state",
+      "file": "packages/newsroom/src/ledger.ts",
+      "find": "if (!allowed.includes(to)) throw",
+      "replace": "if (false) throw",
+      "tests": [
+        "tests/unit/newsroom-sense.spec.ts"
+      ]
+    },
+    {
+      "id": "M-SENSE-04",
+      "gate": "SENSE",
+      "breaks": "DOCTYPE and ENTITY are read",
+      "file": "packages/newsroom/src/adapters/xml.ts",
+      "find": "if (/<!\\s*(?:DOCTYPE|ENTITY|ELEMENT|ATTLIST|NOTATION)/i.test(source)) throw",
+      "replace": "if (false) throw",
+      "tests": [
+        "tests/unit/newsroom-sense.spec.ts"
+      ]
+    },
+    {
+      "id": "M-SENSE-05",
+      "gate": "SENSE",
+      "breaks": "a failing source is asked forever",
+      "file": "packages/newsroom/src/sense.ts",
+      "find": "recent.length === CIRCUIT_FAILURES && ",
+      "replace": "false && ",
+      "tests": [
+        "tests/unit/newsroom-sense.spec.ts"
+      ]
+    },
+    {
+      "id": "M-SENSE-06",
+      "gate": "SENSE",
+      "breaks": "two dates in one zone are read as UTC",
+      "file": "packages/newsroom/src/clock.ts",
+      "find": "[\"-05:00\", \"-04:00\"]",
+      "replace": "[\"-05:00\"]",
+      "tests": [
+        "tests/unit/newsroom-sense.spec.ts"
+      ]
+    },
+    {
+      "id": "M-SENSE-07",
+      "gate": "SENSE",
+      "breaks": "a host outside the registry is read",
+      "file": "packages/newsroom/src/registry.ts",
+      "find": "if (!DOCUMENT_HOSTS.has(hostname)) throw",
+      "replace": "if (false) throw",
+      "tests": [
+        "tests/unit/newsroom-sense.spec.ts"
+      ]
+    },
+    {
+      "id": "M-SENSE-08",
+      "gate": "SENSE",
+      "breaks": "a document of a stopped run is never read again",
+      "file": "scripts/newsroom.ts",
+      "find": "if ((await readJson(store, parsedKey(source.id, sha256))) !== null) return {};",
+      "replace": "if (!(await store.createOnly(`snapshots/${sha256}`, result.bytes))) return {};",
+      "tests": [
+        "tests/unit/newsroom-sense.spec.ts"
+      ]
+    },
+    {
+      "id": "M-SENSE-09",
+      "gate": "SENSE",
+      "breaks": "a third failure does not end an event",
+      "file": "packages/newsroom/src/ledger.ts",
+      "find": "attempts >= MAX_ATTEMPTS ? \"DEAD_LETTER\"",
+      "replace": "attempts > 99 ? \"DEAD_LETTER\"",
+      "tests": [
+        "tests/unit/newsroom-sense.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T04-20",
+      "gate": "T-04",
+      "breaks": "a POST follows a redirect",
+      "file": "packages/contracts/src/safeFetch.ts",
+      "find": "(options.jsonBody === undefined ? maxRedirects : 0)",
+      "replace": "maxRedirects",
+      "tests": [
+        "tests/gates/t04.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DECIDE-01",
+      "gate": "DECIDE",
+      "breaks": "a figure that a page states gets a second page",
+      "file": "packages/newsroom/src/decide.ts",
+      "find": "if (update) return { kind: \"update\"",
+      "replace": "if (update && item.title === \"\") return { kind: \"update\"",
+      "tests": [
+        "tests/unit/newsroom-decide.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DECIDE-02",
+      "gate": "DECIDE",
+      "breaks": "the caps are ignored",
+      "file": "packages/newsroom/src/decide.ts",
+      "find": "if (within(24) >= DAILY_CAP || within(7 * 24) >= WEEKLY_CAP) return",
+      "replace": "if (false) return",
+      "tests": [
+        "tests/unit/newsroom-decide.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DECIDE-03",
+      "gate": "DECIDE",
+      "breaks": "an excluded class gets through",
+      "file": "packages/newsroom/src/decide.ts",
+      "find": "if (excluded) return",
+      "replace": "if (excluded && item.title === \"\") return",
+      "tests": [
+        "tests/unit/newsroom-decide.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DECIDE-04",
+      "gate": "DECIDE",
+      "breaks": "political acts are written up",
+      "file": "packages/newsroom/src/decide.ts",
+      "find": "if (tables.political.includes(source.id)) return",
+      "replace": "if (false) return",
+      "tests": [
+        "tests/unit/newsroom-decide.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DECIDE-05",
+      "gate": "DECIDE",
+      "breaks": "old news is taken for new",
+      "file": "packages/newsroom/src/decide.ts",
+      "find": "if (age > freshHours(key, scheduled !== undefined)) return",
+      "replace": "if (false) return",
+      "tests": [
+        "tests/unit/newsroom-decide.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DECIDE-06",
+      "gate": "DECIDE",
+      "breaks": "a missed release raises no alarm",
+      "file": "packages/newsroom/src/decide.ts",
+      "find": "late <= windowHours && !seenKeys.has(e.key)",
+      "replace": "late <= windowHours && seenKeys.has(e.key)",
+      "tests": [
+        "tests/unit/newsroom-decide.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DECIDE-07",
+      "gate": "DECIDE",
+      "breaks": "a release that comes late gets the wrong month",
+      "file": "packages/newsroom/src/decide.ts",
+      "find": "return named ?? monthBefore(releasedOn, 1);",
+      "replace": "return monthBefore(releasedOn, 1);",
+      "tests": [
+        "tests/unit/newsroom-decide.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T51-01",
+      "gate": "T-51",
+      "breaks": "the queue has no cap",
+      "file": "packages/newsroom/src/decide.ts",
+      "find": "if (context.pending >= PENDING_CAP) return",
+      "replace": "if (false) return",
+      "tests": [
+        "tests/gates/t51.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T51-02",
+      "gate": "T-51",
+      "breaks": "one run accepts everything it finds",
+      "file": "packages/newsroom/src/desk.ts",
+      "find": "        acceptedUtc.push(nowUtc);\n",
+      "replace": "",
+      "tests": [
+        "tests/gates/t51.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEA-02",
+      "gate": "LANEA",
+      "breaks": "last month's release passes as this month's",
+      "file": "packages/newsroom/src/releases/common.ts",
+      "find": "if (context.expectedPeriod !== undefined && parsed.period !== context.expectedPeriod) throw",
+      "replace": "if (false) throw",
+      "tests": [
+        "tests/unit/releases.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEA-03",
+      "gate": "LANEA",
+      "breaks": "a fall is read as a rise",
+      "file": "packages/newsroom/src/releases/common.ts",
+      "find": "return `-${amount}`;",
+      "replace": "return amount;",
+      "tests": [
+        "tests/unit/releases.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEA-04",
+      "gate": "LANEA",
+      "breaks": "two clean shadow runs are enough",
+      "file": "packages/newsroom/src/promotion.ts",
+      "find": "CLEAN_RUNS = { A: 3",
+      "replace": "CLEAN_RUNS = { A: 2",
+      "tests": [
+        "tests/unit/newsroom-desk.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEA-05",
+      "gate": "LANEA",
+      "breaks": "an error does not send a template back",
+      "file": "packages/newsroom/src/promotion.ts",
+      "find": "return failure < 0 ? newestFirst.length : failure;",
+      "replace": "return newestFirst.filter((r) => r.clean).length;",
+      "tests": [
+        "tests/unit/newsroom-desk.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEA-06",
+      "gate": "LANEA",
+      "breaks": "a typing error in the mode publishes",
+      "file": "packages/newsroom/src/control.ts",
+      "find": "MODES.find((m) => m === value) ?? \"shadow\"",
+      "replace": "MODES.find((m) => m === value) ?? \"live\"",
+      "tests": [
+        "tests/unit/newsroom-desk.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEA-07",
+      "gate": "LANEA",
+      "breaks": "a brief is published without a second check",
+      "file": "packages/newsroom/src/desk.ts",
+      "find": "  if (problem) return fail(",
+      "replace": "  if (problem && key === \"\") return fail(",
+      "tests": [
+        "tests/unit/newsroom-desk.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEA-08",
+      "gate": "LANEA",
+      "breaks": "a shadow run publishes",
+      "file": "packages/newsroom/src/promotion.ts",
+      "find": "if (mode !== \"live\") return",
+      "replace": "if (mode === \"off\") return",
+      "tests": [
+        "tests/unit/newsroom-desk.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEA-09",
+      "gate": "LANEA",
+      "breaks": "a stopped run leaves its event behind",
+      "file": "packages/newsroom/src/desk.ts",
+      "find": "[\"DECIDED\", \"PACKED\", \"DRAFTED\", \"CHECKED\"].includes(e.last.state)",
+      "replace": "[\"DECIDED\"].includes(e.last.state)",
+      "tests": [
+        "tests/unit/newsroom-desk.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T37-01",
+      "gate": "T-37",
+      "breaks": "the writing model gets a tool",
+      "file": "scripts/lib/anthropic.ts",
+      "find": "  output_config: { effort: model.effort",
+      "replace": "  tools: [{ type: \"web_fetch_20260318\", name: \"web_fetch\" }],\n  output_config: { effort: model.effort",
+      "tests": [
+        "tests/gates/t37.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T37-02",
+      "gate": "T-37",
+      "breaks": "the document is part of the instructions",
+      "file": "scripts/newsroom.ts",
+      "find": "system: models.prompts.draft, input",
+      "replace": "system: models.prompts.draft + documentText, input",
+      "tests": [
+        "tests/gates/t37.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T37-03",
+      "gate": "T-37",
+      "breaks": "extra fields of an answer are let through",
+      "file": "packages/newsroom/src/draft.ts",
+      "find": "|| Object.keys(value).sort().join() !== keys.toSorted().join()",
+      "replace": "",
+      "tests": [
+        "tests/gates/t37.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEB-01",
+      "gate": "LANEB",
+      "breaks": "a missed planted error is forgiven",
+      "file": "packages/newsroom/src/verify.ts",
+      "find": "if (missed > 0) return",
+      "replace": "if (missed > 99) return",
+      "tests": [
+        "tests/unit/lane-b.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEB-02",
+      "gate": "LANEB",
+      "breaks": "\"not enough\" counts as support",
+      "file": "packages/newsroom/src/verify.ts",
+      "find": "const isSupported = (await context.ask(question)) === \"supported\";",
+      "replace": "const isSupported = (await context.ask(question)) !== \"contradicted\";",
+      "tests": [
+        "tests/unit/lane-b.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEB-03",
+      "gate": "LANEB",
+      "breaks": "an answer that is no verdict counts as support",
+      "file": "scripts/lib/models.ts",
+      "find": "?? \"not_enough\"",
+      "replace": "?? \"supported\"",
+      "tests": [
+        "tests/unit/lane-b.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEB-04",
+      "gate": "LANEB",
+      "breaks": "a figure typed by the model passes",
+      "file": "packages/newsroom/src/verify.ts",
+      "find": "for (const issue of lintQuarantinedProse(literal(claim)))",
+      "replace": "for (const issue of lintQuarantinedProse(\"\").concat([]))",
+      "tests": [
+        "tests/unit/lane-b.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEB-05",
+      "gate": "LANEB",
+      "breaks": "the budget is not kept",
+      "file": "packages/newsroom/src/budget.ts",
+      "find": "if (reserved + worst > capMicros) throw",
+      "replace": "if (false) throw",
+      "tests": [
+        "tests/unit/lane-b.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEB-06",
+      "gate": "LANEB",
+      "breaks": "the day has no cap",
+      "file": "packages/newsroom/src/budget.ts",
+      "find": "n <= GRANTS_PER_DAY",
+      "replace": "n <= 99",
+      "tests": [
+        "tests/unit/lane-b.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEB-07",
+      "gate": "LANEB",
+      "breaks": "the model checks its own text",
+      "file": "scripts/lib/models.ts",
+      "find": "if (lock.drafter.id === lock.verifier.id) throw",
+      "replace": "if (false) throw",
+      "tests": [
+        "tests/unit/lane-b.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEB-08",
+      "gate": "LANEB",
+      "breaks": "a changed prompt goes unnoticed",
+      "file": "scripts/lib/models.ts",
+      "find": "!== lock.prompts[name].sha256) throw",
+      "replace": "=== \"\") throw",
+      "tests": [
+        "tests/unit/lane-b.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEB-09",
+      "gate": "LANEB",
+      "breaks": "the text can change after its checks",
+      "file": "packages/newsroom/src/checks.ts",
+      "find": " || doc.verification.contentSha256 !== briefContentHash(doc)",
+      "replace": "",
+      "tests": [
+        "tests/unit/lane-b.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEB-10",
+      "gate": "LANEB",
+      "breaks": "ten copied words pass",
+      "file": "packages/newsroom/src/verify.ts",
+      "find": "if (maxRunWords >= 10)",
+      "replace": "if (maxRunWords >= 999)",
+      "tests": [
+        "tests/unit/lane-b.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEB-11",
+      "gate": "LANEB",
+      "breaks": "a passage that is not in the document passes",
+      "file": "packages/newsroom/src/verify.ts",
+      "find": "documentText.slice(p.start, p.end) !== p.text",
+      "replace": "false",
+      "tests": [
+        "tests/unit/lane-b.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEB-12",
+      "gate": "LANEB",
+      "breaks": "an answer that was cut short is used",
+      "file": "scripts/lib/anthropic.ts",
+      "find": "if (stop_reason !== \"end_turn\") throw",
+      "replace": "if (false) throw",
+      "tests": [
+        "tests/unit/lane-b.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEB-13",
+      "gate": "LANEB",
+      "breaks": "a sealed draft of another run is opened",
+      "file": "scripts/lib/seal.ts",
+      "find": ".setAAD(Buffer.from(context)).setAuthTag",
+      "replace": ".setAuthTag",
+      "tests": [
+        "tests/unit/newsroom-desk.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEB-14",
+      "gate": "LANEB",
+      "breaks": "the container has a network",
+      "file": "scripts/in-container.sh",
+      "find": "  --network none ",
+      "replace": "  ",
+      "tests": [
+        "tests/unit/newsroom-desk.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STATUS-01",
+      "gate": "STATUS",
+      "breaks": "a missed release is not reported",
+      "file": "packages/newsroom/src/status.ts",
+      "find": "...status.missed.map((m) => `Missed:",
+      "replace": "...status.missed.slice(99).map((m) => `Missed:",
+      "tests": [
+        "tests/unit/newsroom-desk.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STATUS-02",
+      "gate": "STATUS",
+      "breaks": "silent clocks are not noticed",
+      "file": "packages/newsroom/src/status.ts",
+      "find": "silent === null || silent > SILENT_HOURS",
+      "replace": "false",
+      "tests": [
+        "tests/unit/newsroom-desk.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STATUS-03",
+      "gate": "STATUS",
+      "breaks": "the audit forgets releases that came late",
+      "file": "packages/newsroom/src/status.ts",
+      "find": "...status.late.map(",
+      "replace": "...status.late.slice(99).map(",
+      "tests": [
+        "tests/unit/newsroom-desk.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STATUS-04",
+      "gate": "STATUS",
+      "breaks": "a revision erases the first figure or leaves no note",
+      "file": "packages/newsroom/src/revisions.ts",
+      "find": "return notes.length === 0 ? doc :",
+      "replace": "return notes.length >= 0 ? doc :",
+      "tests": [
+        "tests/unit/evidence.spec.ts",
+        "tests/unit/briefs.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STATUS-05",
+      "gate": "STATUS",
+      "breaks": "a hold never ends",
+      "file": "packages/newsroom/src/ledger.ts",
+      "find": "hoursBetween(step.atUtc, nowUtc) >= HOLD_HOURS",
+      "replace": "false",
+      "tests": [
+        "tests/unit/newsroom-sense.spec.ts"
+      ]
+    },
+    {
+      "id": "M-BRIEF-13",
+      "gate": "BRIEFS",
+      "breaks": "a fixed number of briefs is expected again",
+      "file": "packages/compiler/src/content/newsCatalog.ts",
+      "find": "if (names.length > MAX_BRIEFS) throw",
+      "replace": "if (names.length !== 3) throw",
+      "tests": [
+        "tests/unit/briefs.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T61-20",
+      "gate": "T-61",
+      "breaks": "links between the sections stay when ads are possible",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "if (separateCohorts || links.length === 0) return \"\";",
+      "replace": "if (links.length === 0) return \"\";",
+      "tests": [
+        "tests/gates/t61.spec.ts"
+      ]
+    },
+    {
+      "id": "M-LANEA-01",
+      "gate": "LANEA",
+      "breaks": "the change over the month and over the year are swapped",
+      "file": "packages/newsroom/src/releases/cpi.ts",
+      "find": "[cells!.at(-2)!, cells!.at(-1)!]",
+      "replace": "[cells!.at(-1)!, cells!.at(-2)!]",
+      "tests": [
+        "tests/unit/releases.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CONTROL-01",
+      "gate": "CONTROL",
+      "breaks": "a switch publishes although NEWSROOM_MODE forbids it",
+      "file": "packages/newsroom/src/control.ts",
+      "find": "Math.min(MODES.indexOf(limit), MODES.indexOf(asked))",
+      "replace": "MODES.indexOf(asked)",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CONTROL-02",
+      "gate": "CONTROL",
+      "breaks": "a paused newsroom keeps running",
+      "file": "packages/newsroom/src/control.ts",
+      "find": "return cadence === \"paused\" || mode === \"off\" ?",
+      "replace": "return mode === \"off\" ?",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CONTROL-03",
+      "gate": "CONTROL",
+      "breaks": "the first change holds forever",
+      "file": "packages/newsroom/src/control.ts",
+      "find": "keys.at(-1) ?? null",
+      "replace": "keys.at(0) ?? null",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CONTROL-04",
+      "gate": "CONTROL",
+      "breaks": "a record with unknown fields is obeyed",
+      "file": "packages/newsroom/src/control.ts",
+      "find": "Object.keys(v).sort().join() !== FIELDS || ",
+      "replace": "",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CONTROL-05",
+      "gate": "CONTROL",
+      "breaks": "a change that lost a race is reported as made",
+      "file": "packages/newsroom/src/control.ts",
+      "find": "if (!(await store.createOnly(keyOf(seq), new TextEncoder().encode(text)))) throw",
+      "replace": "if ((await store.createOnly(keyOf(seq), new TextEncoder().encode(text))) === null) throw",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CONTROL-06",
+      "gate": "CONTROL",
+      "breaks": "the clock ignores the cadence",
+      "file": "edge/clock/src/index.ts",
+      "find": "startsSlot(at, now.cadence)",
+      "replace": "startsSlot(at, 10)",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CONTROL-07",
+      "gate": "CONTROL",
+      "breaks": "the clock runs on a default when the switches cannot be read",
+      "file": "edge/clock/src/index.ts",
+      "find": "await readControl(readerOf(env.NEWSROOM_R2))",
+      "replace": "await readControl(readerOf(env.NEWSROOM_R2)).catch(() => null)",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CONTROL-08",
+      "gate": "CONTROL",
+      "breaks": "the clock misses the newest of many changes",
+      "file": "edge/clock/src/index.ts",
+      "find": "if (!found.truncated) return keys;",
+      "replace": "return keys;",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CONTROL-09",
+      "gate": "CONTROL",
+      "breaks": "a run that is going publishes after the owner paused it",
+      "file": "packages/newsroom/src/desk.ts",
+      "find": "if (mode === \"off\") return {",
+      "replace": "if (mode === undefined) return {",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CONTROL-10",
+      "gate": "CONTROL",
+      "breaks": "a run takes a ten-minute slot at every cadence",
+      "file": "scripts/newsroom.ts",
+      "find": "slotOf(at, now.cadence)",
+      "replace": "slotOf(at, 10)",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CONTROL-11",
+      "gate": "CONTROL",
+      "breaks": "a lost brief is sent again in every slot",
+      "file": "packages/newsroom/src/desk.ts",
+      "find": " && minutes % 60 < now.cadence",
+      "replace": "",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CONTROL-12",
+      "gate": "CONTROL",
+      "breaks": "a lost brief is published in shadow mode",
+      "file": "packages/newsroom/src/desk.ts",
+      "find": "if (now.mode !== \"live\") return [];",
+      "replace": "if (now.mode === \"off\") return [];",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CONTROL-13",
+      "gate": "CONTROL",
+      "breaks": "anybody who may start a workflow changes the switches",
+      "file": ".github/workflows/newsroom-control.yml",
+      "find": "github.actor != github.repository_owner || ",
+      "replace": "",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CONTROL-14",
+      "gate": "CONTROL",
+      "breaks": "a revision is published although the owner switched to shadow",
+      "file": ".github/workflows/source-watch.yml",
+      "find": "needs.switches.outputs.mode == 'live'",
+      "replace": "needs.switches.result == 'success'",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CONTROL-15",
+      "gate": "CONTROL",
+      "breaks": "the clock ticks too rarely for 25 and 45 minutes",
+      "file": "edge/worker/deployment.ts",
+      "find": "cron: \"*/5 * * * *\"",
+      "replace": "cron: \"*/10 * * * *\"",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-CONTROL-16",
+      "gate": "CONTROL",
+      "breaks": "a new cadence also changes the mode",
+      "file": "packages/newsroom/src/control.ts",
+      "find": "last === null || isWhole ? UNTOUCHED : await readKey(store, last)",
+      "replace": "UNTOUCHED",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T04-21",
+      "gate": "T-04",
+      "breaks": "an IPv4 address inside an IPv6 one reaches the internal network",
+      "file": "packages/contracts/src/safeFetch.ts",
+      "find": "if (!/^[23][0-9a-f]{3}$/.test(first)) return true;",
+      "replace": "if (/^(?:f[cdef].*|0?)$/.test(first)) return true;",
+      "tests": [
+        "tests/gates/t04.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T04-22",
+      "gate": "T-04",
+      "breaks": "a 6to4 address tunnels to the metadata service",
+      "file": "packages/contracts/src/safeFetch.ts",
+      "find": "first === \"2002\"",
+      "replace": "first === \"2003\"",
+      "tests": [
+        "tests/gates/t04.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T25-09",
+      "gate": "T-25",
+      "breaks": "a quotation may link to any publisher",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "block.kind === \"quote\" && !isOfficialUrl(block.sourceUrl)",
+      "replace": "block.kind === \"quote\" && block.sourceUrl === \"x\"",
+      "tests": [
+        "tests/gates/t25.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T25-10",
+      "gate": "T-25",
+      "breaks": "a Reserve Bank enters the list of official hosts",
+      "file": "packages/contracts/src/sourceRef.ts",
+      "find": "[\"www.federalreserve.gov\", \"federalreserve.gov\"]",
+      "replace": "[\"www.federalreserve.gov\", \"federalreserve.gov\", \"fred.stlouisfed.org\"]",
+      "tests": [
+        "tests/gates/t25.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T32-03",
+      "gate": "T-32",
+      "breaks": "a partner link appears on every page",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "<a href=\"/corrections\">Corrections</a>",
+      "replace": "<a href=\"/corrections\">Corrections</a> <a href=\"https://partner.example/offer\">Compare rates</a>",
+      "tests": [
+        "tests/gates/t32.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T32-04",
+      "gate": "T-32",
+      "breaks": "a picture appears on every page",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "<nav class=\"lb-nav\" aria-label=\"Primary\">",
+      "replace": "<img src=\"/share.png\" alt=\"\"><nav class=\"lb-nav\" aria-label=\"Primary\">",
+      "tests": [
+        "tests/gates/t32.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T02-05",
+      "gate": "T-02",
+      "breaks": "a framework becomes a dependency",
+      "file": "package.json",
+      "find": "\"undici\": \"8.14.1\"",
+      "replace": "\"undici\": \"8.14.1\",\n    \"next\": \"16.5.1\"",
+      "tests": [
+        "tests/gates/t02.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DEPLOY-09",
+      "gate": "DEPLOY",
+      "breaks": "the journal of takedowns can be overwritten",
+      "file": "scripts/deploy-edge.ts",
+      "find": "/lock`, { json: { rules: JOURNAL_LOCKS } }",
+      "replace": "/lock`, { json: { rules: [] } }",
+      "tests": [
+        "tests/unit/deploy-edge.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DEPLOY-10",
+      "gate": "DEPLOY",
+      "breaks": "the pageview archive is locked for 18 days instead of 180",
+      "file": "edge/worker/deployment.ts",
+      "find": "180 * 86_400",
+      "replace": "18 * 86_400",
+      "tests": [
+        "tests/unit/deploy-edge.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-34",
+      "gate": "OPS",
+      "breaks": "a claim that was struck comes back",
+      "file": "scripts/lib/publicTree.ts",
+      "find": "file === STRIKES_THEM ? [] :",
+      "replace": "file !== STRIKES_THEM ? [] :",
+      "tests": [
+        "tests/unit/public-tree.spec.ts"
+      ]
+    },
+    {
+      "id": "M-MATH-15",
+      "gate": "MATH",
+      "breaks": "the calculator library reads the clock",
+      "file": "packages/federal-math/src/common.ts",
+      "find": "export function roundTo(",
+      "replace": "void Date.now();\nexport function roundTo(",
+      "tests": [
+        "tests/unit/library-guards.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T20-01",
+      "gate": "T-20",
+      "breaks": "a page of any size compiles",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "if (brotliBytes > MAX_PAGE_BROTLI_BYTES) {",
+      "replace": "if (false) {",
+      "tests": [
+        "tests/gates/t20.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T20-02",
+      "gate": "T-20",
+      "breaks": "two builds of the same source differ",
+      "file": "packages/compiler/src/releaseCalendar.ts",
+      "find": "    \"CALSCALE:GREGORIAN\",",
+      "replace": "    \"CALSCALE:GREGORIAN\",\n    `X-BUILD:${process.hrtime.bigint()}`,",
+      "tests": [
+        "tests/gates/t20.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T20-03",
+      "gate": "T-20",
+      "breaks": "a page shows the time it was built",
+      "file": "packages/compiler/src/buildSite.ts",
+      "find": "writeAsset(\"robots.txt\", generateRobotsTxt());",
+      "replace": "writeAsset(\"robots.txt\", `${generateRobotsTxt()}# ${nowUtc}\\n`);",
+      "tests": [
+        "tests/gates/t20.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T61-21",
+      "gate": "T-61",
+      "breaks": "Step 0 pages link to a search page",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "return [home, TOOLS_LINK, methodology, about, privacy];",
+      "replace": "return [home, TOOLS_LINK, { href: \"/search\", label: \"Search\" }, methodology, about, privacy];",
+      "tests": [
+        "tests/gates/t61.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T61-22",
+      "gate": "T-61",
+      "breaks": "a frame names the wrong hash, so browsers refuse its stylesheet",
+      "file": "packages/calculators/src/build.ts",
+      "find": "const cssSri = computeSriSha384(cssBytes);",
+      "replace": "const cssSri = computeSriSha384(jsBytes);",
+      "tests": [
+        "tests/gates/t61.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T61-23",
+      "gate": "T-61",
+      "breaks": "one calculator may load the scripts of all others",
+      "file": "edge/worker/src/headers.ts",
+      "find": "script-src ${origin}/tools/calc/${slug}/;",
+      "replace": "script-src ${origin}/tools/calc/;",
+      "tests": [
+        "tests/gates/t61.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-15",
+      "gate": "T-62",
+      "breaks": "the signature leaves out the calculator frame",
+      "file": "packages/calculators/src/build.ts",
+      "find": "      { path: framePublicPath, sha256: frameSha },\n",
+      "replace": "",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-16",
+      "gate": "T-62",
+      "breaks": "the signed record no longer has the form that R3.0 names",
+      "file": "packages/signing/canonical.ts",
+      "find": "sensitiveEvent: fields.sensitiveEvent !== \"none\",",
+      "replace": "sensitiveEvent: fields.sensitiveEvent,",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-17",
+      "gate": "T-62",
+      "breaks": "text around the signature block is accepted",
+      "file": "packages/signing/src/sshsig.ts",
+      "find": "const ARMOR_RE = /^-----BEGIN",
+      "replace": "const ARMOR_RE = /-----BEGIN",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-18",
+      "gate": "T-62",
+      "breaks": "bytes after the signature are ignored",
+      "file": "packages/signing/src/sshsig.ts",
+      "find": "if (off !== buf.length) throw",
+      "replace": "if (false) throw",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T62-19",
+      "gate": "T-62",
+      "breaks": "bytes after the FIDO counter are ignored",
+      "file": "packages/signing/src/sshsig.ts",
+      "find": "if (sOff + 5 !== sigBlob.length) {",
+      "replace": "if (sOff + 5 > sigBlob.length) {",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-T59-09",
+      "gate": "T-59",
+      "breaks": "a key that is not Ed25519 enters the registry",
+      "file": "packages/signing/src/keyRegistry.ts",
+      "find": "asymmetricKeyType !== \"ed25519\"",
+      "replace": "asymmetricKeyType === undefined",
+      "tests": [
+        "tests/gates/t59.spec.ts"
+      ]
+    },
+    {
+      "id": "M-OPS-35",
+      "gate": "OPS",
+      "breaks": "an editor signs calculator files that differ from the ones on disk",
+      "file": "scripts/sign-page.ts",
+      "find": "for (const { path: urlPath, sha256 } of entry.sameOriginAssets) read(",
+      "replace": "for (const { path: urlPath, sha256 } of entry.sameOriginAssets.slice(0, 0)) read(",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-ZONE-01",
+      "gate": "ZONE",
+      "breaks": "Cloudflare may put its bot script into every page",
+      "file": "scripts/audit-cf-zone.ts",
+      "find": "    expect(\"bot_management.enable_js\", bots[\"enable_js\"], \"false\");\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/edge-operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-ZONE-02",
+      "gate": "ZONE",
+      "breaks": "only the first page of Web Analytics sites is read",
+      "file": "scripts/audit-cf-zone.ts",
+      "find": "for (let page = 1, pages = 1; page <= pages; page++) {",
+      "replace": "for (let page = 1, pages = 1; page <= Math.min(pages, 1); page++) {",
+      "tests": [
+        "tests/unit/edge-operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-ZONE-03",
+      "gate": "ZONE",
+      "breaks": "a refused question counts as a good answer",
+      "file": "scripts/audit-cf-zone.ts",
+      "find": "      errors.push(`Cloudflare could not be asked about ${what}: HTTP ${response.status}`);\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/edge-operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-ZONE-04",
+      "gate": "ZONE",
+      "breaks": "a rule for everybody but Google passes as the rule for Google",
+      "file": "scripts/audit-cf-zone.ts",
+      "find": "  if (/\\b(?:and|not|xor)\\b|&&|!|\\^\\^/.test(plain)) return false;\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/edge-operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-ZONE-05",
+      "gate": "ZONE",
+      "breaks": "a rule that blocks Google's crawlers first goes unnoticed",
+      "file": "scripts/audit-cf-zone.ts",
+      "find": "if (enabled.slice(0, at).some(",
+      "replace": "if (enabled.slice(at).some(",
+      "tests": [
+        "tests/unit/edge-operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-ZONE-06",
+      "gate": "ZONE",
+      "breaks": "Bot Fight Mode may stop Google's crawlers",
+      "file": "scripts/audit-cf-zone.ts",
+      "find": "if (bots[\"fight_mode\"] === true) errors",
+      "replace": "if (false) errors",
+      "tests": [
+        "tests/unit/edge-operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-ZONE-07",
+      "gate": "ZONE",
+      "breaks": "pages with ads are deployed without a look at the crawler rule",
+      "file": ".github/workflows/deploy-edge.yml",
+      "find": "          REQUIRE_GOOGLE_CRAWLER_WAF_SKIP: ${{ vars.ADSENSE_PUBLISHER_ID != '' }}\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-ARCHIVE-01",
+      "gate": "ARCHIVE",
+      "breaks": "the archive stores each reader's request, with address and cookies",
+      "file": "scripts/pageview-archive.ts",
+      "find": "  if (!holds(actual[\"field_names\"], fields)) problems",
+      "replace": "  if (!fields.every((f) => (actual[\"field_names\"] as readonly string[]).includes(f))) problems",
+      "tests": [
+        "tests/unit/edge-operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-ARCHIVE-02",
+      "gate": "ARCHIVE",
+      "breaks": "a second job counts every reader twice",
+      "file": "scripts/pageview-archive.ts",
+      "find": "if (!job || jobs.length > 1) return",
+      "replace": "if (!job) return",
+      "tests": [
+        "tests/unit/edge-operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-ARCHIVE-03",
+      "gate": "ARCHIVE",
+      "breaks": "a lost answer makes a second job",
+      "file": "scripts/pageview-archive.ts",
+      "find": "await cloudflareApi({ ...access, attempts: 1 })(\"POST\"",
+      "replace": "await call(\"POST\"",
+      "tests": [
+        "tests/unit/edge-operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-ARCHIVE-04",
+      "gate": "ARCHIVE",
+      "breaks": "an error prints the archive's secret",
+      "file": "scripts/pageview-archive.ts",
+      "find": "text.replaceAll(writer.secretAccessKey, \"[secret]\")",
+      "replace": "text",
+      "tests": [
+        "tests/unit/edge-operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-ARCHIVE-05",
+      "gate": "ARCHIVE",
+      "breaks": "a missing or shorter lock goes unnoticed",
+      "file": "scripts/pageview-archive.ts",
+      "find": "    if (!found) problems.push(",
+      "replace": "    if (rules.length === 0 && !found) problems.push(",
+      "tests": [
+        "tests/unit/edge-operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-ARCHIVE-06",
+      "gate": "ARCHIVE",
+      "breaks": "an archive that receives nothing passes",
+      "file": "scripts/pageview-archive.ts",
+      "find": "  if (typeof job[\"error_message\"] === \"string\" && job[\"error_message\"] !== \"\") problems",
+      "replace": "  if (false) problems",
+      "tests": [
+        "tests/unit/edge-operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-ARCHIVE-07",
+      "gate": "ARCHIVE",
+      "breaks": "the Worker's log cannot be archived",
+      "file": "edge/worker/deployment.ts",
+      "find": "    logpush: true,",
+      "replace": "    logpush: false,",
+      "tests": [
+        "tests/unit/deploy-edge.spec.ts"
+      ]
+    },
+    {
+      "id": "M-ARCHIVE-08",
+      "gate": "ARCHIVE",
+      "breaks": "releases go out with a publisher ID and no archive",
+      "file": ".github/workflows/deploy-edge.yml",
+      "find": "run: node scripts/pageview-archive.ts\n",
+      "replace": "run: echo skipped\n",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DEPLOY-11",
+      "gate": "DEPLOY",
+      "breaks": "a kill-sheet can be deleted from the control bucket",
+      "file": "scripts/deploy-edge.ts",
+      "find": "    await call(\"PUT\", `/r2/buckets/${target.controlBucket}/lock`, { json: { rules: CONTROL_LOCKS } });\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/deploy-edge.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DEPLOY-12",
+      "gate": "DEPLOY",
+      "breaks": "a failed ping makes the monitor compare the site with an old release",
+      "file": ".github/workflows/deploy-edge.yml",
+      "find": "!cancelled() && (steps.check.outcome == 'success' || steps.recheck.outcome == 'success')",
+      "replace": "success() || (failure() && steps.recheck.outcome == 'success')",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DEPLOY-13",
+      "gate": "DEPLOY",
+      "breaks": "a release is deployed without its provenance being checked",
+      "file": ".github/workflows/deploy-edge.yml",
+      "find": "gh attestation verify release-bundle.tar.gz",
+      "replace": "echo release-bundle.tar.gz",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DEPLOY-14",
+      "gate": "DEPLOY",
+      "breaks": "one release overwrites the signed manifest of another",
+      "file": "scripts/sign-edge-manifest.ts",
+      "find": ", when: \"absent\" });",
+      "replace": " });",
+      "tests": [
+        "tests/unit/edge-operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DEPLOY-15",
+      "gate": "DEPLOY",
+      "breaks": "a stray name in the control bucket is written to the local disk",
+      "file": "scripts/sign-edge-manifest.ts",
+      "find": "      if (sequenceFromControlObjectKey(EDGE_MANIFEST.prefix, key) === null) throw new Error(`Unexpected object ${key} in the control bucket`);\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/edge-operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DISCOVERY-10",
+      "gate": "DISCOVERY",
+      "breaks": "feeds name no hub",
+      "file": "packages/compiler/src/siteArtifacts.ts",
+      "find": "    `  <link rel=\"hub\" href=\"${WEBSUB_HUB}\"/>`,\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/discovery.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DISCOVERY-11",
+      "gate": "DISCOVERY",
+      "breaks": "a removed page is not announced to feed readers",
+      "file": "scripts/ping-websub.ts",
+      "find": "[...changes.added, ...changes.changed, ...changes.removed]",
+      "replace": "[...changes.added, ...changes.changed]",
+      "tests": [
+        "tests/unit/edge-operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DISCOVERY-12",
+      "gate": "DISCOVERY",
+      "breaks": "robots.txt shuts out the AdSense crawler",
+      "file": "packages/compiler/src/siteArtifacts.ts",
+      "find": "    \"User-agent: Mediapartners-Google\",\n    \"Allow: /\",",
+      "replace": "    \"User-agent: Mediapartners-Google\",\n    \"Disallow: /\",",
+      "tests": [
+        "tests/unit/discovery.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DISCOVERY-13",
+      "gate": "DISCOVERY",
+      "breaks": "a GDP estimate is a day late in the calendar",
+      "file": "packages/compiler/src/releaseCalendar.ts",
+      "find": "[28, 25, 31, 29, 27, 25, 29, 25,",
+      "replace": "[28, 25, 31, 29, 28, 25, 29, 25,",
+      "tests": [
+        "tests/unit/release-calendar.spec.ts"
+      ]
+    },
+    {
+      "id": "M-DISCOVERY-14",
+      "gate": "DISCOVERY",
+      "breaks": "calendars lose their RFC 7986 name",
+      "file": "packages/compiler/src/releaseCalendar.ts",
+      "find": "    `NAME:${escapeText(calendar.name)}`,\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/release-calendar.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PACKAGE-01",
+      "gate": "PACKAGE",
+      "breaks": "the npm package cannot be published",
+      "file": "scripts/build-federal-math.ts",
+      "find": "const { private: _private, exports: _exports, ...manifest }",
+      "replace": "const { exports: _exports, ...manifest }",
+      "tests": [
+        "tests/unit/federal-math-package.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PACKAGE-02",
+      "gate": "PACKAGE",
+      "breaks": "the npm package has no types",
+      "file": "scripts/build-federal-math.ts",
+      "find": "    declaration: true,\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/federal-math-package.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PART3-01",
+      "gate": "T-53",
+      "breaks": "live T-53 allows Last-Modified on a nonce-stamped monetized page",
+      "file": "scripts/verify-t53-live.ts",
+      "find": "  if (input.headers.get(\"Last-Modified\") !== null) errors.push(\"CRIT-01: Last-Modified on a page with a nonce\");\n",
+      "replace": "",
+      "tests": [
+        "tests/integration/e2e-edge-http.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PART3-02",
+      "gate": "T-53",
+      "breaks": "live T-53 ignores calculator frame CSP drift",
+      "file": "scripts/verify-t53-live.ts",
+      "find": "    if (csp !== expectedCsp) errors.push(`CRIT-06: calculator frame CSP drifted: got '${csp}'`);\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PART3-03",
+      "gate": "T-53",
+      "breaks": "live T-53 ignores Integrity-Policy on calculator frames",
+      "file": "scripts/verify-t53-live.ts",
+      "find": "    if (headers.get(\"Integrity-Policy\") !== null) {\n      errors.push(\"CRIT-06: calculator frame must omit Integrity-Policy\");\n    }\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PART3-04",
+      "gate": "T-62",
+      "breaks": "same-PR gate and product edits pass AGT-03",
+      "file": "scripts/check-gate-pr.ts",
+      "find": "  if (gateFiles.length > 0 && productFiles.length > 0) {",
+      "replace": "  if (false) {",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PART3-05",
+      "gate": "T-62",
+      "breaks": "unlabeled gate PRs pass AGT-03",
+      "file": "scripts/check-gate-pr.ts",
+      "find": "  if (gateFiles.length > 0 && !labelSet.has(\"gate-change\") && !labelSet.has(\"stage0-bootstrap\")) {",
+      "replace": "  if (false) {",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PART3-06",
+      "gate": "T-62",
+      "breaks": "browser integration gates are not protected by AGT-03",
+      "file": "scripts/check-gate-pr.ts",
+      "find": "  \"tests/integration/\",\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PART3-07",
+      "gate": "T-62",
+      "breaks": "git diff rename detection can mask a renamed gate file",
+      "file": "scripts/check-gate-pr.ts",
+      "find": "  const out = exec(\"git\", [\"diff\", \"--no-renames\", \"--name-only\", baseSha, headSha], {",
+      "replace": "  const out = exec(\"git\", [\"diff\", \"--name-only\", baseSha, headSha], {",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PART3-08",
+      "gate": "T-62",
+      "breaks": "stage0-governance skips check-gate-pr.ts",
+      "file": ".github/workflows/stage0-governance.yml",
+      "find": "        run: node scripts/check-gate-pr.ts\n",
+      "replace": "        run: echo skipped\n",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PART3-09",
+      "gate": "T-62",
+      "breaks": "drift-check skips local Stage 0 governance verification",
+      "file": ".github/workflows/drift-check.yml",
+      "find": "        run: node scripts/verify-stage0.mjs --ci\n",
+      "replace": "        run: echo skipped\n",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PART3-10",
+      "gate": "T-04",
+      "breaks": "Zone 2 offline release build runs with network access",
+      "file": "scripts/build-offline.sh",
+      "find": "  --network none --cap-drop ALL --security-opt no-new-privileges --user 65534:65534 \\\n",
+      "replace": "  --cap-drop ALL --security-opt no-new-privileges --user 65534:65534 \\\n",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PART3-11",
+      "gate": "T-04",
+      "breaks": "deploy-edge skips offline --network=none release rebuild",
+      "file": ".github/workflows/deploy-edge.yml",
+      "find": "        run: bash scripts/build-offline.sh\n",
+      "replace": "        run: echo skipped\n",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-PART3-12",
+      "gate": "T-04",
+      "breaks": "release-content skips offline --network=none build",
+      "file": ".github/workflows/release-content.yml",
+      "find": "          bash scripts/build-offline.sh\n",
+      "replace": "          pnpm run build:site\n",
+      "tests": [
+        "tests/unit/operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE0-01",
+      "gate": "T-01",
+      "breaks": "Stage 0 verifier ignores missing frozen-lockfile=true in .npmrc",
+      "file": "scripts/verify-stage0.mjs",
+      "find": "  assert(npmrc.includes(\"frozen-lockfile=true\"), \".npmrc missing frozen-lockfile=true\");\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/stage0-governance.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE0-02",
+      "gate": "T-01",
+      "breaks": "Stage 0 verifier ignores stale/phantom Active rows in ops/dependencies.md",
+      "file": "scripts/verify-stage0.mjs",
+      "find": "  for (const [, ledgerName, ledgerVer] of activeDevRows) {\n    assert(\n      Object.hasOwn(devDeps, ledgerName) && devDeps[ledgerName] === ledgerVer,\n      `ops/dependencies.md lists Active devDependency '${ledgerName}@${ledgerVer}' not matching package.json (SUP-06)`,\n    );\n  }\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/stage0-governance.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE0-03",
+      "gate": "T-62",
+      "breaks": "Stage 0 verifier allows non-ubuntu-24.04 workflow runners",
+      "file": "scripts/verify-stage0.mjs",
+      "find": "      assert(runner === \"ubuntu-24.04\", `Workflow ${f} must pin runs-on: ubuntu-24.04 (LOW-01), got '${runner}'`);",
+      "replace": "      assert(Boolean(runner), `Workflow ${f} must pin runs-on: ubuntu-24.04 (LOW-01), got '${runner}'`);",
+      "tests": [
+        "tests/unit/stage0-governance.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE0-04",
+      "gate": "T-62",
+      "breaks": "Stage 0 verifier allows actions/checkout without persist-credentials: false",
+      "file": "scripts/verify-stage0.mjs",
+      "find": "        if (/uses:\\s*actions\\/checkout@/.test(step)) {\n          assert(/^\\s*persist-credentials:\\s*false\\s*$/m.test(step), `Workflow ${f} job '${job.id}' actions/checkout must set persist-credentials: false (SUP-05)`);\n        }\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/stage0-governance.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE0-05",
+      "gate": "T-62",
+      "breaks": "Stage 0 verifier ignores mis-scoped GitHub environment secrets in ops/secrets.yaml",
+      "file": "scripts/verify-stage0.mjs",
+      "find": "              assert(\n                allowed.envs.has(envName),\n                `Workflow ${f} job '${job.id}' uses secret '${refName}' in environment '${envName}', which is not authorized by ops/secrets.yaml store '${entry.store}'`,\n              );",
+      "replace": "              assert(\n                true,\n                `Workflow ${f} job '${job.id}' uses secret '${refName}' in environment '${envName}', which is not authorized by ops/secrets.yaml store '${entry.store}'`,\n              );",
+      "tests": [
+        "tests/unit/stage0-governance.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE0-06",
+      "gate": "T-62",
+      "breaks": "Stage 0 verifier ignores branch-protection status checks that match no PR workflow job",
+      "file": "scripts/verify-stage0.mjs",
+      "find": "  for (const ctx of bp.required_status_checks?.contexts ?? []) {\n    assert(\n      prCheckNames.has(ctx),\n      `ops/branch-protection.json required status check '${ctx}' does not match any non-matrix pull_request workflow job targeting main`,\n    );\n  }\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/stage0-governance.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE0-07",
+      "gate": "T-62",
+      "breaks": "Stage 0 verifier ignores unknown root keys in gates/registry.yaml",
+      "file": "scripts/verify-stage0.mjs",
+      "find": "  for (const key of Object.keys(reg)) {\n    assert(rootAllowed.has(key), `gates/registry.yaml has unknown root key '${key}'`);\n  }\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/stage0-governance.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE0-08",
+      "gate": "T-62",
+      "breaks": "Stage 0 verifier ignores missing 31 U.S.C. § 333(b) statutory citation in R3.15 legal register",
+      "file": "scripts/verify-stage0.mjs",
+      "find": "    assert(r315.includes(statute), `R3.15 legal register missing required statutory citation: ${statute}`);",
+      "replace": "    assert(Boolean(statute), `R3.15 legal register missing required statutory citation: ${statute}`);",
+      "tests": [
+        "tests/unit/stage0-governance.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE0-09",
+      "gate": "T-62",
+      "breaks": "Stage 0 verifier skips automatic owner signature verification when key registry is ACTIVE",
+      "file": "scripts/verify-stage0.mjs",
+      "find": "    assert(\n      registryOutcome.status === \"verified\",\n      `owner signature on trust/key_registry.json failed: ${registryOutcome.status === \"unavailable\" ? registryOutcome.detail : \"unknown\"}`,\n    );",
+      "replace": "    assert(\n      Boolean(registryOutcome),\n      `owner signature on trust/key_registry.json failed: ${registryOutcome.status === \"unavailable\" ? registryOutcome.detail : \"unknown\"}`,\n    );",
+      "tests": [
+        "tests/unit/stage0-governance.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE0-10",
+      "gate": "T-62",
+      "breaks": "Stage 0 verifier ignores stray signature artifacts while ceremony is still AWAITING_OWNER_HARDWARE_CEREMONY",
+      "file": "scripts/verify-stage0.mjs",
+      "find": "    assert(\n      presentSigArtifacts.length === 0,\n      `Signature artifacts present while trust/key_registry.json is AWAITING_OWNER_HARDWARE_CEREMONY: ${presentSigArtifacts.join(\", \")}`,\n    );",
+      "replace": "    assert(\n      presentSigArtifacts.length >= 0,\n      `Signature artifacts present while trust/key_registry.json is AWAITING_OWNER_HARDWARE_CEREMONY: ${presentSigArtifacts.join(\", \")}`,\n    );",
+      "tests": [
+        "tests/unit/stage0-governance.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE0-11",
+      "gate": "T-62",
+      "breaks": "loadAttributions permits author to review their own page (R3.13)",
+      "file": "packages/compiler/src/trustStore.ts",
+      "find": "    if (authorId === reviewerId || authorName.trim().toLowerCase() === reviewerName.trim().toLowerCase()) {\n      throw new Error(`${what} violates R3.13 invariant: reviewer must not equal author`);\n    }\n",
+      "replace": "",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE0-12",
+      "gate": "T-62",
+      "breaks": "owner-key-ceremony accepts non-FIDO ssh-ed25519 key lines",
+      "file": "scripts/owner-key-ceremony.ts",
+      "find": "  if (!SK_PUBLIC_KEY_LINE_RE.test(primary)) throw new Error(\"Primary public key is not a valid sk-ssh-ed25519@openssh.com key line\");\n",
+      "replace": "",
+      "tests": [
+        "tests/integration/sshsig-e2e.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE1-01",
+      "gate": "T-62",
+      "breaks": "impossible calendar dates roll over silently in UTC/date parsers",
+      "file": "packages/contracts/src/types.ts",
+      "find": "  return d.getUTCFullYear() === year && d.getUTCMonth() + 1 === month && d.getUTCDate() === day;",
+      "replace": "  return Number.isFinite(d.getTime());",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE1-02",
+      "gate": "T-25",
+      "breaks": "validateSourceRef accepts non-default ports on official URLs",
+      "file": "packages/contracts/src/sourceRef.ts",
+      "find": "  if (parsed.port !== \"\") {\n    errors.push(`SourceRef URL must not specify a non-default port: ${parsed.port}`);\n  }",
+      "replace": "",
+      "tests": [
+        "tests/gates/t25.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE1-03",
+      "gate": "T-62",
+      "breaks": "malformed nowUtc bypasses key revocation via NaN comparisons",
+      "file": "packages/signing/src/verify.ts",
+      "find": "  const now = Date.parse(parseUtcTimestamp(params.nowUtc));",
+      "replace": "  const now = Date.parse(params.nowUtc);",
+      "tests": [
+        "tests/gates/t62.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE1-04",
+      "gate": "T-59",
+      "breaks": "verifyOwnerDocumentSignature accepts non-Ed25519 owner keys",
+      "file": "packages/signing/src/keyRegistry.ts",
+      "find": "    if (keyType !== \"ed25519\") {\n      return { kind: \"failed\", detail: \"Owner root key is not an Ed25519 key\" };\n    }",
+      "replace": "",
+      "tests": [
+        "tests/gates/t59.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE1-05",
+      "gate": "T-59",
+      "breaks": "verifyControlRecord accepts non-Ed25519 owner verification keys",
+      "file": "packages/signing/src/controlRecord.ts",
+      "find": "    if (pubKey.asymmetricKeyType !== \"ed25519\") {\n      return { status: \"rejected\", reason: \"invalid_signature\", detail: \"Control record verification key is not Ed25519\" };\n    }",
+      "replace": "",
+      "tests": [
+        "tests/gates/t59.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE1-06",
+      "gate": "T-59",
+      "breaks": "verifyControlRecord ignores invalid schemaVersion or unknown riskDirection",
+      "file": "packages/signing/src/controlRecord.ts",
+      "find": "  if (rec.schemaVersion !== 1 || (rec.riskDirection !== \"risk_increasing\" && rec.riskDirection !== \"risk_decreasing\")) {",
+      "replace": "  if (false) {",
+      "tests": [
+        "tests/gates/t59.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE1-07",
+      "gate": "T-55",
+      "breaks": "positive prose figure silently matches negative claim atom without downward verb",
+      "file": "packages/contracts/src/proseLinter.ts",
+      "find": "        if (val > 0 && atomNum < 0 && !clauseHasDownVerb) {\n          matchedMagnitudeOnly = true;\n          return false;\n        }",
+      "replace": "",
+      "tests": [
+        "tests/gates/t55.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE1-08",
+      "gate": "T-55",
+      "breaks": "explicit negative prose figure silently matches positive claim atom",
+      "file": "packages/contracts/src/proseLinter.ts",
+      "find": "        if (val < 0 && atomNum >= 0) {\n          matchedMagnitudeOnly = true;\n          return false;\n        }",
+      "replace": "",
+      "tests": [
+        "tests/gates/t55.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE1-09",
+      "gate": "T-55",
+      "breaks": "non-US decimal comma silently splits into separate integers",
+      "file": "packages/contracts/src/proseLinter.ts",
+      "find": "    if (tok.kind === \"locale_decimal\") {\n      issues.push({\n        code: \"LOCALE_DECIMAL_COMMA\",\n        severity: \"error\",\n        detail: `Non-US decimal comma '${tok.raw}' is forbidden in numeric prose`,\n      });\n      continue;\n    }",
+      "replace": "",
+      "tests": [
+        "tests/gates/t55.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE1-10",
+      "gate": "T-55",
+      "breaks": "impossible calendar dates in prose pass claim verification",
+      "file": "packages/contracts/src/proseLinter.ts",
+      "find": "      if (tok.dateValid === false) {\n        issues.push({\n          code: \"MALFORMED_DATE\",\n          severity: \"error\",\n          detail: `Date '${tok.raw}' is not a valid calendar date`,\n        });\n        continue;\n      }",
+      "replace": "",
+      "tests": [
+        "tests/gates/t55.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE1-11",
+      "gate": "T-55",
+      "breaks": "curly quotation marks evade N12 unbound inline quote check",
+      "file": "packages/contracts/src/proseLinter.ts",
+      "find": "    for (const qm of s.text.matchAll(/\"([^\"]{4,})\"|\\u201C([^\\u201D]{4,})\\u201D|\\u00AB([^\\u00BB]{4,})\\u00BB/g)) {",
+      "replace": "    for (const qm of s.text.matchAll(/\"([^\"]{4,})\"/g)) {",
+      "tests": [
+        "tests/gates/t55.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE1-12",
+      "gate": "T-36",
+      "breaks": "ad-boot crashes when PerformanceObserver is undefined",
+      "file": "packages/ad-boot/src/ad-boot.ts",
+      "find": "  if (typeof PerformanceObserver !== \"undefined\" && PerformanceObserver.supportedEntryTypes?.includes(\"largest-contentful-paint\")) {",
+      "replace": "  if (PerformanceObserver.supportedEntryTypes?.includes(\"largest-contentful-paint\")) {",
+      "tests": [
+        "tests/gates/t36.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE1-13",
+      "gate": "T-25",
+      "breaks": "case-folded authorId or matching authorName/reviewerName evades self-review check in renderer",
+      "file": "packages/compiler/src/renderer.ts",
+      "find": "    (page.attribution.authorId.trim().toLowerCase() === page.attribution.reviewerId.trim().toLowerCase() ||\n      page.attribution.authorName.trim().toLowerCase() === page.attribution.reviewerName.trim().toLowerCase())",
+      "replace": "    false",
+      "tests": [
+        "tests/gates/t25.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE1-14",
+      "gate": "STEP0",
+      "breaks": "the 4,000 US pageview traffic floor is gone",
+      "file": "packages/step0-gate/src/index.ts",
+      "find": "export const STEP0_MIN_US_PVS = 4000;",
+      "replace": "export const STEP0_MIN_US_PVS = 0;",
+      "tests": [
+        "packages/step0-gate/tests/step0-gate.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE1-15",
+      "gate": "STEP0",
+      "breaks": "the 100-PV per-week qualifying threshold is gone",
+      "file": "packages/step0-gate/src/index.ts",
+      "find": "export const STEP0_MIN_WEEK_US_PVS = 100;",
+      "replace": "export const STEP0_MIN_WEEK_US_PVS = 0;",
+      "tests": [
+        "packages/step0-gate/tests/step0-gate.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE1-16",
+      "gate": "STEP0",
+      "breaks": "the 10% IVT deduction warning threshold is disabled",
+      "file": "packages/step0-gate/src/index.ts",
+      "find": "export const STEP0_IVT_FLAG_THRESHOLD_PCT = 10.0;",
+      "replace": "export const STEP0_IVT_FLAG_THRESHOLD_PCT = 99.0;",
+      "tests": [
+        "packages/step0-gate/tests/step0-gate.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE1-17",
+      "gate": "STEP0",
+      "breaks": "the day-120 incident extension cap is removed",
+      "file": "packages/step0-gate/src/index.ts",
+      "find": "export const STEP0_INCIDENT_EXTENSION_CAP_DAY = 120;",
+      "replace": "export const STEP0_INCIDENT_EXTENSION_CAP_DAY = 999;",
+      "tests": [
+        "packages/step0-gate/tests/step0-gate.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE1-18",
+      "gate": "STEP0",
+      "breaks": "remainder days beyond K*7 are dropped from the final weekly batch",
+      "file": "packages/step0-gate/src/index.ts",
+      "find": "  if (n > K * 7) {",
+      "replace": "  if (false) {",
+      "tests": [
+        "packages/step0-gate/tests/step0-gate.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE2-01",
+      "gate": "T-53",
+      "breaks": "malformed ad markers throw an uncaught exception in stampMonetizedAdMarkers instead of failing closed",
+      "file": "edge/worker/src/markerTransform.ts",
+      "find": "  let markers;\n  try {\n    ({ markers } = stripClosedAdMarkers(html));\n  } catch (err) {\n    return refuse(err instanceof Error ? err.message : \"malformed ad markers\");\n  }",
+      "replace": "  const { markers } = stripClosedAdMarkers(html);",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE2-02",
+      "gate": "EDGE",
+      "breaks": "Sec-Purpose shadows Purpose: prefetch and miscounts prefetches as real pageviews",
+      "file": "edge/worker/src/logpush.ts",
+      "find": "  const purpose = `${request.headers.get(\"Sec-Purpose\") ?? \"\"} ${request.headers.get(\"Purpose\") ?? \"\"}`.toLowerCase();",
+      "replace": "  const purpose = (request.headers.get(\"Sec-Purpose\") ?? request.headers.get(\"Purpose\") ?? \"\").toLowerCase();",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE2-03",
+      "gate": "T-60",
+      "breaks": "RFC 6265 quoted lb_rdp=\"1\" cookie fails to activate Restricted Data Processing",
+      "file": "edge/worker/src/privacy.ts",
+      "find": "  return value.length >= 2 && value.startsWith('\"') && value.endsWith('\"') ? value.slice(1, -1) : value;",
+      "replace": "  return value;",
+      "tests": [
+        "tests/gates/t60.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE2-04",
+      "gate": "T-60",
+      "breaks": "duplicate lb_rdp cookies (lb_rdp=0; lb_rdp=1) fail to honor the visitor opt-out",
+      "file": "edge/worker/src/privacy.ts",
+      "find": "  return parseCookieValues(request.headers.get(\"Cookie\"), \"lb_rdp\").includes(\"1\");",
+      "replace": "  return parseCookieValue(request.headers.get(\"Cookie\"), \"lb_rdp\") === \"1\";",
+      "tests": [
+        "tests/gates/t60.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE2-05",
+      "gate": "EDGE",
+      "breaks": "empty ETag matches empty or wildcard If-None-Match and returns spurious 304",
+      "file": "edge/worker/src/index.ts",
+      "find": "  if (ifNoneMatch === null || expected === \"\") return false;",
+      "replace": "  if (ifNoneMatch === null) return false;",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE2-06",
+      "gate": "EDGE",
+      "breaks": "www and http 301 canonical redirects omit HSTS and base security headers",
+      "file": "edge/worker/src/index.ts",
+      "find": "  if (url.hostname === `www.${canonicalHost}` || (url.protocol === \"http:\" && url.hostname === canonicalHost)) {\n    const headers = new Headers({ Location: `${canonicalOrigin}${url.pathname}`, \"Cache-Control\": \"public, max-age=86400\" });\n    applyBaseSecurityHeaders(headers);\n    return new Response(null, { status: 301, headers });\n  }",
+      "replace": "  if (url.hostname === `www.${canonicalHost}` || (url.protocol === \"http:\" && url.hostname === canonicalHost)) {\n    const headers = new Headers({ Location: `${canonicalOrigin}${url.pathname}`, \"Cache-Control\": \"public, max-age=86400\" });\n    return new Response(null, { status: 301, headers });\n  }",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE2-07",
+      "gate": "T-63",
+      "breaks": "calculator iframe of a taken-down tool bypasses signed tombstones and returns 200 instead of 410",
+      "file": "edge/worker/src/index.ts",
+      "find": "  if (removed.includes(`/tools/${slug}`) || removed.includes(`/tools/calc/${slug}/frame.html`)) {\n    return buildMessagePage(410, \"Page Removed\", \"This page has been permanently removed.\", \"public, max-age=300\");\n  }",
+      "replace": "  if (false) {\n    return buildMessagePage(410, \"Page Removed\", \"This page has been permanently removed.\", \"public, max-age=300\");\n  }",
+      "tests": [
+        "tests/gates/t63.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE2-08",
+      "gate": "EDGE",
+      "breaks": "removed pages remain in sitemaps and feeds when served from origins with digits, hyphens, or ports",
+      "file": "edge/worker/src/removed.ts",
+      "find": "const ORIGIN_RE = \"https?://[a-zA-Z0-9.-]+(?::\\\\d+)?\";",
+      "replace": "const ORIGIN_RE = \"https://[a-z.]+\";",
+      "tests": [
+        "edge/worker/tests/worker.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE2-09",
+      "gate": "ZONE",
+      "breaks": "negative or non-integer Web Analytics total_count skips pagination and fails open",
+      "file": "scripts/audit-cf-zone.ts",
+      "find": "    const validTotal = typeof total === \"number\" && Number.isInteger(total) && total >= 0;",
+      "replace": "    const validTotal = typeof total === \"number\";",
+      "tests": [
+        "tests/unit/edge-operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE2-10",
+      "gate": "ZONE",
+      "breaks": "non-boolean Bot Fight Mode setting fails open instead of failing the zone audit",
+      "file": "scripts/audit-cf-zone.ts",
+      "find": "    else if (bots[\"fight_mode\"] !== undefined && bots[\"fight_mode\"] !== false) {",
+      "replace": "    else if (false) {",
+      "tests": [
+        "tests/unit/edge-operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE2-11",
+      "gate": "T-53",
+      "breaks": "live T-53 probe accepts a weakened monetized CSP missing object-src, base-uri, or strict-dynamic",
+      "file": "scripts/verify-t53-live.ts",
+      "find": "    if (!csp.includes(requiredScriptSrc) || !csp.includes(\"object-src 'none'\") || !csp.includes(\"base-uri 'none'\")) {",
+      "replace": "    if (false) {",
+      "tests": [
+        "tests/integration/e2e-edge-http.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE2-12",
+      "gate": "T-53",
+      "breaks": "live T-53 mentionsRemoved treats dots in removed paths as regex wildcards",
+      "file": "scripts/verify-t53-live.ts",
+      "find": "  removedPaths.filter((p) => new RegExp(`${escapeRe(p)}(?![a-z0-9-])`).test(body)).map((p) => `it still mentions ${p}, which was taken down`);",
+      "replace": "  removedPaths.filter((p) => new RegExp(`${p}(?![a-z0-9-])`).test(body)).map((p) => `it still mentions ${p}, which was taken down`);",
+      "tests": [
+        "tests/unit/ops-clis.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE3-01",
+      "gate": "STEP0",
+      "breaks": "2 consecutive remediated AdSense 'Low value content' rejections no longer trigger POLICY_STOP",
+      "file": "packages/step0-gate/src/index.ts",
+      "find": "        if (currentConsecutiveRemediatedLowValue >= STEP0_MAX_CONSECUTIVE_REMEDIATED_LOW_VALUE_REJECTIONS) {",
+      "replace": "        if (false) {",
+      "tests": [
+        "packages/step0-gate/tests/step0-gate.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE3-02",
+      "gate": "STEP0",
+      "breaks": "3 total AdSense 'Low value content' rejections no longer trigger POLICY_STOP",
+      "file": "packages/step0-gate/src/index.ts",
+      "find": "        } else if (totalLowValueRejections >= STEP0_MAX_TOTAL_LOW_VALUE_REJECTIONS) {",
+      "replace": "        } else if (false) {",
+      "tests": [
+        "packages/step0-gate/tests/step0-gate.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE3-03",
+      "gate": "STEP0",
+      "breaks": "settledObservations drops exact 72-hour DST-aware elapsed IVT lag and settles days early across PST/PDT transitions",
+      "file": "packages/step0-gate/src/index.ts",
+      "find": "  return observations.filter((o) => asOfMs - adsenseDayEndUtcMs(o.dayInAdsenseTz) >= minLagMs);",
+      "replace": "  return observations.slice(0, Math.max(0, observations.length - STEP0_IVT_LAG_DAYS));",
+      "tests": [
+        "packages/step0-gate/tests/step0-gate.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE3-04",
+      "gate": "STEP0",
+      "breaks": "duplicate month after a zero-estimated month bypasses ivtMultipliers rejection",
+      "file": "packages/step0-gate/src/index.ts",
+      "find": "    seenMonths.add(m.monthInAdsenseTz);\n    if (m.estimatedTotalUsd === 0) {\n      byMonth.set(m.monthInAdsenseTz, 1);\n      continue;\n    }",
+      "replace": "    if (m.estimatedTotalUsd === 0) {\n      byMonth.set(m.monthInAdsenseTz, 1);\n      continue;\n    }\n    seenMonths.add(m.monthInAdsenseTz);",
+      "tests": [
+        "packages/step0-gate/tests/step0-gate.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE3-05",
+      "gate": "T-61",
+      "breaks": "unregistered CUSTOM_CHANNEL_ID earning under 1% of account revenue bypasses T-61 incident flagging",
+      "file": "packages/step0-telemetry/src/adsenseReconciler.ts",
+      "find": "      if (!allowedChannels.has(id)) incidentReasons.push(`T-61 unregistered CUSTOM_CHANNEL_ID '${id}'`);",
+      "replace": "      if (false) incidentReasons.push(`T-61 unregistered CUSTOM_CHANNEL_ID '${id}'`);",
+      "tests": [
+        "packages/step0-telemetry/tests/telemetry.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE3-06",
+      "gate": "T-61",
+      "breaks": "duplicate (CUSTOM_CHANNEL_ID, AD_UNIT_ID) bijection rows pass T-61 verification",
+      "file": "packages/step0-telemetry/src/adsenseReconciler.ts",
+      "find": "    if (seenPairs.has(pairKey)) {\n      errors.push(`T-61 DUPLICATE MAPPING: ('${channelId}', '${adUnitId}') appears more than once`);\n      continue;\n    }",
+      "replace": "    if (false) {\n      errors.push(`T-61 DUPLICATE MAPPING: ('${channelId}', '${adUnitId}') appears more than once`);\n      continue;\n    }",
+      "tests": [
+        "packages/step0-telemetry/tests/telemetry.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE3-07",
+      "gate": "STEP0",
+      "breaks": "corrupt GSC metrics with clicks > impressions bypass M2 validation",
+      "file": "packages/step0-telemetry/src/adsenseReconciler.ts",
+      "find": "      m.clicks > m.impressions\n    ) {\n      throw new RangeError(",
+      "replace": "      false\n    ) {\n      throw new RangeError(",
+      "tests": [
+        "packages/step0-telemetry/tests/telemetry.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE3-08",
+      "gate": "STEP0",
+      "breaks": "evaluateLiveDay0Readiness opens the Step 0 measurement clock without AdSense APPROVED status",
+      "file": "packages/step0-telemetry/src/adsenseReconciler.ts",
+      "find": "  if (review.status !== \"APPROVED\") {\n    blockers.push(review.reason ?? `AdSense review status is '${review.status}', expected 'APPROVED'`);\n  }",
+      "replace": "  if (false) {\n    blockers.push(review.reason ?? `AdSense review status is '${review.status}', expected 'APPROVED'`);\n  }",
+      "tests": [
+        "packages/step0-telemetry/tests/telemetry.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE3-09",
+      "gate": "CRIT-07",
+      "breaks": "overlapping R2 Logpush trace replays double-count US pageviews and deflate eRPM",
+      "file": "packages/step0-telemetry/src/logpushAggregator.ts",
+      "find": "        if (seenTraceKeys.has(envelope.dedupKey)) {\n          deduplicatedEvents++;\n          continue;\n        }",
+      "replace": "        if (false) {\n          deduplicatedEvents++;\n          continue;\n        }",
+      "tests": [
+        "packages/step0-telemetry/tests/telemetry.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE3-10",
+      "gate": "CRIT-07",
+      "breaks": "tampered lb_pv log lines carrying extra or PII fields pass boundary validation",
+      "file": "packages/contracts/src/pvRecord.ts",
+      "find": "  for (const key of Object.keys(r)) {\n    if (!ALLOWED_KEYS.has(key)) return null;\n  }",
+      "replace": "  for (const key of Object.keys(r)) {\n    if (false && !ALLOWED_KEYS.has(key)) return null;\n  }",
+      "tests": [
+        "packages/step0-telemetry/tests/telemetry.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE3-11",
+      "gate": "ICS",
+      "breaks": "impossible calendar dates like 2027-02-30 silently roll over instead of failing closed",
+      "file": "packages/compiler/src/releaseCalendar.ts",
+      "find": "  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {",
+      "replace": "  if (Number.isNaN(parsed.getTime())) {",
+      "tests": [
+        "tests/unit/release-calendar.spec.ts"
+      ]
+    },
+    {
+      "id": "M-STAGE3-12",
+      "gate": "DIST",
+      "breaks": "WebSub notifyHub announces arbitrary unregistered feed paths outside cohort feeds",
+      "file": "scripts/ping-websub.ts",
+      "find": "    if (!feed.startsWith(\"/\") || !allowedFeeds.has(feed)) {\n      throw new Error(`WebSub feed path is not an allowed cohort feed: ${feed}`);\n    }",
+      "replace": "    if (false) {\n      throw new Error(`WebSub feed path is not an allowed cohort feed: ${feed}`);\n    }",
+      "tests": [
+        "tests/unit/edge-operations.spec.ts"
+      ]
+    },
+    {
+      "id": "M-NEWSROOM-01",
+      "gate": "T-51",
+      "breaks": "persisted accepted/ keys decode with broken 20-char slice, bypassing Lane B daily and weekly caps across separate runs",
+      "file": "packages/newsroom/src/desk.ts",
+      "find": "  const match = ACCEPTED_UTC_RE.exec(name);\n  if (!match) return fallbackUtc;\n  const utc = match[1]!.replaceAll(\"~3a\", \":\");\n  return Number.isFinite(Date.parse(utc)) ? utc : fallbackUtc;",
+      "replace": "  return name.slice(ACCEPTED.length, ACCEPTED.length + 20).replaceAll(\"~3a\", \":\");",
+      "tests": [
+        "tests/gates/t51.spec.ts"
+      ]
+    },
+    {
+      "id": "M-NEWSROOM-02",
+      "gate": "D5",
+      "breaks": "outcomeForDraft fails to bind a sealed Lane B brief to the picked event key, track, prompt hash, and locked model pair",
+      "file": "scripts/newsroom.ts",
+      "find": "  if (drafted.key !== source.eventKey) throw new Error(`Sealed draft key '${drafted.key}' does not match picked event '${source.eventKey}'`);",
+      "replace": "  if (false && drafted.key !== source.eventKey) throw new Error(`Sealed draft key '${drafted.key}' does not match picked event '${source.eventKey}'`);",
+      "tests": [
+        "tests/unit/newsroom-desk.spec.ts"
+      ]
+    },
+    {
+      "id": "M-NEWSROOM-03",
+      "gate": "D3",
+      "breaks": "createMeter.reserve accepts NaN or negative price/token inputs, bypassing or refunding the $0.75/event budget cap",
+      "file": "packages/newsroom/src/budget.ts",
+      "find": "        throw new BudgetExceeded(\"Budget reservation requires finite non-negative price and token bounds\");",
+      "replace": "        void price;",
+      "tests": [
+        "tests/unit/lane-b.spec.ts"
+      ]
+    },
+    {
+      "id": "M-NEWSROOM-04",
+      "gate": "LAW-4",
+      "breaks": "inForce skips modeOf normalization so unknown runtime modes fail to degrade to shadow",
+      "file": "packages/newsroom/src/control.ts",
+      "find": "  const limit = modeOf(rawLimit);",
+      "replace": "  const limit = rawLimit;",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-NEWSROOM-05",
+      "gate": "LAW-4",
+      "breaks": "control record parser accepts impossible calendar dates such as 2026-02-30T00:00:00Z",
+      "file": "packages/newsroom/src/control.ts",
+      "find": "  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().replace(/\\.\\d+Z$/, \"Z\") === value;",
+      "replace": "  return !Number.isNaN(parsed.getTime());",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-NEWSROOM-06",
+      "gate": "LAW-4",
+      "breaks": "slotOf accepts zero, negative, or NaN slot durations instead of throwing RangeError",
+      "file": "packages/newsroom/src/clock.ts",
+      "find": "  if (!Number.isFinite(minutes) || minutes <= 0) throw new RangeError(`Slot size must be a positive number of minutes, got ${minutes}`);",
+      "replace": "  if (false) throw new RangeError(`Slot size must be a positive number of minutes, got ${minutes}`);",
+      "tests": [
+        "tests/unit/newsroom-control.spec.ts"
+      ]
+    },
+    {
+      "id": "M-NEWSROOM-07",
+      "gate": "D3",
+      "breaks": "cleanStreak breaks same-timestamp ties in favor of clean runs, masking a simultaneous failure",
+      "file": "packages/newsroom/src/promotion.ts",
+      "find": "Number(a.clean) - Number(b.clean)",
+      "replace": "Number(b.clean) - Number(a.clean)",
+      "tests": [
+        "tests/unit/newsroom-desk.spec.ts"
+      ]
+    },
+    {
+      "id": "M-NEWSROOM-08",
+      "gate": "T-04",
+      "breaks": "documentLimits accepts plaintext http:// URLs on allowlisted hosts",
+      "file": "packages/newsroom/src/registry.ts",
+      "find": "  if (parsed.protocol !== \"https:\") throw new Error(`${url} must use https`);",
+      "replace": "  if (false && parsed.protocol !== \"https:\") throw new Error(`${url} must use https`);",
+      "tests": [
+        "tests/gates/t04.spec.ts"
+      ]
+    },
+    {
+      "id": "M-NEWSROOM-09",
+      "gate": "T-04",
+      "breaks": "XML entity decoder looks up Object.prototype keys like &constructor; and &toString;",
+      "file": "packages/newsroom/src/adapters/xml.ts",
+      "find": "    const known = name !== undefined && Object.hasOwn(ENTITIES, name) ? ENTITIES[name] : undefined;",
+      "replace": "    const known = name !== undefined ? ENTITIES[name] : undefined;",
+      "tests": [
+        "tests/unit/newsroom-sense.spec.ts"
+      ]
+    },
+    {
+      "id": "M-NEWSROOM-10",
+      "gate": "T-37",
+      "breaks": "parseDraft accepts unmatched braces that smuggle a pack fact ID",
+      "file": "packages/newsroom/src/draft.ts",
+      "find": "      if (!part.startsWith(\"{\") || !part.endsWith(\"}\")) throw new Error(`${at} has an unmatched brace`);",
+      "replace": "      if (false) throw new Error(`${at} has an unmatched brace`);",
+      "tests": [
+        "tests/unit/lane-b.spec.ts"
+      ]
+    },
+    {
+      "id": "M-NEWSROOM-11",
+      "gate": "T-37",
+      "breaks": "briefProblems accepts Lane B verification where drafter and verifier share the same model ID",
+      "file": "packages/newsroom/src/checks.ts",
+      "find": " || verifiedModels.size < 2",
+      "replace": " || false",
+      "tests": [
+        "tests/unit/lane-b.spec.ts"
+      ]
+    },
+    {
+      "id": "M-NEWSROOM-12",
+      "gate": "D5",
+      "breaks": "unseal accepts malformed non-base64 strings without strict format validation",
+      "file": "scripts/lib/seal.ts",
+      "find": "  if (text === \"\" || text.length % 4 !== 0 || !BASE64_RE.test(text)) throw new Error(\"Sealed payload is not valid base64\");",
+      "replace": "  if (false) throw new Error(\"Sealed payload is not valid base64\");",
+      "tests": [
+        "tests/unit/newsroom-desk.spec.ts"
+      ]
+    },
+    {
+      "id": "M-NEWSROOM-13",
+      "gate": "D3",
+      "breaks": "readAnswer throws retryable TypeError instead of immediate ModelRefusal on null/non-object JSON API responses",
+      "file": "scripts/lib/anthropic.ts",
+      "find": "  if (typeof value !== \"object\" || value === null || Array.isArray(value)) throw new ModelRefusal(\"the response is not an object\");",
+      "replace": "  if (false) throw new ModelRefusal(\"the response is not an object\");",
+      "tests": [
+        "tests/unit/lane-b.spec.ts"
+      ]
+    },
+    {
+      "id": "M-NEWSROOM-14",
+      "gate": "R3.5",
+      "breaks": "withRevisions silently drops legitimate A->B->A benchmark revisions that return to a previously published value",
+      "file": "packages/newsroom/src/revisions.ts",
+      "find": "    if (seen.has(r.fact) || Number(currentValue(doc, fact)) === Number(r.now)) continue;",
+      "replace": "    if (seen.has(r.fact) || doc.revisions.some((old) => old.change?.fact === r.fact && old.change.now === r.now) || Number(fact.value) === Number(r.now)) continue;",
+      "tests": [
+        "tests/unit/evidence.spec.ts"
+      ]
+    }
+  ]
+}

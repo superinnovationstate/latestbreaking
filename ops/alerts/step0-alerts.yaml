@@ -1,0 +1,56 @@
+# LatestBreaking Alert Definitions (OPS-01 / D-02)
+# Every `severity: page` alert MUST specify `slo`, `owner`, and a valid `runbook` file path.
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-21T09:15:00Z",
+  "alerts": [
+    {
+      "alert": "t53_production_mismatch",
+      "severity": "page",
+      "slo": "Ad code stripped from mismatching page <= 60 min, 100%/30d",
+      "owner": "owner",
+      "runbook": "ops/runbooks/t53-mismatch.md",
+      "trigger": "6-hour or post-deploy T-53 probe detects hash drift outside closed markers, malformed ad marker, or ad string reachable from unsigned page."
+    },
+    {
+      "alert": "takedown_not_purged_5m",
+      "severity": "page",
+      "slo": "Takedown HTTP 410 visible at edge <= 5 min, 99%/30d",
+      "owner": "owner",
+      "runbook": "ops/runbooks/takedown.md",
+      "trigger": "Signed tombstones/ record uploaded to CONTROL_R2 but the URL does not return HTTP 410 within 5 minutes, or the Worker logs tombstones_unavailable."
+    },
+    {
+      "alert": "emergency_ad_kill_switch_stale_5m",
+      "severity": "page",
+      "slo": "Global or per-slug kill-sheet strips ad tags <= 5 min, 99.9%/30d",
+      "owner": "owner",
+      "runbook": "ops/runbooks/kill-ads.md",
+      "trigger": "Signed kill-sheet/ record uploaded to CONTROL_R2 but synthetic US probe still observes ad tags after 5 minutes."
+    },
+    {
+      "alert": "t61_daily_reconciliation_drift",
+      "severity": "ticket",
+      "slo": "Account US earnings = tools + news +/- 1% daily (3-day lag)",
+      "owner": "owner",
+      "runbook": "ops/runbooks/t53-mismatch.md",
+      "trigger": "Daily AdSense Management API v2 reconciliation exceeds +/- 1% variance; auto-marks day as Step 0 incident day."
+    },
+    {
+      "alert": "governance_drift_detected",
+      "severity": "ticket",
+      "slo": "Zero drift between live GitHub branch protection / CODEOWNERS and ops/branch-protection.json",
+      "owner": "owner",
+      "runbook": "ops/runbooks/t53-mismatch.md",
+      "trigger": "Weekly or pre-deploy drift-check.yml reports mismatch; blocks production deploys until reconciled."
+    },
+    {
+      "alert": "kill_switch_drill_overdue_31d",
+      "severity": "ticket",
+      "slo": "OPS-04 monthly kill-switch drill executed <= 31 days",
+      "owner": "owner",
+      "runbook": "ops/runbooks/kill-ads.md",
+      "trigger": "Latest drill log in ops/drills/ is older than 31 days."
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+name: Newsroom, Sense to Publish (SPEC_AMENDMENT_2026-12-24-NEWSROOM D5)
+
+# Reads the official sources, decides, and writes Lane A briefs from templates. No model takes part. Each job holds
+# only what it needs: the one that reads untrusted text has no network and no secret.
+#
+#   sense (bucket, network) -> parse (nothing) -> decide (bucket) -> collect (network) -> compose (nothing)
+#     -> settle (bucket) -> publish (repository)
+on:
+  schedule:
+    - cron: "5,35 * * * *" # The backup clock. edge/clock keeps the cadence that the owner set.
+  workflow_dispatch:
+    inputs:
+      clock:
+        description: "What started this run"
+        required: false
+        default: "person"
+        type: string
+
+# SUP-05: Default top-level permissions empty.
+permissions: {}
+
+concurrency:
+  group: newsroom-sense
+  cancel-in-progress: false
+
+jobs:
+  # Shows as "skipped" until the site is set up, and while NEWSROOM_MODE is off. An unset NEWSROOM_MODE means shadow.
+  sense:
+    name: sense
+    if: ${{ github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != '' && vars.NEWSROOM_MODE != 'off' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: newsroom
+    permissions:
+      contents: read
+    outputs:
+      run: ${{ steps.claim.outputs.run }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          version: 10.33.2
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Take the time slot
+        id: claim
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          NEWSROOM_R2_ACCESS_KEY_ID: ${{ secrets.NEWSROOM_R2_ACCESS_KEY_ID }}
+          NEWSROOM_R2_SECRET_ACCESS_KEY: ${{ secrets.NEWSROOM_R2_SECRET_ACCESS_KEY }}
+          NEWSROOM_MODE: ${{ vars.NEWSROOM_MODE }}
+          CLOCK: ${{ inputs.clock || 'github' }}
+        run: node scripts/newsroom.ts claim --clock "$CLOCK"
+
+      # Bytes only. Nothing in them is interpreted here.
+      - name: Fetch the sources that are due
+        if: ${{ steps.claim.outputs.run == 'true' }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          NEWSROOM_R2_ACCESS_KEY_ID: ${{ secrets.NEWSROOM_R2_ACCESS_KEY_ID }}
+          NEWSROOM_R2_SECRET_ACCESS_KEY: ${{ secrets.NEWSROOM_R2_SECRET_ACCESS_KEY }}
+          NEWSROOM_MODE: ${{ vars.NEWSROOM_MODE }}
+        run: node scripts/newsroom.ts fetch --out raw
+
+      - name: Hand over the source-documents
+        if: ${{ steps.claim.outputs.run == 'true' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: source-documents
+          path: raw
+          if-no-files-found: error
+          retention-days: 1
+
+  # Untrusted text is read here: no network, no secret, 512 MB, 30 seconds.
+  parse:
+    name: parse
+    needs: [sense]
+    if: ${{ needs.sense.outputs.run == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Take over the source-documents
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: source-documents
+          path: raw
+
+      - name: Read the documents in a container
+        run: bash scripts/in-container.sh sources raw sensed/sensed.json
+
+      - name: Hand over the observations
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: observations
+          path: sensed
+          if-no-files-found: error
+          retention-days: 1
+
+  # Typed fields only. The rules are in packages/newsroom/src/decide.ts.
+  decide:
+    name: decide
+    needs: [parse]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: newsroom
+    permissions:
+      contents: read
+    outputs:
+      releases: ${{ steps.decide.outputs.releases }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          version: 10.33.2
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The branch holds JSON only. main's strict readers check every file, and nothing on it is ever run.
+      - name: Copy the briefs and takedowns of the content branch
+        run: bash scripts/fetch-content.sh
+
+      - name: Take over the observations
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: observations
+          path: sensed
+
+      - name: Record what was seen, and decide
+        id: decide
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          NEWSROOM_R2_ACCESS_KEY_ID: ${{ secrets.NEWSROOM_R2_ACCESS_KEY_ID }}
+          NEWSROOM_R2_SECRET_ACCESS_KEY: ${{ secrets.NEWSROOM_R2_SECRET_ACCESS_KEY }}
+          NEWSROOM_MODE: ${{ vars.NEWSROOM_MODE }}
+        run: node scripts/newsroom.ts decide --in sensed/sensed.json --out work/work.json
+
+      - name: Hand over the open-releases
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: open-releases
+          path: work
+          if-no-files-found: error
+          retention-days: 1
+
+  # Network and no secret.
+  collect:
+    name: collect
+    needs: [decide]
+    if: ${{ needs.decide.outputs.releases != '0' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          version: 10.33.2
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Take over the open-releases
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: open-releases
+          path: work
+
+      - name: Fetch each release and its second surface
+        run: node scripts/newsroom.ts collect --in work/work.json --out documents
+
+      - name: Hand over the release-documents
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-documents
+          path: documents
+          if-no-files-found: error
+          retention-days: 1
+
+  # The template and the parser of each release, in the same container.
+  compose:
+    name: compose
+    needs: [collect]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Take over the release-documents
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-documents
+          path: documents
+
+      - name: Turn each release into a brief
+        run: bash scripts/in-container.sh releases documents composed/composed.json
+
+      - name: Hand over the composed-releases
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: composed-releases
+          path: composed
+          if-no-files-found: error
+          retention-days: 1
+
+  # Runs even when a job before it failed, so that every release counts its failed tries.
+  settle:
+    name: settle
+    needs: [decide, compose]
+    if: ${{ !cancelled() && needs.decide.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: newsroom
+    permissions:
+      contents: read
+    outputs:
+      published: ${{ steps.settle.outputs.published }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          version: 10.33.2
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Take over the open-releases
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: open-releases
+          path: work
+
+      - name: Take over the composed-releases
+        if: ${{ needs.compose.result == 'success' }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: composed-releases
+          path: composed
+
+      - name: Check each brief again, and record its state
+        id: settle
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          NEWSROOM_R2_ACCESS_KEY_ID: ${{ secrets.NEWSROOM_R2_ACCESS_KEY_ID }}
+          NEWSROOM_R2_SECRET_ACCESS_KEY: ${{ secrets.NEWSROOM_R2_SECRET_ACCESS_KEY }}
+          NEWSROOM_MODE: ${{ vars.NEWSROOM_MODE }}
+        run: node scripts/newsroom.ts settle --work work/work.json --in composed/composed.json --out publish
+
+      - name: Hand over the briefs-to-publish
+        if: ${{ steps.settle.outputs.published != '0' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: briefs-to-publish
+          path: publish
+          if-no-files-found: error
+          retention-days: 1
+
+  # Reads only finished briefs, and checks them again. It holds no secret but the repository token.
+  publish:
+    name: publish
+    needs: [settle]
+    if: ${{ needs.settle.outputs.published != '0' && !cancelled() && needs.settle.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # commits to the content branch
+      actions: write # starts release-content.yml
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          version: 10.33.2
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Take over the briefs-to-publish
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: briefs-to-publish
+          path: publish
+
+      - name: Commit the briefs to the content branch, and release them
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REPO: ${{ github.repository }}
+        run: |
+          node scripts/newsroom.ts publish --in publish
+          gh workflow run release-content.yml --ref main

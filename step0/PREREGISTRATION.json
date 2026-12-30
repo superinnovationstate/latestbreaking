@@ -1,0 +1,152 @@
+{
+  "$comment": "FINAL_PLAN.md R3.13 Pre-Registration Control Record. Locked BEFORE Day 1 launch and signed by the human owner via scripts/owner-key-ceremony.(ps1|sh). Zero parameters may change once the measurement window opens without a prior R3.10 control record.",
+  "schema_version": 1,
+  "purpose": "latestbreaking/r3.10/step0-preregistration",
+  "status": "READY_FOR_OWNER_SIGNATURE",
+  "created_at": "2026-12-21T09:15:00Z",
+  "amended_by": "SPEC_AMENDMENT_2026-12-20.md",
+  "budget_cap_usd": 5000,
+  "cloud_infra_budget_cap_usd": 50,
+  "edge_provider": {
+    "vendor": "Cloudflare Workers Paid + R2 + Workers Logpush",
+    "geo_country_header_source": "request.cf.country",
+    "pv_denominator_store": "Cloudflare R2 Object Lock WORM (>= 180 days retention)",
+    "bot_ua_exclusions_file": "step0/bot-ua-exclusions.json",
+    "bot_ua_exclusions_sha256": "d2013225c7a418cce26ad38b97ba28e4f70db1d5cc01fba3cc89bd91bcfdf7a7"
+  },
+  "analysis_code": {
+    "script_path": "step0/step0_sim.py",
+    "script_sha256": "48673a0df2b625883521acbd8c17a298e4201da0a40feeed4ab4d4619fe4345c",
+    "uv_lock_path": "step0/uv.lock",
+    "explicit_prior_med_note": "Pre-registered evaluation calls posterior_probs(r, se_log, K, prior_med=1.8, prior_sd=1.0) explicitly because step0_sim.py defaults to 3.0."
+  },
+  "statistical_gate": {
+    "model": "Bayesian lognormal prior x weekly batch-means t_{K-1} likelihood on log scale",
+    "prior_med_usd": 1.8,
+    "prior_sd_log": 1.0,
+    "grid_points": 3000,
+    "grid_min_usd": 0.05,
+    "grid_max_usd": 200.0,
+    "target_erpm_usd": 5.0,
+    "floor_erpm_usd": 3.5,
+    "interim_look_days": [60, 67, 74, 81, 88],
+    "final_look_day": 90,
+    "incident_extension_cap_day": 120,
+    "incident_extension_trigger_days": 21,
+    "interim_pass_p5": 0.80,
+    "interim_fail_p5": 0.10,
+    "final_pass_p5": 0.50,
+    "final_pass_p35": 0.95,
+    "min_us_pvs": 4000,
+    "min_qualifying_weeks": 8,
+    "min_week_us_pvs": 100,
+    "ivt_lag_hours": 72,
+    "month_end_finalized_reconcile_day_of_month": 4,
+    "ivt_deduction_flag_threshold_pct": 10.0,
+    "mbb_diagnostic_resamples": 10000,
+    "random_seeds": {
+      "simulation_seed": 20261210,
+      "mbb_diagnostic_seed": 20261221
+    },
+    "adsense_rejection_hard_stop": {
+      "max_consecutive_remediated_low_value": 2,
+      "max_total_low_value": 3
+    },
+    "adsense_api_v2": {
+      "reporting_time_zone": "GOOGLE_TIME_ZONE",
+      "iana_time_zone": "America/Los_Angeles",
+      "join_dimensions": ["DATE", "COUNTRY_CODE", "AD_UNIT_ID", "CUSTOM_CHANNEL_ID"],
+      "custom_channels": ["step0_tools", "step0_news"],
+      "url_channels_count": 45,
+      "reconciliation_tolerance_pct": 1.0
+    }
+  },
+  "experimental_modules": {
+    "m1_release_twins": {
+      "enabled": false,
+      "reason": "Deferred out of Step 0 (Owner Decision #5) to keep Step 0 lean at 45 pages and prevent cohort contamination (CRIT-09)."
+    },
+    "m2_search_impression_futures": {
+      "enabled": true,
+      "source": "Google Search Console URL Inspection + Search Analytics API (weekly diagnostic, non-gating)"
+    }
+  },
+  "neutral_pages": [
+    "/",
+    "/tools/",
+    "/news/",
+    "/about",
+    "/methodology",
+    "/editorial-policy",
+    "/corrections",
+    "/privacy",
+    "/contact",
+    "/calendars"
+  ],
+  "cohorts": {
+    "utility": {
+      "cohort_tag": "utility",
+      "url_prefix": "/tools/",
+      "ad_unit_suffix": "_u",
+      "custom_channel": "step0_tools",
+      "count": 30,
+      "pages": [
+        { "id": 1, "wave": 1, "slug": "federal-income-tax-brackets", "agency": "IRS", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q1-Q2 (Jan-Apr)" },
+        { "id": 2, "wave": 1, "slug": "payroll-withholding-tables", "agency": "IRS", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q1 (Jan-Feb)" },
+        { "id": 3, "wave": 1, "slug": "long-term-capital-gains-tax", "agency": "IRS", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q1 & Q4" },
+        { "id": 4, "wave": 1, "slug": "net-investment-income-tax", "agency": "IRS", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q1 & Q4" },
+        { "id": 5, "wave": 1, "slug": "required-minimum-distributions", "agency": "IRS", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q4 (Oct-Dec)" },
+        { "id": 6, "wave": 1, "slug": "retirement-401k-ira-hsa-limits", "agency": "IRS", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q4 & Q1" },
+        { "id": 7, "wave": 1, "slug": "estimated-tax-safe-harbor", "agency": "IRS", "authority": "17 U.S.C. § 105", "seasonal_peak": "Quarterly (Apr/Jun/Sep/Jan)" },
+        { "id": 8, "wave": 1, "slug": "series-i-savings-bond-rates", "agency": "US Treasury (TreasuryDirect)", "authority": "17 U.S.C. § 105", "seasonal_peak": "May & Nov resets" },
+        { "id": 9, "wave": 1, "slug": "treasury-bill-auction-yields", "agency": "US Treasury (Fiscal Data)", "authority": "17 U.S.C. § 105", "seasonal_peak": "Evergreen (weekly auctions)" },
+        { "id": 10, "wave": 1, "slug": "social-security-pia-bend-points", "agency": "SSA", "authority": "17 U.S.C. § 105", "seasonal_peak": "Evergreen & Oct COLA" },
+        { "id": 11, "wave": 1, "slug": "social-security-claiming-breakeven", "agency": "SSA", "authority": "17 U.S.C. § 105", "seasonal_peak": "Evergreen" },
+        { "id": 12, "wave": 1, "slug": "social-security-cola-adjustments", "agency": "SSA", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q4 (Oct-Jan)" },
+        { "id": 13, "wave": 1, "slug": "medicare-part-b-irmaa-brackets", "agency": "CMS", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q4 (Oct-Dec Open Enrollment)" },
+        { "id": 14, "wave": 1, "slug": "va-combined-disability-rating", "agency": "VA (38 CFR § 4.25)", "authority": "17 U.S.C. § 105", "seasonal_peak": "Evergreen" },
+        { "id": 15, "wave": 1, "slug": "cpi-u-purchasing-power", "agency": "BLS", "authority": "17 U.S.C. § 105", "seasonal_peak": "Monthly CPI release" },
+        { "id": 16, "wave": 2, "slug": "self-employment-fica-tax", "agency": "IRS / SSA", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q1-Q2" },
+        { "id": 17, "wave": 2, "slug": "child-tax-credit-and-eitc", "agency": "IRS", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q1-Q2 (Jan-Apr)" },
+        { "id": 18, "wave": 2, "slug": "standard-mileage-deduction-rates", "agency": "IRS", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q1 (Jan-Apr)" },
+        { "id": 19, "wave": 2, "slug": "estate-and-gift-tax-exemption", "agency": "IRS", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q4 & Q1" },
+        { "id": 20, "wave": 2, "slug": "treasury-par-yield-curve", "agency": "US Treasury", "authority": "17 U.S.C. § 105", "seasonal_peak": "Evergreen (daily)" },
+        { "id": 21, "wave": 2, "slug": "social-security-taxable-benefits", "agency": "SSA / IRS", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q1-Q2" },
+        { "id": 22, "wave": 2, "slug": "social-security-earnings-test", "agency": "SSA", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q1 & Q4" },
+        { "id": 23, "wave": 2, "slug": "medicare-part-a-b-d-costs", "agency": "CMS", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q4 (Oct-Dec)" },
+        { "id": 24, "wave": 2, "slug": "va-home-loan-funding-fee", "agency": "VA", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q2-Q3 (Spring/Summer housing)" },
+        { "id": 25, "wave": 2, "slug": "federal-student-loan-idr-payments", "agency": "US Dept. of Education", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q1 & Q3" },
+        { "id": 26, "wave": 2, "slug": "fafsa-student-aid-index", "agency": "US Dept. of Education", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q4-Q1 (FAFSA cycle)" },
+        { "id": 27, "wave": 2, "slug": "federal-poverty-guidelines", "agency": "HHS", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q1 (Jan release)" },
+        { "id": 28, "wave": 2, "slug": "general-schedule-locality-pay", "agency": "OPM", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q4-Q1 (Dec/Jan pay tables)" },
+        { "id": 29, "wave": 2, "slug": "military-bah-and-base-pay", "agency": "DoD DTMO", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q4-Q1 (Dec/Jan BAH tables)" },
+        { "id": 30, "wave": 2, "slug": "conforming-loan-limits-by-county", "agency": "FHFA / HUD", "authority": "17 U.S.C. § 105", "seasonal_peak": "Q4-Q1 (Nov/Jan limits)" }
+      ]
+    },
+    "news": {
+      "cohort_tag": "news",
+      "url_prefix": "/news/",
+      "ad_unit_suffix": "_n",
+      "custom_channel": "step0_news",
+      "spacing_rule": "Brief i (i=1..15) covers the first listed scheduled release on or after live window day 6*(i-1). Zero sensitive/tragedy releases.",
+      "count": 15,
+      "scheduled_slots": [
+        { "slot": 1, "min_window_day": 0, "slug": "release-01-cpi-monthly-update", "agency": "BLS", "subject_domain": "inflation-purchasing-power" },
+        { "slot": 2, "min_window_day": 6, "slug": "release-02-employment-situation-report", "agency": "BLS", "subject_domain": "labor-wages" },
+        { "slot": 3, "min_window_day": 12, "slug": "release-03-treasury-quarterly-refunding", "agency": "US Treasury", "subject_domain": "treasury-yields" },
+        { "slot": 4, "min_window_day": 18, "slug": "release-04-fomc-policy-statement", "agency": "Federal Reserve Board", "subject_domain": "monetary-rates" },
+        { "slot": 5, "min_window_day": 24, "slug": "release-05-bea-personal-income-pce", "agency": "BEA", "subject_domain": "income-inflation" },
+        { "slot": 6, "min_window_day": 30, "slug": "release-06-cpi-second-month-update", "agency": "BLS", "subject_domain": "inflation-purchasing-power" },
+        { "slot": 7, "min_window_day": 36, "slug": "release-07-employment-second-month-report", "agency": "BLS", "subject_domain": "labor-wages" },
+        { "slot": 8, "min_window_day": 42, "slug": "release-08-fhfa-house-price-index", "agency": "FHFA", "subject_domain": "housing-finance" },
+        { "slot": 9, "min_window_day": 48, "slug": "release-09-bea-gdp-estimate", "agency": "BEA", "subject_domain": "macro-growth" },
+        { "slot": 10, "min_window_day": 54, "slug": "release-10-irs-applicable-federal-rates", "agency": "IRS", "subject_domain": "tax-statutory-rates" },
+        { "slot": 11, "min_window_day": 60, "slug": "release-11-cpi-third-month-update", "agency": "BLS", "subject_domain": "inflation-purchasing-power" },
+        { "slot": 12, "min_window_day": 66, "slug": "release-12-fomc-second-statement", "agency": "Federal Reserve Board", "subject_domain": "monetary-rates" },
+        { "slot": 13, "min_window_day": 72, "slug": "release-13-employment-third-month-report", "agency": "BLS", "subject_domain": "labor-wages" },
+        { "slot": 14, "min_window_day": 78, "slug": "release-14-social-security-trustees-or-stats", "agency": "SSA", "subject_domain": "social-security" },
+        { "slot": 15, "min_window_day": 84, "slug": "release-15-cms-medicare-program-notice", "agency": "CMS", "subject_domain": "medicare-health" }
+      ]
+    }
+  }
+}

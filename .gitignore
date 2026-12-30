@@ -1,0 +1,52 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+.pnpm-store/
+.wrangler/
+.venv/
+__pycache__/
+*.pyc
+coverage/
+.stryker-tmp/
+
+# Local & Playwright scratch artifacts
+.playwright-mcp/
+test-results/
+playwright-report/
+*.log
+
+# Secrets & private keys (T-62 / SIG-03 / SEC-08 — NEVER commit private keys)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+id_ed25519*
+lb_editor_*
+lb_owner_*
+lb_kill_*
+trust/*.private*
+trust/*.priv
+secrets/
+
+# Local OS files
+.DS_Store
+Thumbs.db
+
+# Private working files. The repository is public, and these stay on the owner's disk only.
+# scripts/verify-stage0.mjs refuses a public tree that holds one of them.
+/archive/
+/artifacts/
+/audit-*/
+/p.html
+/AUDIT_*.md
+/FINAL_*.md
+/AD_PLACEMENT_*.md
+/engineering-rules/PLAN_REVIEW.md
+/engineering-rules/SOURCES.md
+debate/
+scratch/
+*OPERATIONAL_AUDIT*

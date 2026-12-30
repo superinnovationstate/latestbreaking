@@ -1,0 +1,207 @@
+{
+  "/": {
+    "contentSha256": "cf7904294cb045809c8c05d57be07a08567baad9bf426e2a2151ca109792ee9a",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-24T15:36:32Z"
+  },
+  "/tools/": {
+    "contentSha256": "4debd39888a1ff38a9e817225d8702fffe373751ef63c0570548f0113b2f4a93",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/news/": {
+    "contentSha256": "521904f29561944a12f11bd3e72d091f8863a83ab24b1be63cae70c0c0904285",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-24T15:36:32Z"
+  },
+  "/about": {
+    "contentSha256": "43c19b7c1daf03c38e6d95ddb226d3b075cb07ce24687b8abbacb97245027be2",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T10:00:00Z"
+  },
+  "/methodology": {
+    "contentSha256": "cb85f7c446e0df17c7d8ae99dd7a31bb939b0ed990128930852f571f688ba96e",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-24T15:36:32Z"
+  },
+  "/editorial-policy": {
+    "contentSha256": "2636256cfbed1fc40685221cdf4c711cff196a0d4b95f56421d8d2d002c5bb69",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T10:00:00Z"
+  },
+  "/corrections": {
+    "contentSha256": "338a2562e6fbba94f8add2d1be9408739c47f8054aefcd23be903b6f9d30e750",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-24T15:36:32Z"
+  },
+  "/privacy": {
+    "contentSha256": "f2aa5befdf97770ca8e8c09ad714da9b2e9e367d0b07fa8dd60f40c322057bd6",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/contact": {
+    "contentSha256": "da6b5fc2f1eb82575a1ea2a2a6fbceca85edb8b38ade71a109c48516bf83993a",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T10:00:00Z"
+  },
+  "/calendars": {
+    "contentSha256": "a979c32a59102851b6fd1e0a9125fde7f8ad371a2e505b08f3863748899df7f6",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-25T15:53:50Z"
+  },
+  "/tools/federal-income-tax-brackets": {
+    "contentSha256": "2acce80a263f595a7c7b9e7c52463addabc947f69bfffd462d43094039c30104",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-24T15:36:32Z"
+  },
+  "/tools/payroll-withholding-tables": {
+    "contentSha256": "059ce1966809a056d54da36f728caf04167cd100cd419730645a5ab4bf7a3087",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-24T15:36:32Z"
+  },
+  "/tools/long-term-capital-gains-tax": {
+    "contentSha256": "a75b205a8fd5a439fc4ed5574a5367f9262c50d530a3ee1c568bf19f71115fd7",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/net-investment-income-tax": {
+    "contentSha256": "76b77c40b11da37ec876cc77a769551695efbe594c6498f86719f41e0df43dcb",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-24T15:36:32Z"
+  },
+  "/tools/required-minimum-distributions": {
+    "contentSha256": "110a54345e0dfaac482d2f25b7240d34468b2f93ca47788f63101244f60a89cb",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-24T15:36:32Z"
+  },
+  "/tools/retirement-401k-ira-hsa-limits": {
+    "contentSha256": "cdb0a4a81aac401e2fbe9a52f629601e5452844fb4a3a426970be93d4bcb3e4b",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-24T15:36:32Z"
+  },
+  "/tools/estimated-tax-safe-harbor": {
+    "contentSha256": "cfafb7a159e92f5a9d22773a3fc0359b85dabfc9f872a0989000491ae81af210",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/series-i-savings-bond-rates": {
+    "contentSha256": "5dfdb09318735b5da7ece1ab61d9178fb73791170f3326418e570e18e2d9cbbe",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/treasury-bill-auction-yields": {
+    "contentSha256": "2d3c5c025639749b1a724ff31d7e1815d943c80c6249a06c68442f277f48be4e",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/social-security-pia-bend-points": {
+    "contentSha256": "b09b9ba3b3b85e705594971a2b827d83b6d1e3b815dd2bb53bfa83f5bb64d148",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/social-security-claiming-breakeven": {
+    "contentSha256": "833c57d19fd4c9e76ba070b8c64326ca937d53655793377338efc572579d5a42",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/social-security-cola-adjustments": {
+    "contentSha256": "188cb9ea3b495ab71d30f6ea3a4d4cd342b33029304414aa1e97fa0beb39ef9a",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/medicare-part-b-irmaa-brackets": {
+    "contentSha256": "8023e01d08b58f0fa711974339e92463402726e737b3b5a01b096e2392b6c423",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-24T15:36:32Z"
+  },
+  "/tools/va-combined-disability-rating": {
+    "contentSha256": "d197f40c4561c4e5b2c2bf3e00d8ce6272ddc1e23ff751d46fa826beb0ca02b2",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/cpi-u-purchasing-power": {
+    "contentSha256": "cd142407676529de15dcf59089ea31813eabbc6efbc99a7cc5ac837dc80951cf",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/self-employment-fica-tax": {
+    "contentSha256": "7ca88a8ae1dcd376481e30491a5d5e7e6b153f0a1f95da5f041f18da4beacf75",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/child-tax-credit-and-eitc": {
+    "contentSha256": "8c75084ab1849f7916711686d0dfa2055159ce614ad5a4cd3a8d321656321a67",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/standard-mileage-deduction-rates": {
+    "contentSha256": "25bd969b9a6f33685478a42dc06c45648621f33cb4363c96e48e897d0547e771",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/estate-and-gift-tax-exemption": {
+    "contentSha256": "2748d2997a17a71a7e23814a52be0a8f13c10b26c85514860608dd8fac982e68",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-24T15:36:32Z"
+  },
+  "/tools/treasury-par-yield-curve": {
+    "contentSha256": "4d6ddab70632ef48d5f842b0a9721784dc2b0ab529ba407f38837449a4cbb3cf",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/social-security-taxable-benefits": {
+    "contentSha256": "65694ef7218339033a22c10751d85fb972f3cde126abe18090759ac4c9100c6f",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/social-security-earnings-test": {
+    "contentSha256": "05a86926e99513c929e774a642a89e58b2025474b9b09f00dfe625b63522bb4b",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/medicare-part-a-b-d-costs": {
+    "contentSha256": "9257bbf1d377374ca4035d244b27880f6a04103cd1125aa23d7926cd12492ac1",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/va-home-loan-funding-fee": {
+    "contentSha256": "4680cc306d40171beb6f897e6eaa8076443ae4945409bcd9412e657b8957bc1c",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/federal-student-loan-idr-payments": {
+    "contentSha256": "84b36b2c3dbf28468b7480155862f24b27827018aeaafc264b8df8a03ead8e72",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-24T15:36:32Z"
+  },
+  "/tools/fafsa-student-aid-index": {
+    "contentSha256": "7319576f8f4d83631e6f63b90626c2ebc3da062d74055172e1b5f78549d0b5d2",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/federal-poverty-guidelines": {
+    "contentSha256": "7b6b65c021a4d562a05d668129dd7d035aaa292198b3af085b32c3f240ce4ded",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/general-schedule-locality-pay": {
+    "contentSha256": "9413bfeee6f2fc985985aa04920765ee4de88ca449c609741cc4abf1faab0859",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/military-bah-and-base-pay": {
+    "contentSha256": "9015e4ff9a57fba487f9612b452ebf7c63f4a69de0042a06130047b3cb2bed2a",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/tools/conforming-loan-limits-by-county": {
+    "contentSha256": "de74fb27a9d7bd9284201cfed29bd1aae40e615787af957b0953613742fbbcae",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T23:51:46Z"
+  },
+  "/news/fact-sheet-cpi-schedule-notice": {
+    "contentSha256": "f5931d95a3295c6b9849d55909c7690a8fbab0de06bc4dea8f8d98b712020b88",
+    "publishedUtc": "2026-12-23T10:00:00Z",
+    "updatedUtc": "2026-12-23T10:00:00Z"
+  }
+}

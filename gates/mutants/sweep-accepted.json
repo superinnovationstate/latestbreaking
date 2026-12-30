@@ -1,0 +1,46 @@
+{
+  "accepted": [
+    {
+      "file": "packages/federal-math/src/common.ts",
+      "code": "return Math.floor(value * 10 + 1e-9) / 10;",
+      "change": "1e-9 → 2e-9",
+      "nth": 1,
+      "reason": "The nudge only has to be larger than binary rounding error and far smaller than a cent. Both sizes are."
+    },
+    {
+      "file": "packages/federal-math/src/common.ts",
+      "code": "return Math.sign(value) * (Math.round((Math.abs(value) + 1e-9) * scale) / scale);",
+      "change": "1e-9 → 2e-9",
+      "nth": 1,
+      "reason": "The nudge only has to be larger than binary rounding error and far smaller than a cent. Both sizes are."
+    },
+    {
+      "file": "packages/federal-math/src/fafsaSai.ts",
+      "code": "const row = f.parentContribution.find((r) => adjustedAvailableIncome > r.over);",
+      "change": "> → >=",
+      "nth": 1,
+      "reason": "Table A5 has no jumps: at each edge the row below and the row above give the same contribution."
+    },
+    {
+      "file": "packages/federal-math/src/gsLocalityPay.ts",
+      "code": "cappedAtExIv: uncappedAnnualSalary > cap,",
+      "change": "> → >=",
+      "nth": 1,
+      "reason": "No grade, step and locality in the 2026 tables gives exactly the cap of $197,200 before capping."
+    },
+    {
+      "file": "packages/federal-math/src/selfEmploymentTax.ts",
+      "code": "if (taxableSeEarnings < 400) {",
+      "change": "< → <=",
+      "nth": 1,
+      "reason": "Earnings are 92.35% of the profit, and no profit in whole cents makes them exactly $400."
+    },
+    {
+      "file": "packages/federal-math/src/treasuryBills.ts",
+      "code": "if (pricePer100 <= 0) throw new RangeError(\"At this discount rate the bill would cost nothing. Enter a lower rate.\");",
+      "change": "<= → <",
+      "nth": 1,
+      "reason": "A price of exactly zero is refused either way, because the yield on it is infinite and cannot be rounded."
+    }
+  ]
+}

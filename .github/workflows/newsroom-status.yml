@@ -1,0 +1,96 @@
+name: Newsroom Status (SPEC_AMENDMENT_2026-12-24-NEWSROOM D5)
+
+# Rewrites the one "newsroom-status" issue every day, and adds the audit of missed releases on Mondays. The issue holds
+# counts, source names and addresses of our own pages, and no draft.
+on:
+  schedule:
+    - cron: "15 13 * * *"
+  workflow_dispatch:
+
+# SUP-05: Default top-level permissions empty.
+permissions: {}
+
+jobs:
+  # Reads the bucket, and cannot write to the repository.
+  report:
+    name: report
+    if: ${{ github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != '' && vars.NEWSROOM_MODE != 'off' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: newsroom
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          version: 10.33.2
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Count
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          NEWSROOM_R2_ACCESS_KEY_ID: ${{ secrets.NEWSROOM_R2_ACCESS_KEY_ID }}
+          NEWSROOM_R2_SECRET_ACCESS_KEY: ${{ secrets.NEWSROOM_R2_SECRET_ACCESS_KEY }}
+          NEWSROOM_MODE: ${{ vars.NEWSROOM_MODE }}
+        run: node scripts/newsroom.ts status --out status/status.json
+
+      - name: Hand over the newsroom-status
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: newsroom-status
+          path: status
+          if-no-files-found: error
+          retention-days: 1
+
+  # Writes the issue, and cannot read the bucket.
+  post:
+    name: post
+    needs: [report]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          version: 10.33.2
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Take over the newsroom-status
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: newsroom-status
+          path: status
+
+      - name: Update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: node scripts/newsroom.ts post-status --in status/status.json

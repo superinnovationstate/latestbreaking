@@ -1,0 +1,23 @@
+{
+  "name": "@latestbreaking/us-federal-math",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Zero-dependency TypeScript implementation of U.S. federal statutory tax, Treasury, Social Security, Medicare, VA, and BLS formulas with exact CFR/IRC citations.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "keywords": [
+    "us-federal",
+    "irs",
+    "ssa",
+    "medicare",
+    "irmaa",
+    "va-disability",
+    "treasury",
+    "i-bonds",
+    "cpi-u",
+    "statutory-math"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@latestbreaking/step0-telemetry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Stage 3 Automated Daily Step 0 Telemetry, Logpush Denominator Aggregation & AdSense API v2 Reconciliation Engine"
+}

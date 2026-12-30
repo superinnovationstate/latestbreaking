@@ -1,0 +1,9 @@
+# LatestBreaking Allowed Signers (R3.0 / R3.10 / SPEC_AMENDMENT A4)
+# Populated ONLY by the human owner via scripts/owner-key-ceremony.(ps1|sh).
+# Format:
+#   <editor-email-or-id> namespaces="latestbreaking/r3.0/sign,latestbreaking/r3.10/control" sk-ssh-ed25519@openssh.com <base64-pubkey> <comment>
+#
+# SECURITY NOTE (CRIT-03 / SPEC_AMENDMENT A4):
+# OpenSSH allowed_signers does NOT enforce `verify-required` on raw sk-* keys.
+# Therefore, packages/signing MUST pair `ssh-keygen -Y verify` with the custom
+# SSHSIG binary FIDO flags check asserting (flags & 0x05) === 0x05 (UP + UV).

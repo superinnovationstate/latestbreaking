@@ -1,0 +1,306 @@
+name: Production Edge Release (SLSA v1 Build L2 + EDGE-03 Audit + Live T-53)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: "Deployment environment (staging or production)"
+        required: true
+        default: "staging"
+        type: choice
+        options:
+          - staging
+          - production
+
+# SUP-05: Default top-level permissions to empty; grant minimum per job.
+permissions: {}
+
+concurrency:
+  group: deploy-${{ inputs.target_env }}
+  cancel-in-progress: false
+
+jobs:
+  governance-drift:
+    name: governance-drift
+    permissions:
+      contents: read
+    uses: ./.github/workflows/drift-check.yml
+
+  mutants:
+    name: mutants
+    permissions:
+      contents: read
+    uses: ./.github/workflows/mutants.yml
+
+  build-and-attest:
+    name: build-and-attest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read # to find the live release
+      id-token: write
+      attestations: write
+    steps:
+      - name: Refuse to release anything but main (SUP-04)
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: |
+          echo "ERROR (SUP-04): releases are built from the protected main branch only, not $GITHUB_REF."
+          exit 1
+
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          version: 10.33.2
+
+      # No dependency cache here: a poisoned cache would end up in an attested release.
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+        with:
+          version: "0.12.1"
+          enable-cache: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Find the live release
+        id: live
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TARGET_ENV: ${{ inputs.target_env }}
+        run: node scripts/live-release.ts --env "$TARGET_ENV" --optional
+
+      - name: Download its manifest
+        if: ${{ steps.live.outputs.run_id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ steps.live.outputs.run_id }}
+          TARGET_ENV: ${{ inputs.target_env }}
+        run: gh run download "$RUN_ID" --name "deployed-manifest-$TARGET_ENV" --dir "$RUNNER_TEMP/live"
+
+      # The branch holds JSON only. main's strict readers check every file, and nothing on it is ever run.
+      - name: Copy the briefs and takedowns of the content branch
+        run: bash scripts/fetch-content.sh
+
+      - name: Build and run every check
+        env:
+          # Public by design: the build serves it at /<key>.txt.
+          INDEXNOW_API_KEY: ${{ vars.INDEXNOW_API_KEY }}
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          node scripts/verify-stage0.mjs --ci
+          pnpm run verify:checks
+
+      # Zone 2 release artifacts are rebuilt with --network=none before attestation (F15/F16).
+      - name: Rebuild release artifacts offline (--network=none, F15/F16)
+        env:
+          INDEXNOW_API_KEY: ${{ vars.INDEXNOW_API_KEY }}
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: bash scripts/build-offline.sh
+
+      # Only what this release changes. A source that moved under another page opens an issue (source-watch.yml), and
+      # it does not hold up this release. The first release checks everything.
+      - name: Compare the changed text with the official sources (SPEC_AMENDMENT_2026-12-23 B2)
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }} # optional
+        run: |
+          live="$RUNNER_TEMP/live/build-manifest.json"
+          if [ ! -f "$live" ]; then
+            pnpm run check:evidence
+          else
+            commit="$(LIVE="$live" node -p 'JSON.parse(fs.readFileSync(process.env.LIVE, "utf8")).commit')"
+            node scripts/check-evidence.ts --changed-since "$commit" --live "$live"
+          fi
+
+      - name: Assert there is no HTML among the other files (SPEC_AMENDMENT A2)
+        run: |
+          if find dist/assets -type f -name '*.html' | grep .; then
+            echo "FATAL (A2): HTML files in dist/assets"
+            exit 1
+          fi
+
+      - name: Write the SBOM (SUP-04)
+        run: node scripts/generate-sbom.ts --out dist/sbom.cdx.json
+
+      - name: Package the release bundle
+        run: |
+          tar --sort=name --mtime='UTC 2026-01-01' --owner=0 --group=0 --numeric-owner -czf release-bundle.tar.gz \
+            dist/html dist/assets dist/worker dist/build-manifest.json dist/build-manifest.sha256 dist/sbom.cdx.json
+
+      - name: Attest build provenance, SLSA v1.0 Build Level 2 (SUP-04 / CRIT-08)
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: release-bundle.tar.gz
+
+      - name: Attest the SBOM (SUP-04)
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: release-bundle.tar.gz
+          sbom-path: dist/sbom.cdx.json
+
+      - name: Upload the release bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-bundle
+          path: release-bundle.tar.gz
+          if-no-files-found: error
+          retention-days: 90
+
+  deploy-and-verify:
+    name: deploy-and-verify
+    needs: [governance-drift, mutants, build-and-attest]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: ${{ inputs.target_env }}
+    permissions:
+      contents: read
+      attestations: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Download the release bundle
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-bundle
+
+      - name: Verify provenance and SBOM before touching anything (SUP-04)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for predicate in https://slsa.dev/provenance/v1 https://cyclonedx.org/bom; do
+            gh attestation verify release-bundle.tar.gz \
+              --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/deploy-edge.yml" \
+              --source-ref refs/heads/main \
+              --source-digest "$GITHUB_SHA" \
+              --deny-self-hosted-runners \
+              --predicate-type "$predicate"
+          done
+          tar -xzf release-bundle.tar.gz
+          (cd dist && sha256sum --check build-manifest.sha256)
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      # With a publisher ID, Google's ad crawlers also have to get past the WAF and the bot rules (D-20).
+      - name: Audit Cloudflare zone transforms (EDGE-03)
+        if: ${{ inputs.target_env == 'production' }}
+        env:
+          CF_AUDIT_TOKEN: ${{ secrets.CLOUDFLARE_ZONE_AUDIT_TOKEN }}
+          CF_ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          REQUIRE_GOOGLE_CRAWLER_WAF_SKIP: ${{ vars.ADSENSE_PUBLISHER_ID != '' }}
+        run: node scripts/audit-cf-zone.ts
+
+      # Step 0 cannot be measured without it, so with a publisher ID no release goes out until it runs (CRIT-07).
+      - name: Check the pageview archive (SPEC_AMENDMENT_2026-12-20 A8)
+        if: ${{ inputs.target_env == 'production' && vars.ADSENSE_PUBLISHER_ID != '' }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_LOGPUSH_API_TOKEN: ${{ secrets.CLOUDFLARE_LOGPUSH_API_TOKEN }}
+        run: node scripts/pageview-archive.ts
+
+      # Before the switch, because the Worker serves a calculator frame only if a signed manifest lists it. The Worker
+      # keeps its control records for 60 seconds.
+      - name: Sign the edge manifest and give it to the Worker (R3.10 / SIG-10)
+        if: ${{ inputs.target_env == 'production' && vars.ADSENSE_PUBLISHER_ID != '' }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CONTROL_R2_ACCESS_KEY_ID: ${{ secrets.CONTROL_R2_ACCESS_KEY_ID }}
+          CONTROL_R2_SECRET_ACCESS_KEY: ${{ secrets.CONTROL_R2_SECRET_ACCESS_KEY }}
+          RELEASE_MANIFEST_ED25519_PRIVATE_KEY: ${{ secrets.RELEASE_MANIFEST_ED25519_PRIVATE_KEY }}
+        run: |
+          node scripts/sign-edge-manifest.ts --env production
+          sleep 75
+
+      # The old release stays live until every file of the new one is in place (NEWSROOM D4).
+      - name: Deploy to Cloudflare (SPEC_AMENDMENT_2026-12-23 B8)
+        id: deploy
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          SITE_R2_ACCESS_KEY_ID: ${{ secrets.SITE_R2_ACCESS_KEY_ID }}
+          SITE_R2_SECRET_ACCESS_KEY: ${{ secrets.SITE_R2_SECRET_ACCESS_KEY }}
+          CLOUDFLARE_DEPLOY_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+          TARGET_ENV: ${{ inputs.target_env }}
+        run: node scripts/deploy-edge.ts --env "$TARGET_ENV"
+
+      # The Worker keeps its control records for 60 seconds, and a new version needs time to reach every location.
+      - name: Wait for the new version to spread
+        run: sleep 90
+
+      - name: Check every live page and file (T-53 / SIG-09 / SPEC_AMENDMENT A3.5)
+        id: check
+        env:
+          LIVE_ORIGIN: ${{ vars.LIVE_ORIGIN }}
+          # Staging must not carry a publisher ID (T-35).
+          ADSENSE_PUBLISHER_ID: ${{ inputs.target_env == 'production' && vars.ADSENSE_PUBLISHER_ID || '' }}
+        run: node scripts/verify-t53-live.ts
+
+      # Starts the newsroom at the owner's cadence. Without the token the backup clock in newsroom-sense.yml runs alone.
+      - name: Deploy the newsroom clock
+        if: ${{ inputs.target_env == 'production' }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_DEPLOY_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_API_TOKEN }}
+          NEWSROOM_DISPATCH_TOKEN: ${{ secrets.NEWSROOM_DISPATCH_TOKEN }} # optional
+          REPO: ${{ github.repository }}
+        run: node scripts/deploy-clock.ts
+
+      - name: Tell search engines about the release (IndexNow)
+        if: ${{ inputs.target_env == 'production' && vars.INDEXNOW_API_KEY != '' }}
+        env:
+          INDEXNOW_API_KEY: ${{ vars.INDEXNOW_API_KEY }}
+        run: node scripts/ping-indexnow.ts
+
+      - name: Tell feed readers about the release (WebSub)
+        if: ${{ inputs.target_env == 'production' }}
+        run: node scripts/ping-websub.ts
+
+      # The Worker reads the pointer again after 30 seconds, and its control records after 60.
+      - name: Undo the release, because its live check failed
+        id: undo
+        if: ${{ failure() && steps.deploy.outcome == 'success' && steps.check.outcome == 'failure' }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          SITE_R2_ACCESS_KEY_ID: ${{ secrets.SITE_R2_ACCESS_KEY_ID }}
+          SITE_R2_SECRET_ACCESS_KEY: ${{ secrets.SITE_R2_SECRET_ACCESS_KEY }}
+          TARGET_ENV: ${{ inputs.target_env }}
+        run: |
+          node scripts/rollback.ts --env "$TARGET_ENV" --undo
+          sleep 90
+
+      - name: Check the restored release (T-53)
+        id: recheck
+        if: ${{ failure() && steps.undo.outcome == 'success' }}
+        env:
+          LIVE_ORIGIN: ${{ vars.LIVE_ORIGIN }}
+          ADSENSE_PUBLISHER_ID: ${{ inputs.target_env == 'production' && vars.ADSENSE_PUBLISHER_ID || '' }}
+        run: node scripts/verify-t53-live.ts
+
+      # Whatever passed its live check is live, even if a step after it failed. The monitor compares the site with it.
+      - name: Keep the manifest of the live release for the 6-hour monitor
+        if: ${{ !cancelled() && (steps.check.outcome == 'success' || steps.recheck.outcome == 'success') }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: deployed-manifest-${{ inputs.target_env }}
+          path: dist/build-manifest.json
+          if-no-files-found: error
+          retention-days: 90

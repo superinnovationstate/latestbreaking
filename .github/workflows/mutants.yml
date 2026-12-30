@@ -1,0 +1,62 @@
+name: Mutants (TEST-02 / T-62)
+
+# ci-stage1.yml and deploy-edge.yml both run this, so a release passes the same check as a pull request.
+on:
+  workflow_call:
+
+# SUP-05: Default top-level permissions to empty; grant minimum per job.
+permissions: {}
+
+jobs:
+  mutants:
+    name: mutants
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      # Every part has to pass. One failure does not hide what the others find.
+      fail-fast: false
+      matrix:
+        run:
+          - "--part 1/5"
+          - "--part 2/5"
+          - "--part 3/5"
+          - "--part 4/5"
+          - "--part 5/5"
+          - "--sweep --part 1/3"
+          - "--sweep --part 2/3"
+          - "--sweep --part 3/3"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          version: 10.33.2
+
+      # No dependency cache: deploy-edge.yml relies on this result for a release.
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Setup uv for the frozen Python Step 0 cross-check
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+        with:
+          version: "0.12.1"
+          enable-cache: false
+
+      - name: Install dependencies (frozen lockfile, scripts disabled via .npmrc)
+        run: pnpm install --frozen-lockfile
+
+      - name: Run this part of the mutants
+        env:
+          MUTANT_ARGS: ${{ matrix.run }}
+        run: |
+          # The arguments are the fixed list above, split into words on purpose.
+          # shellcheck disable=SC2086
+          node gates/mutants/run-mutants.ts $MUTANT_ARGS

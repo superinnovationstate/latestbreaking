@@ -1,0 +1,5 @@
+{
+  "$comment": "R3.13: who wrote and who reviewed each page. Real people only. The reviewer must be registered in ops/compliance/R3.13-ymyl-reviewers.json and must not be the author. Pages missing here render as 'Editorial review pending' and cannot be signed or carry ads.",
+  "schema_version": 1,
+  "pages": {}
+}

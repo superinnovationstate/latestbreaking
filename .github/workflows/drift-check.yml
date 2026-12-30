@@ -1,0 +1,39 @@
+name: Governance Drift Check (AGT-02 / T-62)
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Weekly Monday 06:00 UTC
+  workflow_dispatch:
+  workflow_call: # deploy-edge.yml runs this before every deploy
+
+# SUP-05: Default top-level permissions empty.
+permissions: {}
+
+jobs:
+  drift-check:
+    name: governance-drift-check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Holds GOVERNANCE_AUDIT_READ_TOKEN (ops/secrets.yaml).
+    environment: governance-audit
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Verify Stage 0 governance invariants (CODEOWNERS, registry, workflows, hashes)
+        run: node scripts/verify-stage0.mjs --ci
+
+      - name: Compare live branch protection with ops/branch-protection.json
+        env:
+          GH_TOKEN: ${{ secrets.GOVERNANCE_AUDIT_READ_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: node scripts/check-branch-protection.ts

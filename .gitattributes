@@ -1,0 +1,9 @@
+# Every text file is LF on every platform. step0/ files are pinned by SHA-256 and trust/ documents are signed,
+# so a CRLF checkout on Windows would break them.
+* text=auto eol=lf
+*.ps1 text eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+*.pdf binary

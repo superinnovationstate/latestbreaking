@@ -1,0 +1,68 @@
+name: Production Live T-53 Continuous Monitor (6-Hour Cron)
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+# SUP-05: Default top-level permissions to empty; grant minimum per job.
+permissions: {}
+
+jobs:
+  t53-prod-monitor:
+    name: t53-prod-monitor
+    # Shows as "skipped" until the site is live. After that, a missing manifest is a failure.
+    if: ${{ vars.LIVE_ORIGIN != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # No environment: production needs a human reviewer, which would leave a scheduled run waiting.
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Find the live release
+        id: live
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: node scripts/live-release.ts --env production
+
+      - name: Download its manifest
+        if: ${{ steps.live.outputs.run_id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ steps.live.outputs.run_id }}
+        run: gh run download "$RUN_ID" --name "deployed-manifest-production" --dir "$RUNNER_TEMP/live"
+
+      # Reads pages from outside, so it gets no token.
+      - name: Compare every page, script, feed, calendar and the sitemap with the release (SPEC_AMENDMENT A3.5 / SIG-09)
+        id: check
+        env:
+          LIVE_ORIGIN: ${{ vars.LIVE_ORIGIN }}
+          ADSENSE_PUBLISHER_ID: ${{ vars.ADSENSE_PUBLISHER_ID }}
+        run: |
+          set -o pipefail
+          BUILD_MANIFEST_PATH="$RUNNER_TEMP/live/build-manifest.json" node scripts/verify-t53-live.ts 2>&1 | tee "$RUNNER_TEMP/live-check.txt"
+
+      - name: Open, update or close the one issue
+        if: ${{ !cancelled() && steps.check.outcome != 'skipped' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OUTCOME: ${{ steps.check.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          grep -vF '[PASS]' "$RUNNER_TEMP/live-check.txt" > "$RUNNER_TEMP/problems.txt" || true
+          node scripts/source-watch-issue.ts --check live --outcome "$OUTCOME" --report "$RUNNER_TEMP/problems.txt" --run-url "$RUN_URL"

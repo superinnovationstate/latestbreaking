@@ -1,0 +1,8 @@
+{
+  "$comment": "Raw Ed25519 public keys (SPKI PEM) the edge Worker checks with Web Crypto. A FIDO key cannot make these signatures, so the owner keeps the kill-sheet private key on an offline device. release_manifest_pubkeys may sign edge manifests only; emergency_kill_sheet_pubkeys sign kill-sheets and takedowns only. Private keys are never stored in Git.",
+  "schema_version": 1,
+  "status": "AWAITING_OWNER_HARDWARE_CEREMONY",
+  "updated_at": "2026-12-22T00:00:00Z",
+  "release_manifest_pubkeys": [],
+  "emergency_kill_sheet_pubkeys": []
+}

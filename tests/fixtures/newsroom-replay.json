@@ -1,0 +1,1503 @@
+[
+ {
+  "sourceId": "bls-cpi",
+  "externalId": "cpi-2026_12_10__08_00_44",
+  "title": "CPI for all items decreases 0.1% in November; gasoline falls",
+  "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+  "claimedUtc": "2026-12-10T13:00:44Z"
+ },
+ {
+  "sourceId": "bls-cpi",
+  "externalId": "cpi-2026_11_10__07_55_47",
+  "title": "CPI for all items increases 0.4% in October; shelter rises",
+  "url": "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+  "claimedUtc": "2026-11-10T12:55:47Z"
+ },
+ {
+  "sourceId": "bls-jobs",
+  "externalId": "empsit-2026_12_04__07_57_35",
+  "title": "Nov. payroll employment (-6,000) essentially unchanged; jobless rate (4.0%) changes little",
+  "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+  "claimedUtc": "2026-12-04T12:57:35Z"
+ },
+ {
+  "sourceId": "bls-jobs",
+  "externalId": "empsit-2026_11_06__07_50_31",
+  "title": "Payroll employment rises by 165,000 in October; unemployment rate changes little at 4.1%",
+  "url": "https://www.bls.gov/news.release/archives/empsit_11062026.htm",
+  "claimedUtc": "2026-11-06T12:50:31Z"
+ },
+ {
+  "sourceId": "bea-releases",
+  "externalId": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+  "title": "Personal Income and Outlays, November 2026",
+  "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+  "claimedUtc": "2026-12-23T13:30:00Z"
+ },
+ {
+  "sourceId": "bea-releases",
+  "externalId": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+  "title": "GDP, (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+  "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+  "claimedUtc": "2026-12-23T13:30:00Z"
+ },
+ {
+  "sourceId": "bea-releases",
+  "externalId": "https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-3rd-quarter-2026",
+  "title": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
+  "url": "https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-3rd-quarter-2026",
+  "claimedUtc": "2026-12-18T13:30:00Z"
+ },
+ {
+  "sourceId": "bea-releases",
+  "externalId": "https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025",
+  "title": "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
+  "url": "https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025",
+  "claimedUtc": "2026-12-10T13:30:00Z"
+ },
+ {
+  "sourceId": "bea-releases",
+  "externalId": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-october-2026",
+  "title": "U.S. International Trade in Goods and Services, October 2026",
+  "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-october-2026",
+  "claimedUtc": "2026-12-08T13:30:00Z"
+ },
+ {
+  "sourceId": "bea-releases",
+  "externalId": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
+  "title": "GDP by County and Personal Income by County, 2025",
+  "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
+  "claimedUtc": "2026-12-02T13:30:00Z"
+ },
+ {
+  "sourceId": "bea-releases",
+  "externalId": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+  "title": "Personal Income and Outlays, October 2026",
+  "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+  "claimedUtc": "2026-11-25T13:30:00Z"
+ },
+ {
+  "sourceId": "bea-releases",
+  "externalId": "https://www.bea.gov/news/2026/activities-us-multinational-enterprises-2024",
+  "title": "Activities of U.S. Multinational Enterprises, 2024",
+  "url": "https://www.bea.gov/news/2026/activities-us-multinational-enterprises-2024",
+  "claimedUtc": "2026-11-20T13:30:00Z"
+ },
+ {
+  "sourceId": "bea-releases",
+  "externalId": "https://www.bea.gov/news/2026/outdoor-recreation-economic-statistics-us-and-states-2025",
+  "title": "Outdoor Recreation Economic Statistics, U.S. and States, 2025",
+  "url": "https://www.bea.gov/news/2026/outdoor-recreation-economic-statistics-us-and-states-2025",
+  "claimedUtc": "2026-11-18T15:00:00Z"
+ },
+ {
+  "sourceId": "fed-monetary",
+  "externalId": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+  "title": "Federal Reserve issues FOMC statement",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+  "claimedUtc": "2026-12-09T19:00:00Z"
+ },
+ {
+  "sourceId": "fed-monetary",
+  "externalId": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+  "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+  "claimedUtc": "2026-12-09T19:00:00Z"
+ },
+ {
+  "sourceId": "fed-monetary",
+  "externalId": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+  "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+  "claimedUtc": "2026-11-24T19:00:00Z"
+ },
+ {
+  "sourceId": "fed-monetary",
+  "externalId": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+  "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+  "claimedUtc": "2026-11-18T19:00:00Z"
+ },
+ {
+  "sourceId": "fed-monetary",
+  "externalId": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+  "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+  "claimedUtc": "2026-11-12T17:45:00Z"
+ },
+ {
+  "sourceId": "federal-register",
+  "externalId": "2026-26208",
+  "title": "Application of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996 to the Refunded Portion of Certain Federal Refundable Tax Credits",
+  "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the",
+  "claimedUtc": "2026-12-23T00:00:00Z",
+  "documentType": "Rule",
+  "effectiveOn": "2027-02-22"
+ },
+ {
+  "sourceId": "federal-register",
+  "externalId": "2026-26168",
+  "title": "Calendar Year 2027 Home Health Prospective Payment System (HH PPS) Rate Update; Requirements for the HH Quality Reporting Program and the Expanded HH Value-Based Purchasing Model; Medicare Provider Enrollment, Durable Medical Equipment (DME), and DME, Prosthetics, Orthotics, and Supplies (DMEPOS) Policies; Correction",
+  "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26168/calendar-year-2027-home-health-prospective-payment-system-hh-pps-rate-update-requirements-for-the-hh",
+  "claimedUtc": "2026-12-23T00:00:00Z",
+  "documentType": "Rule",
+  "effectiveOn": "2026-12-22"
+ },
+ {
+  "sourceId": "federal-register",
+  "externalId": "2026-25926",
+  "title": "Trump Accounts; Correction",
+  "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25926/trump-accounts-correction",
+  "claimedUtc": "2026-12-18T00:00:00Z",
+  "documentType": "Rule",
+  "effectiveOn": "2026-12-18"
+ },
+ {
+  "sourceId": "federal-register",
+  "externalId": "2026-25146",
+  "title": "Automatic Enrollment Requirements Under Section 414A; Correction",
+  "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25146/automatic-enrollment-requirements-under-section-414a-correction",
+  "claimedUtc": "2026-12-10T00:00:00Z",
+  "documentType": "Rule",
+  "effectiveOn": "2027-01-19"
+ },
+ {
+  "sourceId": "federal-register",
+  "externalId": "C1-2026-23530",
+  "title": "Automatic Enrollment Requirements Under Section 414A",
+  "url": "https://www.federalregister.gov/documents/2026/12/08/C1-2026-23530/automatic-enrollment-requirements-under-section-414a",
+  "claimedUtc": "2026-12-08T00:00:00Z",
+  "documentType": "Rule"
+ },
+ {
+  "sourceId": "federal-register",
+  "externalId": "2026-24135",
+  "title": "Regulations Regarding Payment of Tax by Commercially Acceptable Means; Correction",
+  "url": "https://www.federalregister.gov/documents/2026/11/27/2026-24135/regulations-regarding-payment-of-tax-by-commercially-acceptable-means-correction",
+  "claimedUtc": "2026-11-27T00:00:00Z",
+  "documentType": "Rule",
+  "effectiveOn": "2026-11-27"
+ },
+ {
+  "sourceId": "federal-register",
+  "externalId": "2026-23530",
+  "title": "Automatic Enrollment Requirements Under Section 414A",
+  "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23530/automatic-enrollment-requirements-under-section-414a",
+  "claimedUtc": "2026-11-18T00:00:00Z",
+  "documentType": "Rule",
+  "effectiveOn": "2027-01-19"
+ },
+ {
+  "sourceId": "federal-register",
+  "externalId": "2026-23514",
+  "title": "Income Taxes",
+  "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23514/income-taxes",
+  "claimedUtc": "2026-11-18T00:00:00Z",
+  "documentType": "Rule"
+ },
+ {
+  "sourceId": "federal-register",
+  "externalId": "2026-22792",
+  "title": "Medicare Drug Price Negotiation Program and Medicare Prescription Drug Benefit Program",
+  "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22792/medicare-drug-price-negotiation-program-and-medicare-prescription-drug-benefit-program",
+  "claimedUtc": "2026-11-09T00:00:00Z",
+  "documentType": "Rule",
+  "effectiveOn": "2026-12-05"
+ },
+ {
+  "sourceId": "federal-register",
+  "externalId": "2026-22750",
+  "title": "Calendar Year 2027 Home Health Prospective Payment System (HH PPS) Rate Update; Requirements for the HH Quality Reporting Program and the Expanded HH Value-Based Purchasing Model; Medicare Provider Enrollment, Durable Medical Equipment (DME), and DME, Prosthetics, Orthotics, and Supplies (DMEPOS) Policies",
+  "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22750/calendar-year-2027-home-health-prospective-payment-system-hh-pps-rate-update-requirements-for-the-hh",
+  "claimedUtc": "2026-11-09T00:00:00Z",
+  "documentType": "Rule",
+  "effectiveOn": "2026-01-04"
+ },
+ {
+  "sourceId": "federal-register",
+  "externalId": "2026-22743",
+  "title": "Medicare and Medicaid Programs; CY 2027 Payment Policies Under the Physician Fee Schedule and Other Changes to Part B Payment and Coverage Policies; Medicare Shared Savings Program Requirements; and Medicare Prescription Drug Inflation Rebate Program",
+  "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22743/medicare-and-medicaid-programs-cy-2027-payment-policies-under-the-physician-fee-schedule-and-other",
+  "claimedUtc": "2026-11-09T00:00:00Z",
+  "documentType": "Rule",
+  "effectiveOn": "2027-01-01"
+ },
+ {
+  "sourceId": "federal-register",
+  "externalId": "2026-22739",
+  "title": "Medicare Program: Hospital Outpatient Prospective Payment and Ambulatory Surgical Center Payment Systems; and Quality Reporting Programs; including the Hospital Outpatient Quality Reporting Program and Ambulatory Surgical Center Quality Program; Request for Information on Strengthening the Standardization and Comparability of Hospital Price Transparency (HPT) Data; Prior Authorization; Accrediting",
+  "url": "https://www.federalregister.gov/documents/2026/11/06/2026-22739/medicare-program-hospital-outpatient-prospective-payment-and-ambulatory-surgical-center-payment",
+  "claimedUtc": "2026-11-06T00:00:00Z",
+  "documentType": "Rule",
+  "effectiveOn": "2027-01-01"
+ },
+ {
+  "sourceId": "federal-register",
+  "externalId": "2026-22381",
+  "title": "Medicare and Medicaid Programs; Organ Procurement Organizations Conditions for Coverage: Revisions to the Conditions for Coverage",
+  "url": "https://www.federalregister.gov/documents/2026/11/03/2026-22381/medicare-and-medicaid-programs-organ-procurement-organizations-conditions-for-coverage-revisions-to",
+  "claimedUtc": "2026-11-03T00:00:00Z",
+  "documentType": "Rule",
+  "effectiveOn": "2027-01-04"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-117publ9",
+  "title": "Public Law 117 - 9 - An act to amend the Federal Food, Drug, and Cosmetic Act with respect to the scope of new chemical exclusivity.",
+  "url": "https://www.govinfo.gov/app/details/PLAW-117publ9",
+  "claimedUtc": "2026-11-04T16:04:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-117publ7",
+  "title": "Public Law 117 - 7 - An act to prevent across-the-board direct spending cuts, and for other purposes.",
+  "url": "https://www.govinfo.gov/app/details/PLAW-117publ7",
+  "claimedUtc": "2026-11-04T16:04:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ138",
+  "title": "Public Law 119 - 138 - Accelerating Access to Critical Therapies for ALS Reauthorization Act of 2026",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ138",
+  "claimedUtc": "2026-11-09T15:10:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ137",
+  "title": "Public Law 119 - 137 - United States Commission on International Religious Freedom Reauthorization Act of 2026",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ137",
+  "claimedUtc": "2026-11-09T15:11:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ29",
+  "title": "Public Law 119 - 29 - Filing Relief for Natural Disasters Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ29",
+  "claimedUtc": "2026-11-20T16:31:03Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ72",
+  "title": "Public Law 119 - 72 - Focused Assistance and Skills Training for Veterans' Employment and Transition Success Act\" or the \"FAST VETS Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ72",
+  "claimedUtc": "2026-11-20T16:31:03Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ87",
+  "title": "Public Law 119 - 87 - An act to amend the FISA Amendments Act of 2008 to extend the authorities of title VII of the Foreign Intelligence Surveillance Act of 1978, and for other purposes.",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ87",
+  "claimedUtc": "2026-11-20T16:31:03Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ104",
+  "title": "Public Law 119 - 104 - Hershel `Woody' Williams National Medal of Honor Monument Location Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ104",
+  "claimedUtc": "2026-11-20T16:31:04Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ108",
+  "title": "Public Law 119 - 108 - Doug LaMalfa Federal Disaster Tax Relief Certainty Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ108",
+  "claimedUtc": "2026-11-20T16:31:04Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ111",
+  "title": "Public Law 119 - 111 - Lindsey O. Graham Sanctioning Russia and Iran Act of 2026",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ111",
+  "claimedUtc": "2026-11-20T16:31:04Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ109",
+  "title": "Public Law 119 - 109 - Local Access to Courts Act\" or \"LACA",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ109",
+  "claimedUtc": "2026-11-20T16:31:04Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ115",
+  "title": "Public Law 119 - 115 - An act to designate the General George C. Marshall House, in the Commonwealth of Virginia, as an affiliated area of the National Park System, and for other purposes.",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ115",
+  "claimedUtc": "2026-11-20T16:31:04Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ117",
+  "title": "Public Law 119 - 117 - An act to redesignate the National Historic Trails Interpretive Center in Casper, Wyoming, as the \"Barbara L. Cubin National Historic Trails Interpretive Center\".",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ117",
+  "claimedUtc": "2026-11-20T16:31:05Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ113",
+  "title": "Public Law 119 - 113 - An act to reauthorize the Fort Peck Reservation Rural Water System Act of 2000.",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ113",
+  "claimedUtc": "2026-11-20T16:31:05Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ114",
+  "title": "Public Law 119 - 114 - An act to provide for the equitable settlement of certain Indian land disputes regarding land in Illinois, and for other purposes.",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ114",
+  "claimedUtc": "2026-11-20T16:31:05Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ112",
+  "title": "Public Law 119 - 112 - Hydropower Licensing Transparency Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ112",
+  "claimedUtc": "2026-11-20T16:31:05Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ116",
+  "title": "Public Law 119 - 116 - Modernizing Access to Our Public Oceans Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ116",
+  "claimedUtc": "2026-11-20T16:33:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ118",
+  "title": "Public Law 119 - 118 - Kay Hagan Tick Reauthorization Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ118",
+  "claimedUtc": "2026-11-20T16:33:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ120",
+  "title": "Public Law 119 - 120 - Billion Dollar Boondoggle Act of 2025",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ120",
+  "claimedUtc": "2026-11-20T16:33:01Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ121",
+  "title": "Public Law 119 - 121 - American Music Tourism Act of 2025",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ121",
+  "claimedUtc": "2026-11-20T16:33:01Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ124",
+  "title": "Public Law 119 - 124 - Retire through Ownership Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ124",
+  "claimedUtc": "2026-11-20T16:33:01Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ123",
+  "title": "Public Law 119 - 123 - Illegal Red Snapper and Tuna Enforcement Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ123",
+  "claimedUtc": "2026-11-20T16:33:01Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ122",
+  "title": "Public Law 119 - 122 - Crow Tribe Water Rights Settlement Amendments Act of 2025",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ122",
+  "claimedUtc": "2026-11-20T16:33:01Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ126",
+  "title": "Public Law 119 - 126 - An act to require the Secretary of Agriculture to convey the Pleasant Valley Ranger District Administrative Site to Gila County, Arizona.",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ126",
+  "claimedUtc": "2026-11-20T16:33:02Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ127",
+  "title": "Public Law 119 - 127 - Critical Infrastructure Manufacturing Feasibility Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ127",
+  "claimedUtc": "2026-11-20T16:33:02Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ134",
+  "title": "Public Law 119 - 134 - License to Drill Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ134",
+  "claimedUtc": "2026-11-20T16:33:02Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ132",
+  "title": "Public Law 119 - 132 - Vicksburg National Military Park Boundary Modification Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ132",
+  "claimedUtc": "2026-11-23T20:39:01Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ129",
+  "title": "Public Law 119 - 129 - Romance Scam Prevention Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ129",
+  "claimedUtc": "2026-11-23T20:43:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ131",
+  "title": "Public Law 119 - 131 - Enhancing Detection of Human Trafficking Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ131",
+  "claimedUtc": "2026-11-23T20:48:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ133",
+  "title": "Public Law 119 - 133 - Chiricahua National Park Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ133",
+  "claimedUtc": "2026-11-24T16:38:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ119",
+  "title": "Public Law 119 - 119 - Improving Social Security's Service to Victims of Identity Theft Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ119",
+  "claimedUtc": "2026-11-30T20:43:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ145",
+  "title": "Public Law 119 - 145 - Criminal History Access Act of 2026",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ145",
+  "claimedUtc": "2026-12-01T14:54:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ143",
+  "title": "Public Law 119 - 143 - Common Cents Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ143",
+  "claimedUtc": "2026-12-01T14:54:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ146",
+  "title": "Public Law 119 - 146 - An act to authorize the Secretary of the Army to convey to the State of North Carolina a certain parcel of real property located at Fort Bragg, North Carolina, on which the State shall construct a veterans' State home, and for other purposes.",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ146",
+  "claimedUtc": "2026-12-01T14:54:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ144",
+  "title": "Public Law 119 - 144 - Claiming Age Clarity Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ144",
+  "claimedUtc": "2026-12-01T18:53:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ10",
+  "title": "Public Law 119 - 10 - Joint resolution disapproving the rule submitted by the Bureau of Consumer Financial Protection relating to \"Overdraft Lending: Very Large Financial Institutions\".",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ10",
+  "claimedUtc": "2026-12-03T15:59:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ147",
+  "title": "Public Law 119 - 147 - Strengthening America's Turning Point Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ147",
+  "claimedUtc": "2026-12-08T17:01:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ149",
+  "title": "Public Law 119 - 149 - Veterans' Compensation Cost-of-Living Adjustment Act of 2026",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ149",
+  "claimedUtc": "2026-12-08T17:01:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ148",
+  "title": "Public Law 119 - 148 - An act to expand the sharing of information with respect to suspected violations of intellectual property rights in trade.",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ148",
+  "claimedUtc": "2026-12-08T17:01:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-117publ15",
+  "title": "Public Law 117 - 15 - Timely ReAuthorization of Necessary Stem-cell Programs Lends Access to Needed Therapies Act of 2021\" or the \"TRANSPLANT Act of 2021",
+  "url": "https://www.govinfo.gov/app/details/PLAW-117publ15",
+  "claimedUtc": "2026-12-09T17:38:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ153",
+  "title": "Public Law 119 - 153 - Safe Cloud Storage Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ153",
+  "claimedUtc": "2026-12-10T14:35:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ152",
+  "title": "Public Law 119 - 152 - Gateway Partnership Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ152",
+  "claimedUtc": "2026-12-14T13:20:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ154",
+  "title": "Public Law 119 - 154 - An act to provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes.",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ154",
+  "claimedUtc": "2026-12-14T13:28:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-118publ7",
+  "title": "Public Law 118 - 7 - Changing Age-Determined Eligibility To Student Incentive Payments Act\" or the \"CADETS Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-118publ7",
+  "claimedUtc": "2026-12-17T00:57:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-118publ1",
+  "title": "Public Law 118 - 1 - Joint resolution disapproving the action of the District of Columbia Council in approving the Revised Criminal Code Act of 2022.",
+  "url": "https://www.govinfo.gov/app/details/PLAW-118publ1",
+  "claimedUtc": "2026-12-17T00:57:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ150",
+  "title": "Public Law 119 - 150 - Shingle Springs Band of Miwok Indians Land Transfer Act of 2025",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ150",
+  "claimedUtc": "2026-12-17T21:55:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ151",
+  "title": "Public Law 119 - 151 - Pit River Land Transfer Act of 2026",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ151",
+  "claimedUtc": "2026-12-17T21:55:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ158",
+  "title": "Public Law 119 - 158 - Expanding Access to Capital for Rural Job Creators Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ158",
+  "claimedUtc": "2026-12-18T20:26:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ157",
+  "title": "Public Law 119 - 157 - Recovery of Stolen Checks Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ157",
+  "claimedUtc": "2026-12-18T20:26:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ160",
+  "title": "Public Law 119 - 160 - Skills-Based Federal Contracting Act of 2025",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ160",
+  "claimedUtc": "2026-12-18T20:26:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ159",
+  "title": "Public Law 119 - 159 - Financial Exploitation Prevention Act of 2025",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ159",
+  "claimedUtc": "2026-12-22T15:56:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ156",
+  "title": "Public Law 119 - 156 - Setting Consumer Standards for Lithium-Ion Batteries Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ156",
+  "claimedUtc": "2026-12-22T15:56:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ161",
+  "title": "Public Law 119 - 161 - End Tax Penalties on American Hostages Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ161",
+  "claimedUtc": "2026-12-22T15:56:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ162",
+  "title": "Public Law 119 - 162 - Muhammad Ali American Boxing Revival Act of 2026",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ162",
+  "claimedUtc": "2026-12-22T15:56:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ135",
+  "title": "Public Law 119 - 135 - Reversionary Interest Conveyance Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ135",
+  "claimedUtc": "2026-12-22T16:12:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ130",
+  "title": "Public Law 119 - 130 - Southcentral Foundation Land Transfer Act of 2025",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ130",
+  "claimedUtc": "2026-12-22T16:12:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ136",
+  "title": "Public Law 119 - 136 - Mystic Alerts Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ136",
+  "claimedUtc": "2026-12-22T16:12:00Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ128",
+  "title": "Public Law 119 - 128 - Lower Elwha Klallam Tribe Project Lands Restoration Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ128",
+  "claimedUtc": "2026-12-22T16:12:01Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-118publ42",
+  "title": "Public Law 118 - 42 - Consolidated Appropriations Act, 2024",
+  "url": "https://www.govinfo.gov/app/details/PLAW-118publ42",
+  "claimedUtc": "2026-12-22T16:12:01Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ142",
+  "title": "Public Law 119 - 142 - Bankruptcy Threshold Adjustment Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ142",
+  "claimedUtc": "2026-12-22T16:12:04Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ141",
+  "title": "Public Law 119 - 141 - America's National Churchill Museum National Historic Landmark Act",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ141",
+  "claimedUtc": "2026-12-22T16:12:04Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ139",
+  "title": "Public Law 119 - 139 - National Taxpayer Advocate Enhancement Act of 2025",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ139",
+  "claimedUtc": "2026-12-22T16:12:04Z"
+ },
+ {
+  "sourceId": "govinfo-laws",
+  "externalId": "PLAW-119publ140",
+  "title": "Public Law 119 - 140 - Choices for Increased Mobility Act of 2026",
+  "url": "https://www.govinfo.gov/app/details/PLAW-119publ140",
+  "claimedUtc": "2026-12-22T16:12:04Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/treasury-irs-provide-guidance-for-the-education-freedom-tax-credit",
+  "title": "Treasury, IRS provide guidance for the Education Freedom Tax Credit",
+  "url": "https://www.irs.gov/newsroom/treasury-irs-provide-guidance-for-the-education-freedom-tax-credit",
+  "claimedUtc": "2026-12-23T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/treasury-irs-issue-final-rules-to-protect-refundable-tax-credits-from-abuse-by-illegal-aliens",
+  "title": "Treasury, IRS issue final rules to protect refundable tax credits from abuse by illegal aliens",
+  "url": "https://www.irs.gov/newsroom/treasury-irs-issue-final-rules-to-protect-refundable-tax-credits-from-abuse-by-illegal-aliens",
+  "claimedUtc": "2026-12-21T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-extends-penalty-relief-for-dyed-diesel-fuel-reporting",
+  "title": "IRS extends penalty relief for dyed diesel fuel reporting",
+  "url": "https://www.irs.gov/newsroom/irs-extends-penalty-relief-for-dyed-diesel-fuel-reporting",
+  "claimedUtc": "2026-12-17T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-reminder-taxpayers-can-correct-digital-asset-reporting-errors",
+  "title": "IRS reminder: Taxpayers can correct digital asset reporting errors",
+  "url": "https://www.irs.gov/newsroom/irs-reminder-taxpayers-can-correct-digital-asset-reporting-errors",
+  "claimedUtc": "2026-12-11T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-updates-the-form-exempt-organizations-use-to-report-activities-outside-the-us-to-improve-transparency",
+  "title": "IRS updates the form exempt organizations use to report activities outside the US to improve transparency",
+  "url": "https://www.irs.gov/newsroom/irs-updates-the-form-exempt-organizations-use-to-report-activities-outside-the-us-to-improve-transparency",
+  "claimedUtc": "2026-12-08T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-reminder-get-ready-now-for-2027-filing-season",
+  "title": "IRS reminder: Get Ready now for 2027 filing season",
+  "url": "https://www.irs.gov/newsroom/irs-reminder-get-ready-now-for-2027-filing-season",
+  "claimedUtc": "2026-12-07T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-reminder-savers-match-begins-in-2027",
+  "title": "IRS reminder: Saver’s Match begins in 2027",
+  "url": "https://www.irs.gov/newsroom/irs-reminder-savers-match-begins-in-2027",
+  "claimedUtc": "2026-12-03T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-announces-new-resources-for-the-federal-scholarship-tax-credit",
+  "title": "IRS announces new resources for the Federal Scholarship Tax Credit",
+  "url": "https://www.irs.gov/newsroom/irs-announces-new-resources-for-the-federal-scholarship-tax-credit",
+  "claimedUtc": "2026-12-02T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-marks-10-years-of-individual-online-account",
+  "title": "IRS marks 10 years of Individual Online Account",
+  "url": "https://www.irs.gov/newsroom/irs-marks-10-years-of-individual-online-account",
+  "claimedUtc": "2026-12-02T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-security-summit-urge-taxpayers-tax-pros-to-pause-verify-report",
+  "title": "IRS, Security Summit urge taxpayers, tax pros to “Pause. Verify. Report.”",
+  "url": "https://www.irs.gov/newsroom/irs-security-summit-urge-taxpayers-tax-pros-to-pause-verify-report",
+  "claimedUtc": "2026-11-30T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/interest-rates-increase-for-the-first-quarter-of-2027",
+  "title": "Interest rates increase for the first quarter of 2027",
+  "url": "https://www.irs.gov/newsroom/interest-rates-increase-for-the-first-quarter-of-2027",
+  "claimedUtc": "2026-11-24T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-announces-2027-tax-counseling-for-the-elderly-and-volunteer-income-tax-assistance-program-grants",
+  "title": "IRS announces 2027 Tax Counseling for the Elderly and Volunteer Income Tax Assistance program grants",
+  "url": "https://www.irs.gov/newsroom/irs-announces-2027-tax-counseling-for-the-elderly-and-volunteer-income-tax-assistance-program-grants",
+  "claimedUtc": "2026-11-18T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-advisory-council-issues-annual-public-report",
+  "title": "IRS Advisory Council issues annual public report",
+  "url": "https://www.irs.gov/newsroom/irs-advisory-council-issues-annual-public-report",
+  "claimedUtc": "2026-11-18T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/treasury-irs-issue-final-rules-to-help-hardworking-americans-build-a-financially-secure-retirement",
+  "title": "Treasury, IRS issue final rules to help hardworking Americans build a financially secure retirement",
+  "url": "https://www.irs.gov/newsroom/treasury-irs-issue-final-rules-to-help-hardworking-americans-build-a-financially-secure-retirement",
+  "claimedUtc": "2026-11-17T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-reminder-take-steps-now-to-make-tax-filing-in-2027-easier",
+  "title": "IRS reminder: Take steps now to make tax filing in 2027 easier",
+  "url": "https://www.irs.gov/newsroom/irs-reminder-take-steps-now-to-make-tax-filing-in-2027-easier",
+  "claimedUtc": "2026-11-16T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-issues-frequently-asked-questions-about-the-low-income-communities-bonus-credit-amount-program",
+  "title": "IRS issues frequently asked questions about the Low-income Communities Bonus Credit Amount Program",
+  "url": "https://www.irs.gov/newsroom/irs-issues-frequently-asked-questions-about-the-low-income-communities-bonus-credit-amount-program",
+  "claimedUtc": "2026-11-13T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-appoints-10-new-members-to-electronic-tax-administration-advisory-committee",
+  "title": "IRS appoints 10 new members to Electronic Tax Administration Advisory Committee",
+  "url": "https://www.irs.gov/newsroom/irs-appoints-10-new-members-to-electronic-tax-administration-advisory-committee",
+  "claimedUtc": "2026-11-13T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-shares-agency-financial-report-for-fiscal-year-2026",
+  "title": "IRS shares Agency Financial Report for fiscal year 2026",
+  "url": "https://www.irs.gov/newsroom/irs-shares-agency-financial-report-for-fiscal-year-2026",
+  "claimedUtc": "2026-11-12T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+  "title": "401(k) limit increases to $25,500 for 2027, IRA limit remains $7,500",
+  "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+  "claimedUtc": "2026-11-12T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-reminder-permanent-charitable-contribution-deduction-begins-for-returns-filed-next-year-for-taxpayers-who-do-not-itemize",
+  "title": "IRS reminder: Permanent charitable contribution deduction begins for returns filed next year for taxpayers who do not itemize",
+  "url": "https://www.irs.gov/newsroom/irs-reminder-permanent-charitable-contribution-deduction-begins-for-returns-filed-next-year-for-taxpayers-who-do-not-itemize",
+  "claimedUtc": "2026-11-10T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-expands-tax-pro-account-for-business-client-payments",
+  "title": "IRS expands Tax Pro Account for business client payments",
+  "url": "https://www.irs.gov/newsroom/irs-expands-tax-pro-account-for-business-client-payments",
+  "claimedUtc": "2026-11-06T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+  "title": "IRS releases tax inflation adjustments for tax year 2027; taxpayers continue to benefit from the Working Families Tax Cuts",
+  "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+  "claimedUtc": "2026-11-05T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/treasury-irs-announce-opportunity-zones-designations-for-over-6500-communities-across-america",
+  "title": "Treasury, IRS announce Opportunity Zones designations for over 6,500 communities across America",
+  "url": "https://www.irs.gov/newsroom/treasury-irs-announce-opportunity-zones-designations-for-over-6500-communities-across-america",
+  "claimedUtc": "2026-11-05T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-nationwide-tax-forum-online-offers-new-2026-seminars",
+  "title": "IRS Nationwide Tax Forum Online offers new 2026 seminars",
+  "url": "https://www.irs.gov/newsroom/irs-nationwide-tax-forum-online-offers-new-2026-seminars",
+  "claimedUtc": "2026-11-04T00:00:00Z"
+ },
+ {
+  "sourceId": "irs-news",
+  "externalId": "https://www.irs.gov/newsroom/irs-reminder-tax-professionals-should-renew-their-ptins-for-2027",
+  "title": "IRS reminder: Tax professionals should renew their PTINs for 2027",
+  "url": "https://www.irs.gov/newsroom/irs-reminder-tax-professionals-should-renew-their-ptins-for-2027",
+  "claimedUtc": "2026-11-04T00:00:00Z"
+ },
+ {
+  "sourceId": "opm-news",
+  "externalId": "https://www.opm.gov/news/news-releases/500-strong-us-tech-force-opens-applications-for-next-wave-of-software-engineers/",
+  "title": "500 Strong, US Tech Force Opens Applications for Next Wave of Software Engineers",
+  "url": "https://www.opm.gov/news/news-releases/500-strong-us-tech-force-opens-applications-for-next-wave-of-software-engineers/",
+  "claimedUtc": "2026-12-21T00:00:00Z"
+ },
+ {
+  "sourceId": "opm-news",
+  "externalId": "https://www.opm.gov/news/news-releases/us-tech-force-opens-applications-for-cybersecurity-software-engineers-to-protect-critical-federal-systems/",
+  "title": "US Tech Force Opens Applications for Cybersecurity Software Engineers to Protect Critical Federal Systems",
+  "url": "https://www.opm.gov/news/news-releases/us-tech-force-opens-applications-for-cybersecurity-software-engineers-to-protect-critical-federal-systems/",
+  "claimedUtc": "2026-12-09T00:00:00Z"
+ },
+ {
+  "sourceId": "opm-news",
+  "externalId": "https://www.opm.gov/news/news-releases/new-opm-rule-speeds-action-on-poor-performance-and-misconduct/",
+  "title": "New OPM Rule Speeds Action on Poor Performance and Misconduct",
+  "url": "https://www.opm.gov/news/news-releases/new-opm-rule-speeds-action-on-poor-performance-and-misconduct/",
+  "claimedUtc": "2026-12-08T00:00:00Z"
+ },
+ {
+  "sourceId": "opm-news",
+  "externalId": "https://www.opm.gov/news/news-releases/opm-finalizes-governmentwide-nondisclosure-certification/",
+  "title": "OPM Finalizes Governmentwide Nondisclosure Certification",
+  "url": "https://www.opm.gov/news/news-releases/opm-finalizes-governmentwide-nondisclosure-certification/",
+  "claimedUtc": "2026-12-07T00:00:00Z"
+ },
+ {
+  "sourceId": "opm-news",
+  "externalId": "https://www.opm.gov/news/news-releases/tech-force-seeks-elite-engineers-for-dow-s-war-force-1/",
+  "title": "Tech Force Seeks Elite Engineers for DoW’s War Force",
+  "url": "https://www.opm.gov/news/news-releases/tech-force-seeks-elite-engineers-for-dow-s-war-force-1/",
+  "claimedUtc": "2026-12-01T00:00:00Z"
+ },
+ {
+  "sourceId": "opm-news",
+  "externalId": "https://www.opm.gov/news/news-releases/opm-announces-opening-of-applications-for-2027-2028-white-house-fellows-program/",
+  "title": "OPM Announces Opening of Applications for 2027–2028 White House Fellows Program",
+  "url": "https://www.opm.gov/news/news-releases/opm-announces-opening-of-applications-for-2027-2028-white-house-fellows-program/",
+  "claimedUtc": "2026-11-02T00:00:00Z"
+ },
+ {
+  "sourceId": "opm-news",
+  "externalId": "https://www.opm.gov/news/news-releases/opm-review-identifies-dollar1067-million-in-improper-payments-in-fehbp/",
+  "title": "OPM Review Identifies $106.7 Million in Improper Payments in FEHBP",
+  "url": "https://www.opm.gov/news/news-releases/opm-review-identifies-dollar1067-million-in-improper-payments-in-fehbp/",
+  "claimedUtc": "2026-11-02T00:00:00Z"
+ },
+ {
+  "sourceId": "fhfa-news",
+  "externalId": "https://www.fhfa.gov/news/news-release/fhfa-announces-deemed-issuance-ratio-for-2027",
+  "title": "FHFA Announces Deemed-Issuance Ratio for 2027",
+  "url": "https://www.fhfa.gov/news/news-release/fhfa-announces-deemed-issuance-ratio-for-2027",
+  "claimedUtc": "2026-12-10T00:00:00Z"
+ },
+ {
+  "sourceId": "fhfa-news",
+  "externalId": "https://www.fhfa.gov/news/news-release/u.s.-federal-housing-approves-fico-10t-and-publishes-timeline-for-safe-and-sound-implementation",
+  "title": "U.S. Federal Housing Approves FICO 10T and Publishes Timeline for Safe and Sound Implementation",
+  "url": "https://www.fhfa.gov/news/news-release/u.s.-federal-housing-approves-fico-10t-and-publishes-timeline-for-safe-and-sound-implementation",
+  "claimedUtc": "2026-11-24T00:00:00Z"
+ },
+ {
+  "sourceId": "fhfa-news",
+  "externalId": "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027",
+  "title": "FHFA Announces Conforming Loan Limit for 2027",
+  "url": "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027",
+  "claimedUtc": "2026-11-24T00:00:00Z"
+ },
+ {
+  "sourceId": "fhfa-news",
+  "externalId": "https://www.fhfa.gov/news/news-release/u.s.-house-prices-rise-2.5-percent-year-over-year-up-0.7-percent-quarter-over-quarter",
+  "title": "U.S. House Prices Rise 2.5 Percent Year over Year; Up 0.7 percent Quarter over Quarter",
+  "url": "https://www.fhfa.gov/news/news-release/u.s.-house-prices-rise-2.5-percent-year-over-year-up-0.7-percent-quarter-over-quarter",
+  "claimedUtc": "2026-11-24T00:00:00Z"
+ },
+ {
+  "sourceId": "fhfa-news",
+  "externalId": "https://www.fhfa.gov/news/news-release/u.s.-federal-housing-announces-2027-multifamily-loan-purchase-caps-for-fannie-mae-and-freddie-mac",
+  "title": "U.S. Federal Housing Announces 2027 Multifamily Loan Purchase Caps for Fannie Mae and Freddie Mac",
+  "url": "https://www.fhfa.gov/news/news-release/u.s.-federal-housing-announces-2027-multifamily-loan-purchase-caps-for-fannie-mae-and-freddie-mac",
+  "claimedUtc": "2026-11-23T00:00:00Z"
+ },
+ {
+  "sourceId": "fhfa-news",
+  "externalId": "https://www.fhfa.gov/news/news-release/independent-auditor-confirms-clean-financials-and-controls-at-u.s.-federal-housing-gives-best-result",
+  "title": "Independent Auditor Confirms Clean Financials and Controls at U.S. Federal Housing, Gives ‘Best Result’ on Annual Audit",
+  "url": "https://www.fhfa.gov/news/news-release/independent-auditor-confirms-clean-financials-and-controls-at-u.s.-federal-housing-gives-best-result",
+  "claimedUtc": "2026-11-16T00:00:00Z"
+ },
+ {
+  "sourceId": "cms-news",
+  "externalId": "https://www.cms.gov/2125071",
+  "title": "Medicare Drug Price Negotiation Program: Final Guidance for Manufacturer Effectuation of the Maximum Fair Price in 2028",
+  "url": "https://www.cms.gov/2125071",
+  "claimedUtc": "2026-12-17T21:06:00Z"
+ },
+ {
+  "sourceId": "cms-news",
+  "externalId": "https://www.cms.gov/2124146",
+  "title": "CMS Announces Lower Negotiated Prices for 13 High-Cost Drugs",
+  "url": "https://www.cms.gov/2124146",
+  "claimedUtc": "2026-11-23T21:33:00Z"
+ },
+ {
+  "sourceId": "cms-news",
+  "externalId": "https://www.cms.gov/2124081",
+  "title": "IDR Gateway Now Available",
+  "url": "https://www.cms.gov/2124081",
+  "claimedUtc": "2026-11-20T15:51:00Z"
+ },
+ {
+  "sourceId": "cms-news",
+  "externalId": "https://www.cms.gov/2124091",
+  "title": "HHS Announces $47 Million in MAHA ELEVATE Awards to 15 Organizations to Test Chronic Disease Prevention Approaches in Medicare",
+  "url": "https://www.cms.gov/2124091",
+  "claimedUtc": "2026-11-23T21:33:00Z"
+ },
+ {
+  "sourceId": "cms-news",
+  "externalId": "https://www.cms.gov/2124106",
+  "title": "Contract Year 2028 Policy and Technical Changes to the Medicare Advantage Program, Medicare Prescription Drug Benefit Program, and Medicare Cost Plan Program (CMS-4214-P2)",
+  "url": "https://www.cms.gov/2124106",
+  "claimedUtc": "2026-11-20T22:23:00Z"
+ },
+ {
+  "sourceId": "cms-news",
+  "externalId": "https://www.cms.gov/2124111",
+  "title": "CMS Proposes Reforms to Strengthen Competition, Elevate Care Quality, and Expand Beneficiary Choice in Medicare Advantage",
+  "url": "https://www.cms.gov/2124111",
+  "claimedUtc": "2026-11-20T22:33:00Z"
+ },
+ {
+  "sourceId": "cms-news",
+  "externalId": "https://www.cms.gov/2123761",
+  "title": "2027 Medicare Parts A & B Premiums and Deductibles",
+  "url": "https://www.cms.gov/2123761",
+  "claimedUtc": "2026-11-17T21:15:00Z"
+ },
+ {
+  "sourceId": "cms-news",
+  "externalId": "https://www.cms.gov/2123951",
+  "title": "Medicare Shared Savings Program Saves More Than $2.5 Billion as Participating ACOs Reach Record 12.6 Million Beneficiaries",
+  "url": "https://www.cms.gov/2123951",
+  "claimedUtc": "2026-11-17T21:14:00Z"
+ },
+ {
+  "sourceId": "cms-news",
+  "externalId": "https://www.cms.gov/2123956",
+  "title": "Medicare Shared Savings Program Accountable Care Organizations Performance Year 2025 Financial and Quality Results",
+  "url": "https://www.cms.gov/2123956",
+  "claimedUtc": "2026-11-17T21:14:00Z"
+ },
+ {
+  "sourceId": "cms-news",
+  "externalId": "https://www.cms.gov/2123906",
+  "title": "CMS CRUSH Proposed Rule Aims to Reap Nearly $90 Billion for Taxpayers in Savings by Targeting Fraud Across Medicare, Medicaid/CHIP, and the Marketplace",
+  "url": "https://www.cms.gov/2123906",
+  "claimedUtc": "2026-11-20T17:17:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151994",
+  "title": "101-year-old Navy Veteran reflects on service and VA care",
+  "url": "https://news.va.gov/151994/101-year-old-veteran-reflects-service-va-care/",
+  "claimedUtc": "2026-12-23T15:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=152031",
+  "title": "Updated forms cut 526EZ and 534EZ paperwork for Veterans and survivors applying for benefits",
+  "url": "https://news.va.gov/152031/updated-forms-526ez-534ez-paperwork-benefits/",
+  "claimedUtc": "2026-12-23T14:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151945",
+  "title": "Employee Whole Health at VA",
+  "url": "https://news.va.gov/151945/employee-whole-health-at-va/",
+  "claimedUtc": "2026-12-22T21:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=152017",
+  "title": "Beware of online holiday shopping scams",
+  "url": "https://news.va.gov/152017/beware-online-holiday-shopping-scams/",
+  "claimedUtc": "2026-12-22T19:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151990",
+  "title": "Adaptive sports help Veteran find confidence on the slopes",
+  "url": "https://news.va.gov/151990/adaptive-sports-help-veteran-confidence-slopes/",
+  "claimedUtc": "2026-12-22T15:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151928",
+  "title": "Carrying love and loss through the holidays: Support for grieving survivors",
+  "url": "https://news.va.gov/151928/holidays-support-for-grieving-survivors/",
+  "claimedUtc": "2026-12-22T14:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=152012",
+  "title": "Live Whole Health #348: Take 11 Minutes to Reconnect with What Matters Most",
+  "url": "https://news.va.gov/152012/live-whole-health-348-take-11-minutes-to-reconnect-with-what-matters-most/",
+  "claimedUtc": "2026-12-21T21:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151939",
+  "title": "Free Self-Check Assessment helps Veterans spot stress early",
+  "url": "https://news.va.gov/151939/self-check-assessment-helps-spot-stress-early/",
+  "claimedUtc": "2026-12-21T15:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151960",
+  "title": "Hiring Veterans: Jobs of the week for Dec. 21, 2026",
+  "url": "https://news.va.gov/151960/hiring-veterans-jobs-week-dec-21-2026/",
+  "claimedUtc": "2026-12-21T14:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151894",
+  "title": "Overcoming homelessness and substance use after re-entry",
+  "url": "https://news.va.gov/151894/overcoming-homelessness-substance-use-re-entry/",
+  "claimedUtc": "2026-12-20T21:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151857",
+  "title": "Free grocery and retail leadership training for Veterans",
+  "url": "https://news.va.gov/151857/free-grocery-and-retail-training-for-veterans/",
+  "claimedUtc": "2026-12-20T14:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151891",
+  "title": "Marine Veteran builds manufacturing skills through VA work therapy",
+  "url": "https://news.va.gov/151891/veteran-manufacturing-skills-va-work-therapy/",
+  "claimedUtc": "2026-12-19T21:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151879",
+  "title": "Free tele-mental healthcare for California Veterans and their families",
+  "url": "https://news.va.gov/151879/free-telemental-health-care-california-veterans/",
+  "claimedUtc": "2026-12-19T14:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151731",
+  "title": "Applications now open: VA’s Specialty Education Loan Repayment Program (SELRP)",
+  "url": "https://news.va.gov/151731/applications-open-specialty-education-loan-repayment-program/",
+  "claimedUtc": "2026-12-18T21:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151878",
+  "title": "Navy Veteran finds home, community and creativity after homelessness",
+  "url": "https://news.va.gov/151878/veteran-home-creativity-after-homelessness/",
+  "claimedUtc": "2026-12-18T15:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151776",
+  "title": "VA Research Wrap Up: New findings on opioid use disorder, osteoporosis and hepatitis C",
+  "url": "https://news.va.gov/151776/va-research-opioid-use-osteoporosis-hepatitis-c/",
+  "claimedUtc": "2026-12-18T14:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151906",
+  "title": "Stronger acquisition, better outcomes: How OALC’s transformation supports Veterans",
+  "url": "https://news.va.gov/151906/acquisition-outcomes-oalc-supports-veterans/",
+  "claimedUtc": "2026-12-17T21:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151856",
+  "title": "Genetic testing helps VA personalize medications",
+  "url": "https://news.va.gov/151856/genetic-testing-helps-personalize-medications/",
+  "claimedUtc": "2026-12-17T15:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151746",
+  "title": "Different paths, shared purpose: Brothers unite for emergency preparedness",
+  "url": "https://news.va.gov/151746/brothers-unite-for-emergency-preparedness/",
+  "claimedUtc": "2026-12-17T14:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151927",
+  "title": "Remembering the Wereth 11, whose sacrifice was nearly lost to history",
+  "url": "https://news.va.gov/151927/remembering-the-wereth-11-whose-sacrifice-was-nearly-lost-to-history/",
+  "claimedUtc": "2026-12-17T13:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151777",
+  "title": "VA completes major health data upgrade to Federal EHR",
+  "url": "https://news.va.gov/151777/va-completes-major-data-upgrade-federal-ehr/",
+  "claimedUtc": "2026-12-16T21:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151845",
+  "title": "Veterans Health Hackathon turns problems into solutions",
+  "url": "https://news.va.gov/151845/veterans-health-hackathon-problems-to-solutions/",
+  "claimedUtc": "2026-12-16T15:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151756",
+  "title": "I couldn’t heal what I couldn’t yet see: Recognizing the patterns we carry",
+  "url": "https://news.va.gov/151756/beyond-broken-recognizing-patterns-we-carry/",
+  "claimedUtc": "2026-12-16T14:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151727",
+  "title": "Nurse Noah Claman’s humility, hope and humor exemplify VA care",
+  "url": "https://news.va.gov/151727/nurse-noah-clamans-exemplify-va-care/",
+  "claimedUtc": "2026-12-15T21:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151828",
+  "title": "VA hiring pathway reunites Veteran with trusted psychologist",
+  "url": "https://news.va.gov/151828/va-hiring-pathway-reunites-veteran-psychologist/",
+  "claimedUtc": "2026-12-15T19:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151822",
+  "title": "Caregiver helps save Veteran husband through quick action",
+  "url": "https://news.va.gov/151822/caregiver-save-veteran-husband-quick-action/",
+  "claimedUtc": "2026-12-15T15:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151690",
+  "title": "Free special education guidance for military and Veteran families",
+  "url": "https://news.va.gov/151690/special-education-guidance-veteran-families/",
+  "claimedUtc": "2026-12-15T14:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151810",
+  "title": "Live Whole Health #347: Lighten the load this holiday season",
+  "url": "https://news.va.gov/151810/live-whole-health-347-lighten-the-load-holiday/",
+  "claimedUtc": "2026-12-14T21:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151789",
+  "title": "Veteran returns to work after 27 years with VA support",
+  "url": "https://news.va.gov/151789/veteran-returns-work-after-27-years-va-support/",
+  "claimedUtc": "2026-12-14T19:30:00Z"
+ },
+ {
+  "sourceId": "va-news",
+  "externalId": "https://news.va.gov/?p=151785",
+  "title": "Hiring Veterans: Jobs of the week for Dec. 14, 2026",
+  "url": "https://news.va.gov/151785/hiring-veterans-jobs-week-dec-14-2026/",
+  "claimedUtc": "2026-12-14T14:30:00Z"
+ },
+ {
+  "sourceId": "dol-news",
+  "externalId": "http://www.dol.gov/newsroom/releases/ebsa/ebsa20261223",
+  "title": "US Department of Labor unveils proposal aimed at lowering cost of banking, financial services for American families",
+  "url": "https://www.dol.gov/newsroom/releases/ebsa/ebsa20261223",
+  "claimedUtc": "2026-12-23T12:00:00Z"
+ },
+ {
+  "sourceId": "dol-news",
+  "externalId": "http://www.dol.gov/newsroom/releases/eta/eta20261223",
+  "title": "Unemployment Insurance Weekly Claims Report",
+  "url": "https://www.dol.gov/newsroom/releases/eta/eta20261223",
+  "claimedUtc": "2026-12-23T12:00:00Z"
+ },
+ {
+  "sourceId": "dol-news",
+  "externalId": "http://www.dol.gov/newsroom/releases/osha/osha20261222",
+  "title": "US Labor Department cites Illinois plumbing contractor for willfully, repeatedly exposing workers to trenching hazards",
+  "url": "https://www.dol.gov/newsroom/releases/osha/osha20261222",
+  "claimedUtc": "2026-12-22T12:00:00Z"
+ },
+ {
+  "sourceId": "dol-news",
+  "externalId": "http://www.dol.gov/newsroom/releases/eta/eta20261222",
+  "title": "US Department of Labor launches 5 new Registered Apprenticeship innovation networks to drive engagement, program expansion",
+  "url": "https://www.dol.gov/newsroom/releases/eta/eta20261222",
+  "claimedUtc": "2026-12-22T12:00:00Z"
+ },
+ {
+  "sourceId": "dol-news",
+  "externalId": "http://www.dol.gov/newsroom/releases/ebsa/ebsa20261221",
+  "title": "US Department of Labor proposes rule to lower healthcare costs for small businesses through association health plans",
+  "url": "https://www.dol.gov/newsroom/releases/ebsa/ebsa20261221",
+  "claimedUtc": "2026-12-21T12:00:00Z"
+ },
+ {
+  "sourceId": "dol-news",
+  "externalId": "http://www.dol.gov/newsroom/releases/osha/osha20261217",
+  "title": "US Department of Labor applauds federal court decision striking down Biden-era OSHA ‘Walkaround Rule’",
+  "url": "https://www.dol.gov/newsroom/releases/osha/osha20261217",
+  "claimedUtc": "2026-12-17T12:00:00Z"
+ },
+ {
+  "sourceId": "dol-news",
+  "externalId": "http://www.dol.gov/newsroom/releases/eta/eta20261217",
+  "title": "Unemployment Insurance Weekly Claims Report",
+  "url": "https://www.dol.gov/newsroom/releases/eta/eta20261217",
+  "claimedUtc": "2026-12-17T12:00:00Z"
+ },
+ {
+  "sourceId": "dol-news",
+  "externalId": "http://www.dol.gov/newsroom/releases/ilab/ilab20261217",
+  "title": "US Department of Labor, Trade Representative request review of alleged worker rights violations at Mexican auto parts facility",
+  "url": "https://www.dol.gov/newsroom/releases/ilab/ilab20261217",
+  "claimedUtc": "2026-12-17T12:00:00Z"
+ },
+ {
+  "sourceId": "dol-news",
+  "externalId": "http://www.dol.gov/newsroom/releases/whd/whd20261217",
+  "title": "US Department of Labor recovers $394K in back wages for 98 workers denied overtime pay by Guam mechanical contractor",
+  "url": "https://www.dol.gov/newsroom/releases/whd/whd20261217",
+  "claimedUtc": "2026-12-17T12:00:00Z"
+ },
+ {
+  "sourceId": "dol-news",
+  "externalId": "http://www.dol.gov/newsroom/releases/osec/osec20261216",
+  "title": "US Department of Labor, White House Super Intelligence Force launch SI Workforce Hub",
+  "url": "https://www.dol.gov/newsroom/releases/osec/osec20261216",
+  "claimedUtc": "2026-12-16T12:00:00Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=59323",
+  "title": "Continuing to Promote Pro-Science, Pro-Farmer Agricultural Practices and Research",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/12/continuing-to-promote-pro-science-pro-farmer-agricultural-practices-and-research/",
+  "claimedUtc": "2026-12-23T23:25:06Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=59320",
+  "title": "PROTECTING THE INTEGRITY OF THE SUPPLEMENTAL NUTRITION ASSISTANCE PROGRAM",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/12/protecting-the-integrity-of-the-supplemental-nutrition-assistance-program/",
+  "claimedUtc": "2026-12-23T22:47:08Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=59269",
+  "title": "ADJUSTING IMPORTS OF ANTHRACITE COAL INTO THE UNITED STATES",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/12/adjusting-imports-of-anthracite-coal-into-the-united-states/",
+  "claimedUtc": "2026-12-21T21:29:20Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=58856",
+  "title": "Doral Declaration",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
+  "claimedUtc": "2026-12-15T19:34:10Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=56343",
+  "title": "The Trump Route for International Peace and Prosperity Accords Declaration",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/12/the-trump-route-for-international-peace-and-prosperity-accords-declaration/",
+  "claimedUtc": "2026-12-15T16:07:33Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=56128",
+  "title": "Presidential Permit: Authorizing the General Service Administration to Construct, Maintain, And Operate the Douglas Commercial Land Port of Entry",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/12/presidential-permit-authorizing-the-general-service-administration-to-construct-maintain-and-operate-the-douglas-commercial-land-port-of-entry/",
+  "claimedUtc": "2026-12-11T21:37:30Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=56125",
+  "title": "National Security Presidential Memorandum/NSPM-19",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/",
+  "claimedUtc": "2026-12-11T21:36:10Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=56123",
+  "title": "Providing for the Closing of Executive Departments and Agencies of the Federal Government on December 24, 2026",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/12/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on-december-24-2026/",
+  "claimedUtc": "2026-12-11T21:27:29Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=56084",
+  "title": "Protecting Americans from Foreign Extremism",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/12/protecting-americans-from-foreign-extremism/",
+  "claimedUtc": "2026-12-10T21:28:29Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=56037",
+  "title": "Establishing the National Compact to Defeat Violent Crime",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/12/establishing-the-national-compact-to-defeat-violent-crime/",
+  "claimedUtc": "2026-12-10T16:14:28Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=56050",
+  "title": "Providing An Order Of Succession Within The Department of Justice",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/12/providing-an-order-of-succession-within-the-department-of-justice/",
+  "claimedUtc": "2026-12-09T21:07:53Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=55760",
+  "title": "NATIONAL PEARL HARBOR REMEMBRANCE DAY, 2026",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/12/national-pearl-harbor-remembrance-day-2026/",
+  "claimedUtc": "2026-12-05T02:12:58Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=55757",
+  "title": "RENAMING GEOGRAPHIC FEATURES IN THE STATE OF CALIFORNIA TO PRESERVE THE LEGACY OF AMERICAN ICON JOHN WAYNE",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/12/renaming-geographic-features-in-the-state-of-california-to-preserve-the-legacy-of-american-icon-john-wayne-5f4c/",
+  "claimedUtc": "2026-12-05T01:40:31Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=55656",
+  "title": "Nominations Sent to the Senate",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/12/nominations-sent-to-the-senate-d0e6/",
+  "claimedUtc": "2026-12-03T20:24:00Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=55459",
+  "title": "Nominations Sent to the Senate",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/11/nominations-sent-to-the-senate-f999/",
+  "claimedUtc": "2026-12-01T01:53:28Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=55430",
+  "title": "Nominations Sent to the Senate",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/11/nominations-sent-to-the-senate-e060/",
+  "claimedUtc": "2026-11-30T20:27:43Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=55261",
+  "title": "Thanksgiving Day, 2026",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/11/thanksgiving-day-2026/",
+  "claimedUtc": "2026-11-25T14:30:00Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=55161",
+  "title": "Expeditious Enforcement of Capital Sentences and the Pursuit of Justice for Victims of Heinous Crimes",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/11/expeditious-enforcement-of-capital-sentences-and-the-pursuit-of-justice-for-victims-of-heinous-crimes/",
+  "claimedUtc": "2026-11-23T23:36:12Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=55072",
+  "title": "NATIONAL ADOPTION MONTH, 2026",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/11/national-adoption-month-2026/",
+  "claimedUtc": "2026-11-21T02:31:38Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=55074",
+  "title": "PROTECTING THE EXECUTIVE’S PRIVILEGES AND ENHANCING EFFICIENCIES IN FEDERAL CONTRACTING",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/11/protecting-the-executives-privileges-and-enhancing-efficiencies-in-federal-contracting/",
+  "claimedUtc": "2026-11-21T02:31:05Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=54676",
+  "title": "Nominations Sent to the Senate",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/11/nominations-sent-to-the-senate-a864/",
+  "claimedUtc": "2026-11-16T20:50:09Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=54610",
+  "title": "Nominations Sent to the Senate",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/11/nominations-sent-to-the-senate-16a6/",
+  "claimedUtc": "2026-11-12T22:04:41Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=54367",
+  "title": "Nominations and Withdrawals Sent to the Senate",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/11/nominations-and-withdrawals-sent-to-the-senate-b6a4/",
+  "claimedUtc": "2026-11-10T21:56:49Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=54360",
+  "title": "VETERANS DAY, 2026",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/11/veterans-day-2026/",
+  "claimedUtc": "2026-11-10T21:12:15Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=54356",
+  "title": "Presidential Determination Concerning Wildfire Suppression Activities in the United States",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/11/presidential-determination-concerning-wildfire-suppression-activities-in-the-united-states/",
+  "claimedUtc": "2026-11-10T21:11:07Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=54318",
+  "title": "Nominations and Withdrawals Sent to the Senate",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/11/nominations-and-withdrawals-sent-to-the-senate-ba2b/",
+  "claimedUtc": "2026-11-09T22:53:29Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=54071",
+  "title": "ESTABLISHMENT OF THE OVAL OFFICE NATIONAL MONUMENT",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/11/establishment-of-the-oval-office-national-monument/",
+  "claimedUtc": "2026-11-05T22:51:56Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=54024",
+  "title": "ANTI-COMMUNISM WEEK, 2026",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/11/anti-communism-week-2026/",
+  "claimedUtc": "2026-11-03T22:32:29Z"
+ },
+ {
+  "sourceId": "white-house-actions",
+  "externalId": "https://www.whitehouse.gov/?p=54026",
+  "title": "THE AMERICAN DECLARATION OF FREEDOM IN SPACE",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/11/the-american-declaration-of-freedom-in-space/",
+  "claimedUtc": "2026-11-03T21:50:59Z"
+ }
+]

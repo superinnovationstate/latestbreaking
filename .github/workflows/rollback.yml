@@ -1,0 +1,78 @@
+name: Rollback (SPEC_AMENDMENT_2026-12-24-NEWSROOM D4)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: "Deployment environment"
+        required: true
+        default: "staging"
+        type: choice
+        options:
+          - staging
+          - production
+      release_id:
+        description: "Leave empty for the release before the live one"
+        required: false
+        default: ""
+        type: string
+
+# SUP-05: Default top-level permissions to empty; grant minimum per job.
+permissions: {}
+
+concurrency:
+  group: rollback-${{ inputs.target_env }}
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    name: rollback
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: ${{ inputs.target_env }}
+    permissions:
+      contents: read
+    steps:
+      - name: Refuse to run from anything but main (SUP-04)
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: |
+          echo "ERROR (SUP-04): this runs from the protected main branch only, not $GITHUB_REF."
+          exit 1
+
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Point back at the earlier release
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          SITE_R2_ACCESS_KEY_ID: ${{ secrets.SITE_R2_ACCESS_KEY_ID }}
+          SITE_R2_SECRET_ACCESS_KEY: ${{ secrets.SITE_R2_SECRET_ACCESS_KEY }}
+          TARGET_ENV: ${{ inputs.target_env }}
+          RELEASE_ID: ${{ inputs.release_id }}
+        run: |
+          node scripts/rollback.ts --env "$TARGET_ENV" --list
+          node scripts/rollback.ts --env "$TARGET_ENV" ${RELEASE_ID:+--to "$RELEASE_ID"}
+
+      - name: Wait for the change to spread
+        run: sleep 90
+
+      - name: Check every live page and file (T-53)
+        env:
+          LIVE_ORIGIN: ${{ vars.LIVE_ORIGIN }}
+          ADSENSE_PUBLISHER_ID: ${{ inputs.target_env == 'production' && vars.ADSENSE_PUBLISHER_ID || '' }}
+        run: node scripts/verify-t53-live.ts
+
+      - name: Keep the manifest of the live release for the 6-hour monitor
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: deployed-manifest-${{ inputs.target_env }}
+          path: dist/build-manifest.json
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,161 @@
+name: Official Source Watch (SPEC_AMENDMENT_2026-12-23 B2)
+
+on:
+  schedule:
+    - cron: "30 14 * * *" # Daily, after the 8:30 a.m. Eastern releases
+  workflow_dispatch:
+
+# SUP-05: Default top-level permissions empty.
+permissions: {}
+
+jobs:
+  source-watch:
+    name: source-watch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+      actions: write # to keep the schedules on
+    outputs:
+      revised: ${{ steps.check.outputs.revised }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          version: 10.33.2
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The branch holds JSON only. main's strict readers check every file, and nothing on it is ever run.
+      - name: Copy the briefs and takedowns of the content branch
+        run: bash scripts/fetch-content.sh
+
+      # Fails when a quoted passage, a BLS figure or an awaited 2027 figure has changed. It runs without the token,
+      # because it reads pages from outside.
+      - name: Compare the site with the official sources
+        id: check
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }} # optional
+        run: |
+          set -o pipefail
+          node scripts/check-evidence.ts --revisions "$RUNNER_TEMP/revised" 2>&1 | tee "$RUNNER_TEMP/source-check.txt"
+
+      - name: Open, update or close the one issue, and keep the schedules on
+        if: ${{ !cancelled() && steps.check.outcome != 'skipped' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OUTCOME: ${{ steps.check.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/source-watch-issue.ts --check sources --outcome "$OUTCOME" --report "$RUNNER_TEMP/source-check.txt" --run-url "$RUN_URL"
+
+      - name: Hand over the briefs whose figures an agency has revised
+        if: ${{ !cancelled() && steps.check.outcome != 'skipped' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: revised-briefs
+          path: ${{ runner.temp }}/revised
+          if-no-files-found: ignore
+          retention-days: 1
+
+  # The owner's switches also hold for revisions. They are in the newsroom's bucket, whose key the next job may not have.
+  switches:
+    name: switches
+    needs: [source-watch]
+    if: ${{ !cancelled() && vars.NEWSROOM_MODE == 'live' && needs.source-watch.outputs.revised != '0' && needs.source-watch.outputs.revised != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: newsroom
+    permissions:
+      contents: read
+    outputs:
+      mode: ${{ steps.read.outputs.mode }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          version: 10.33.2
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Read the owner's switches
+        id: read
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          NEWSROOM_R2_ACCESS_KEY_ID: ${{ secrets.NEWSROOM_R2_ACCESS_KEY_ID }}
+          NEWSROOM_R2_SECRET_ACCESS_KEY: ${{ secrets.NEWSROOM_R2_SECRET_ACCESS_KEY }}
+          NEWSROOM_MODE: ${{ vars.NEWSROOM_MODE }}
+        run: node scripts/newsroom.ts control
+
+  # Adds the dated notes to the pages. The first figure stays on the page beside its revision.
+  publish-revisions:
+    name: publish-revisions
+    needs: [source-watch, switches]
+    if: ${{ !cancelled() && needs.switches.outputs.mode == 'live' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # commits to the content branch
+      actions: write # starts release-content.yml
+    steps:
+      - name: Refuse to run from anything but main (SUP-04)
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: |
+          echo "ERROR (SUP-04): this runs from the protected main branch only, not $GITHUB_REF."
+          exit 1
+
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          version: 10.33.2
+
+      - name: Setup Node.js (>= 26.15.1 LTS)
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Take over the revised-briefs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: revised-briefs
+          path: revised
+
+      - name: Commit the notes to the content branch, and release them
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REPO: ${{ github.repository }}
+        run: |
+          node scripts/newsroom.ts publish --in revised
+          gh workflow run release-content.yml --ref main

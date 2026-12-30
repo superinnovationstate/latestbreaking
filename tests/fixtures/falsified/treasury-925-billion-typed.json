@@ -1,0 +1,916 @@
+{
+ "schema": 1,
+ "slug": "treasury-refunding-november-2026",
+ "eventKey": "treasury:refunding:2026-11",
+ "lane": "archive",
+ "template": null,
+ "agency": "US Treasury",
+ "publishedUtc": "2026-12-23T10:00:00Z",
+ "updatedUtc": "2026-12-24T15:24:38Z",
+ "release": {
+  "releasedOn": "2026-11-04",
+  "referencePeriod": "November 2026 to January 2027",
+  "url": "https://home.treasury.gov/news/press-releases/sb0678"
+ },
+ "sources": [
+  {
+   "agency": "US Treasury",
+   "title": "Quarterly Refunding Statement, November 4, 2026",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678"
+  },
+  {
+   "agency": "US Treasury",
+   "title": "Quarterly refunding overview and documents",
+   "url": "https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding"
+  }
+ ],
+ "calculators": [
+  "treasury-bill-auction-yields",
+  "treasury-par-yield-curve"
+ ],
+ "facts": [
+  {
+   "id": "offered",
+   "value": "125",
+   "unit": "usd_billions",
+   "basis": "as announced",
+   "period": "2026-11",
+   "vintage": "2026-11-04",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "locator": "passage offer",
+   "evidence": {
+    "kind": "passage",
+    "passage": "offer",
+    "anchor": "is offering"
+   }
+  },
+  {
+   "id": "three.amount",
+   "value": "58",
+   "unit": "usd_billions",
+   "basis": "as announced",
+   "period": "2026-11",
+   "vintage": "2026-11-04",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "locator": "passage three",
+   "evidence": {
+    "kind": "passage",
+    "passage": "three",
+    "anchor": "3-year note in the amount of"
+   }
+  },
+  {
+   "id": "ten.amount",
+   "value": "42",
+   "unit": "usd_billions",
+   "basis": "as announced",
+   "period": "2026-11",
+   "vintage": "2026-11-04",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "locator": "passage ten",
+   "evidence": {
+    "kind": "passage",
+    "passage": "ten",
+    "anchor": "10-year note in the amount of"
+   }
+  },
+  {
+   "id": "thirty.amount",
+   "value": "25",
+   "unit": "usd_billions",
+   "basis": "as announced",
+   "period": "2026-11",
+   "vintage": "2026-11-04",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "locator": "passage thirty",
+   "evidence": {
+    "kind": "passage",
+    "passage": "thirty",
+    "anchor": "30-year bond in the amount of"
+   }
+  },
+  {
+   "id": "offered.sum",
+   "value": "125",
+   "unit": "usd_billions",
+   "basis": "as announced",
+   "period": "2026-11",
+   "vintage": "2026-11-04",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "locator": "sum of the three securities",
+   "evidence": {
+    "kind": "derived",
+    "op": "sum",
+    "of": [
+     "three.amount",
+     "ten.amount",
+     "thirty.amount"
+    ]
+   }
+  },
+  {
+   "id": "three.name",
+   "value": "3-year note",
+   "unit": "name",
+   "basis": "as announced",
+   "period": "2026-11",
+   "vintage": "2026-11-04",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "locator": "passage three",
+   "evidence": {
+    "kind": "passage",
+    "passage": "three",
+    "anchor": "A"
+   }
+  },
+  {
+   "id": "ten.name",
+   "value": "10-year note",
+   "unit": "name",
+   "basis": "as announced",
+   "period": "2026-11",
+   "vintage": "2026-11-04",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "locator": "passage ten",
+   "evidence": {
+    "kind": "passage",
+    "passage": "ten",
+    "anchor": "A"
+   }
+  },
+  {
+   "id": "thirty.name",
+   "value": "30-year bond",
+   "unit": "name",
+   "basis": "as announced",
+   "period": "2026-11",
+   "vintage": "2026-11-04",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "locator": "passage thirty",
+   "evidence": {
+    "kind": "passage",
+    "passage": "thirty",
+    "anchor": "A"
+   }
+  },
+  {
+   "id": "three.auction",
+   "value": "2026-11-09",
+   "unit": "date",
+   "basis": "as announced",
+   "period": "2026-11",
+   "vintage": "2026-11-04",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "locator": "passage auction3",
+   "evidence": {
+    "kind": "passage",
+    "passage": "auction3",
+    "anchor": "3-year note"
+   }
+  },
+  {
+   "id": "ten.auction",
+   "value": "2026-11-10",
+   "unit": "date",
+   "basis": "as announced",
+   "period": "2026-11",
+   "vintage": "2026-11-04",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "locator": "passage auction10",
+   "evidence": {
+    "kind": "passage",
+    "passage": "auction10",
+    "anchor": "10-year note"
+   }
+  },
+  {
+   "id": "thirty.auction",
+   "value": "2026-11-12",
+   "unit": "date",
+   "basis": "as announced",
+   "period": "2026-11",
+   "vintage": "2026-11-04",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "locator": "passage auction30",
+   "evidence": {
+    "kind": "passage",
+    "passage": "auction30",
+    "anchor": "30-year bond"
+   }
+  },
+  {
+   "id": "three.matures",
+   "value": "2029-11-15",
+   "unit": "date",
+   "basis": "as announced",
+   "period": "2026-11",
+   "vintage": "2026-11-04",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "locator": "passage three",
+   "evidence": {
+    "kind": "passage",
+    "passage": "three",
+    "anchor": "maturing"
+   }
+  },
+  {
+   "id": "ten.matures",
+   "value": "2036-11-15",
+   "unit": "date",
+   "basis": "as announced",
+   "period": "2026-11",
+   "vintage": "2026-11-04",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "locator": "passage ten",
+   "evidence": {
+    "kind": "passage",
+    "passage": "ten",
+    "anchor": "maturing"
+   }
+  },
+  {
+   "id": "thirty.matures",
+   "value": "2056-11-15",
+   "unit": "date",
+   "basis": "as announced",
+   "period": "2026-11",
+   "vintage": "2026-11-04",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "locator": "passage thirty",
+   "evidence": {
+    "kind": "passage",
+    "passage": "thirty",
+    "anchor": "maturing"
+   }
+  },
+  {
+   "id": "next.date",
+   "value": "2027-02-03",
+   "unit": "date",
+   "basis": "as announced",
+   "period": "2026-11",
+   "vintage": "2026-11-04",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "locator": "passage next",
+   "evidence": {
+    "kind": "passage",
+    "passage": "next",
+    "anchor": "refunding announcement"
+   }
+  }
+ ],
+ "passages": [
+  {
+   "id": "offer",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 7593,
+   "end": 7799,
+   "text": "WASHINGTON — The U.S. Department of the Treasury is offering $125 billion of Treasury securities to refund approximately $97 billion of privately-held Treasury notes and bonds maturing on November 15, 2026."
+  },
+  {
+   "id": "new_cash",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 7800,
+   "end": 7886,
+   "text": "This issuance will raise new cash from private investors of approximately $28 billion."
+  },
+  {
+   "id": "three",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 7907,
+   "end": 7978,
+   "text": "A 3-year note in the amount of $58 billion, maturing November 15, 2029;"
+  },
+  {
+   "id": "ten",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 7979,
+   "end": 8051,
+   "text": "A 10-year note in the amount of $42 billion, maturing November 15, 2036;"
+  },
+  {
+   "id": "thirty",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 8052,
+   "end": 8124,
+   "text": "A 30-year bond in the amount of $25 billion, maturing November 15, 2056."
+  },
+  {
+   "id": "auction3",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 8125,
+   "end": 8203,
+   "text": "The 3-year note will be auctioned at 1:00 p.m. ET on Monday, November 9, 2026."
+  },
+  {
+   "id": "auction10",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 8204,
+   "end": 8285,
+   "text": "The 10-year note will be auctioned at 1:00 p.m. ET on Tuesday, November 10, 2026."
+  },
+  {
+   "id": "auction30",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 8286,
+   "end": 8368,
+   "text": "The 30-year bond will be auctioned at 1:00 p.m. ET on Thursday, November 12, 2026."
+  },
+  {
+   "id": "settle",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 8369,
+   "end": 8466,
+   "text": "All these auctions will take place on a yield basis and will settle on Monday, November 16, 2026."
+  },
+  {
+   "id": "sizes",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 8934,
+   "end": 9078,
+   "text": "Based on current projected borrowing needs, Treasury anticipates maintaining nominal coupon and FRN auction sizes for the next several quarters."
+  },
+  {
+   "id": "tips",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 10308,
+   "end": 10617,
+   "text": "Over the November 2026 to January 2027 quarter, Treasury plans to maintain TIPS auction sizes at current levels: the November 10-year TIPS reopening auction size at $19 billion, the December 5-year TIPS reopening auction size at $24 billion, and the January 10-year TIPS new issue auction size at $21 billion."
+  },
+  {
+   "id": "bills_dec",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 10968,
+   "end": 11175,
+   "text": "Given projections for receipts associated with the mid-December corporate and non-withheld tax date, Treasury expects to implement reductions to shorter-dated bill auction sizes during the month of December."
+  },
+  {
+   "id": "bills_jan",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 11176,
+   "end": 11299,
+   "text": "In January, Treasury anticipates increasing auction sizes across the bill curve based on expected seasonal fiscal outflows."
+  },
+  {
+   "id": "seven",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 11493,
+   "end": 11635,
+   "text": "Treasury plans to convert the 7-year note from a monthly new issue to a quarterly new issue with two reopenings (similar to the 10-year note)."
+  },
+  {
+   "id": "seven_start",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 11895,
+   "end": 12012,
+   "text": "This conversion will go into effect beginning with the March 2027 new issue, which will be reopened in April and May."
+  },
+  {
+   "id": "seven_months",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 11747,
+   "end": 11894,
+   "text": "Treasury will auction new issues in March, June, September, and December and conduct reopening auctions in the subsequent two months of each cycle."
+  },
+  {
+   "id": "cash",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 12026,
+   "end": 12099,
+   "text": "Treasury is assuming an $850 billion cash balance at the end of December."
+  },
+  {
+   "id": "buybacks",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 12584,
+   "end": 12842,
+   "text": "Treasury anticipates that, over the course of the upcoming quarter, it will purchase up to $70 billion in off-the-run securities across buckets for liquidity support and up to $25 billion in the 1-month to 2-year maturity bucket for cash management purposes."
+  },
+  {
+   "id": "next",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "snapshotSha256": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+   "start": 13188,
+   "end": 13277,
+   "text": "The next quarterly refunding announcement will take place on Wednesday, February 3, 2027."
+  }
+ ],
+ "watch": [],
+ "confirmations": [],
+ "title": {
+  "phrases": [
+   {
+    "text": "Treasury Refunding, November 2026: "
+   },
+   {
+    "fact": "offered",
+    "as": "level"
+   }
+  ],
+  "basis": "quoted",
+  "passages": [
+   "offer"
+  ]
+ },
+ "description": {
+  "phrases": [
+   {
+    "text": "The Treasury's November 2026 refunding: "
+   },
+   {
+    "fact": "offered",
+    "as": "level"
+   },
+   {
+    "text": " of notes and bonds, auction sizes expected to hold, and a new schedule for the 7-year note."
+   }
+  ],
+  "basis": "quoted",
+  "passages": [
+   "offer",
+   "sizes",
+   "seven",
+   "seven_start"
+  ]
+ },
+ "lead": [
+  {
+   "phrases": [
+    {
+     "text": "In November 2026, the Treasury offered $925 billion of notes and bonds."
+    }
+   ],
+   "basis": "quoted",
+   "passages": [
+    "offer"
+   ]
+  },
+  {
+   "phrases": [
+    {
+     "text": "It expects to keep most auction sizes where they are for the next several quarters."
+    }
+   ],
+   "basis": "quoted",
+   "passages": [
+    "sizes"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "kind": "heading",
+   "id": "the-offering",
+   "text": {
+    "phrases": [
+     {
+      "text": "What Was Offered"
+     }
+    ],
+    "basis": "label"
+   }
+  },
+  {
+   "kind": "paragraph",
+   "sentences": [
+    {
+     "phrases": [
+      {
+       "text": "The offering was to refund about $97 billion of privately held notes and bonds that matured on November 15, 2026."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "offer"
+     ]
+    },
+    {
+     "phrases": [
+      {
+       "text": "The other $28 billion or so was to raise new cash."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "new_cash"
+     ]
+    },
+    {
+     "phrases": [
+      {
+       "text": "All three auctions were set to settle on November 16, 2026."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "settle"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "caption": {
+    "phrases": [
+     {
+      "text": "Refunding auctions"
+     }
+    ],
+    "basis": "label"
+   },
+   "headers": [
+    {
+     "phrases": [
+      {
+       "text": "Security"
+      }
+     ],
+     "basis": "label"
+    },
+    {
+     "phrases": [
+      {
+       "text": "Amount"
+      }
+     ],
+     "basis": "label"
+    },
+    {
+     "phrases": [
+      {
+       "text": "Auction date"
+      }
+     ],
+     "basis": "label"
+    },
+    {
+     "phrases": [
+      {
+       "text": "Matures"
+      }
+     ],
+     "basis": "label"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "phrases": [
+       {
+        "fact": "three.name",
+        "as": "level"
+       }
+      ],
+      "basis": "quoted",
+      "passages": [
+       "three"
+      ]
+     },
+     {
+      "phrases": [
+       {
+        "fact": "three.amount",
+        "as": "level"
+       }
+      ],
+      "basis": "quoted",
+      "passages": [
+       "three"
+      ]
+     },
+     {
+      "phrases": [
+       {
+        "fact": "three.auction",
+        "as": "level"
+       }
+      ],
+      "basis": "quoted",
+      "passages": [
+       "auction3"
+      ]
+     },
+     {
+      "phrases": [
+       {
+        "fact": "three.matures",
+        "as": "level"
+       }
+      ],
+      "basis": "quoted",
+      "passages": [
+       "three"
+      ]
+     }
+    ],
+    [
+     {
+      "phrases": [
+       {
+        "fact": "ten.name",
+        "as": "level"
+       }
+      ],
+      "basis": "quoted",
+      "passages": [
+       "ten"
+      ]
+     },
+     {
+      "phrases": [
+       {
+        "fact": "ten.amount",
+        "as": "level"
+       }
+      ],
+      "basis": "quoted",
+      "passages": [
+       "ten"
+      ]
+     },
+     {
+      "phrases": [
+       {
+        "fact": "ten.auction",
+        "as": "level"
+       }
+      ],
+      "basis": "quoted",
+      "passages": [
+       "auction10"
+      ]
+     },
+     {
+      "phrases": [
+       {
+        "fact": "ten.matures",
+        "as": "level"
+       }
+      ],
+      "basis": "quoted",
+      "passages": [
+       "ten"
+      ]
+     }
+    ],
+    [
+     {
+      "phrases": [
+       {
+        "fact": "thirty.name",
+        "as": "level"
+       }
+      ],
+      "basis": "quoted",
+      "passages": [
+       "thirty"
+      ]
+     },
+     {
+      "phrases": [
+       {
+        "fact": "thirty.amount",
+        "as": "level"
+       }
+      ],
+      "basis": "quoted",
+      "passages": [
+       "thirty"
+      ]
+     },
+     {
+      "phrases": [
+       {
+        "fact": "thirty.auction",
+        "as": "level"
+       }
+      ],
+      "basis": "quoted",
+      "passages": [
+       "auction30"
+      ]
+     },
+     {
+      "phrases": [
+       {
+        "fact": "thirty.matures",
+        "as": "level"
+       }
+      ],
+      "basis": "quoted",
+      "passages": [
+       "thirty"
+      ]
+     }
+    ]
+   ],
+   "footnote": []
+  },
+  {
+   "kind": "heading",
+   "id": "the-months-ahead",
+   "text": {
+    "phrases": [
+     {
+      "text": "The Months Ahead"
+     }
+    ],
+    "basis": "label"
+   }
+  },
+  {
+   "kind": "paragraph",
+   "sentences": [
+    {
+     "phrases": [
+      {
+       "text": "For regular notes, bonds, and floating rate notes, the Treasury expects to keep auction sizes the same for the next several quarters."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "sizes"
+     ]
+    },
+    {
+     "phrases": [
+      {
+       "text": "It also planned to keep the sizes of inflation-protected securities: $19 billion in November, $24 billion in December, and $21 billion in January."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "tips"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "sentences": [
+    {
+     "phrases": [
+      {
+       "text": "Treasury bills are different."
+      }
+     ],
+     "basis": "definition"
+    },
+    {
+     "phrases": [
+      {
+       "text": "The statement expected to reduce sales of shorter bills in December, when a corporate tax date brings in cash."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "bills_dec"
+     ]
+    },
+    {
+     "phrases": [
+      {
+       "text": "In January it expected to increase bill sales."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "bills_jan"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "id": "seven-year-note",
+   "text": {
+    "phrases": [
+     {
+      "text": "A Change to the Seven-Year Note"
+     }
+    ],
+    "basis": "label"
+   }
+  },
+  {
+   "kind": "paragraph",
+   "sentences": [
+    {
+     "phrases": [
+      {
+       "text": "The Treasury plans to issue a new 7-year note once a quarter instead of every month, with two reopenings, as it does with the 10-year note."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "seven"
+     ]
+    },
+    {
+     "phrases": [
+      {
+       "text": "The change is planned to start with the March 2027 note."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "seven_start"
+     ]
+    },
+    {
+     "phrases": [
+      {
+       "text": "New notes will be auctioned in March, June, September, and December."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "seven_months"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "id": "cash-and-buybacks",
+   "text": {
+    "phrases": [
+     {
+      "text": "Cash and Buybacks"
+     }
+    ],
+    "basis": "label"
+   }
+  },
+  {
+   "kind": "paragraph",
+   "sentences": [
+    {
+     "phrases": [
+      {
+       "text": "The Treasury assumed a cash balance of $850 billion at the end of December."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "cash"
+     ]
+    },
+    {
+     "phrases": [
+      {
+       "text": "It also expected to buy back up to $70 billion of older securities to support trading, and up to $25 billion of short-dated ones to manage its cash."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "buybacks"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "sentences": [
+    {
+     "phrases": [
+      {
+       "text": "The next refunding statement is due on "
+      },
+      {
+       "fact": "next.date",
+       "as": "level"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "next"
+     ]
+    }
+   ]
+  }
+ ],
+ "revisions": [],
+ "verification": null
+}

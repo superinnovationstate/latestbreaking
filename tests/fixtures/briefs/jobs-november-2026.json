@@ -1,0 +1,1074 @@
+{
+ "schema": 1,
+ "slug": "jobs-november-2026",
+ "eventKey": "bls:jobs:2026-11",
+ "lane": "A",
+ "template": {
+  "id": "bls-jobs",
+  "version": 1
+ },
+ "agency": "BLS",
+ "publishedUtc": "2026-12-23T10:00:00Z",
+ "updatedUtc": "2026-12-24T15:24:38Z",
+ "release": {
+  "releasedOn": "2026-12-04",
+  "referencePeriod": "November 2026",
+  "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm"
+ },
+ "sources": [
+  {
+   "agency": "BLS",
+   "title": "The Employment Situation news release, November 2026",
+   "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm"
+  }
+ ],
+ "calculators": [],
+ "facts": [
+  {
+   "id": "period",
+   "value": "2026-11",
+   "unit": "month",
+   "basis": "as announced",
+   "period": "2026-11",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "title",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "unemployment.year_ago",
+   "value": "4.5",
+   "unit": "percent",
+   "basis": "seasonally adjusted",
+   "period": "2025-11",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "Summary table A, Unemployment rate",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "unemployment.two_months_ago",
+   "value": "4.2",
+   "unit": "percent",
+   "basis": "seasonally adjusted",
+   "period": "2026-09",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "Summary table A, Unemployment rate",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "unemployment.month_ago",
+   "value": "4.1",
+   "unit": "percent",
+   "basis": "seasonally adjusted",
+   "period": "2026-10",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "Summary table A, Unemployment rate",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "unemployment.now",
+   "value": "4.0",
+   "unit": "percent",
+   "basis": "seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "Summary table A, Unemployment rate",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "participation.year_ago",
+   "value": "62.5",
+   "unit": "percent",
+   "basis": "seasonally adjusted",
+   "period": "2025-11",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "Summary table A, Participation rate",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "participation.two_months_ago",
+   "value": "61.8",
+   "unit": "percent",
+   "basis": "seasonally adjusted",
+   "period": "2026-09",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "Summary table A, Participation rate",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "participation.month_ago",
+   "value": "61.9",
+   "unit": "percent",
+   "basis": "seasonally adjusted",
+   "period": "2026-10",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "Summary table A, Participation rate",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "participation.now",
+   "value": "61.8",
+   "unit": "percent",
+   "basis": "seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "Summary table A, Participation rate",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "payrolls.year_ago",
+   "value": "41000",
+   "unit": "jobs",
+   "basis": "seasonally adjusted",
+   "period": "2025-11",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "Summary table B, Total nonfarm",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "payrolls.two_months_ago",
+   "value": "3000",
+   "unit": "jobs",
+   "basis": "seasonally adjusted",
+   "period": "2026-09",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "Summary table B, Total nonfarm",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "payrolls.month_ago",
+   "value": "144000",
+   "unit": "jobs",
+   "basis": "seasonally adjusted",
+   "period": "2026-10",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "Summary table B, Total nonfarm",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "payrolls.now",
+   "value": "-6000",
+   "unit": "jobs",
+   "basis": "seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "Summary table B, Total nonfarm",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "earnings.year_ago",
+   "value": "37.00",
+   "unit": "usd",
+   "basis": "seasonally adjusted",
+   "period": "2025-11",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "Summary table B, Average hourly earnings",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "earnings.two_months_ago",
+   "value": "37.88",
+   "unit": "usd",
+   "basis": "seasonally adjusted",
+   "period": "2026-09",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "Summary table B, Average hourly earnings",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "earnings.month_ago",
+   "value": "38.02",
+   "unit": "usd",
+   "basis": "seasonally adjusted",
+   "period": "2026-10",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "Summary table B, Average hourly earnings",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "earnings.now",
+   "value": "38.10",
+   "unit": "usd",
+   "basis": "seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "Summary table B, Average hourly earnings",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "earnings.month",
+   "value": "0.2",
+   "unit": "percent",
+   "basis": "seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "from the two monthly figures",
+   "evidence": {
+    "kind": "derived",
+    "op": "percent_change",
+    "of": [
+     "earnings.now",
+     "earnings.month_ago"
+    ]
+   }
+  },
+  {
+   "id": "earnings.year",
+   "value": "3.0",
+   "unit": "percent",
+   "basis": "seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "from the figures a year apart",
+   "evidence": {
+    "kind": "derived",
+    "op": "percent_change",
+    "of": [
+     "earnings.now",
+     "earnings.year_ago"
+    ]
+   }
+  },
+  {
+   "id": "revised.earlier.was",
+   "value": "60000",
+   "unit": "jobs",
+   "basis": "seasonally adjusted",
+   "period": "2026-09",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "text on revisions",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "revised.earlier.now",
+   "value": "3000",
+   "unit": "jobs",
+   "basis": "seasonally adjusted",
+   "period": "2026-09",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "text on revisions",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "revised.earlier.by",
+   "value": "-57000",
+   "unit": "jobs",
+   "basis": "seasonally adjusted",
+   "period": "2026-09",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "text on revisions",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "revised.month_ago.was",
+   "value": "165000",
+   "unit": "jobs",
+   "basis": "seasonally adjusted",
+   "period": "2026-10",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "text on revisions",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "revised.month_ago.now",
+   "value": "144000",
+   "unit": "jobs",
+   "basis": "seasonally adjusted",
+   "period": "2026-10",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "text on revisions",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "revised.month_ago.by",
+   "value": "-21000",
+   "unit": "jobs",
+   "basis": "seasonally adjusted",
+   "period": "2026-10",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "text on revisions",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "unemployment.change",
+   "value": "-0.1",
+   "unit": "percentage_points",
+   "basis": "seasonally adjusted",
+   "period": "2026-11",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "difference of the two rates",
+   "evidence": {
+    "kind": "derived",
+    "op": "difference",
+    "of": [
+     "unemployment.now",
+     "unemployment.month_ago"
+    ]
+   }
+  },
+  {
+   "id": "next.date",
+   "value": "2027-01-08",
+   "unit": "date",
+   "basis": "as announced",
+   "period": "2027-01-08",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "notice of the next release",
+   "evidence": {
+    "kind": "release"
+   }
+  },
+  {
+   "id": "next.time",
+   "value": "08:30",
+   "unit": "time",
+   "basis": "as announced",
+   "period": "2027-01-08",
+   "vintage": "2026-12-04",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "locator": "notice of the next release",
+   "evidence": {
+    "kind": "release"
+   }
+  }
+ ],
+ "passages": [
+  {
+   "id": "household",
+   "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "start": 4816,
+   "end": 4921,
+   "text": "The household survey measures labor force status, including unemployment, by demographic characteristics."
+  },
+  {
+   "id": "establishment",
+   "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "start": 4922,
+   "end": 5008,
+   "text": "The establishment survey measures nonfarm employment, hours, and earnings by industry."
+  },
+  {
+   "id": "significant",
+   "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "start": 16925,
+   "end": 17136,
+   "text": "An over-the-month employment change of about 122,000 is statistically significant in the establishment survey, while the threshold for a statistically significant change in the household survey is about 650,000."
+  },
+  {
+   "id": "why_revised",
+   "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+   "snapshotSha256": "d8afbf10f318a8cef9a048fa240ddf2006fbff2a2252d417041f027f474d8089",
+   "start": 10443,
+   "end": 10625,
+   "text": "(Monthly revisions result from additional reports received from businesses and government agencies since the last published estimates and from the recalculation of seasonal factors.)"
+  }
+ ],
+ "watch": [
+  {
+   "fact": "unemployment.now",
+   "series": "LNS14000000",
+   "measure": "level",
+   "period": "2026-11"
+  },
+  {
+   "fact": "participation.now",
+   "series": "LNS11300000",
+   "measure": "level",
+   "period": "2026-11"
+  },
+  {
+   "fact": "earnings.now",
+   "series": "CES0500000003",
+   "measure": "level",
+   "period": "2026-11"
+  },
+  {
+   "fact": "payrolls.now",
+   "series": "CES0000000001",
+   "measure": "change_thousands",
+   "period": "2026-11",
+   "from": "2026-10"
+  },
+  {
+   "fact": "payrolls.month_ago",
+   "series": "CES0000000001",
+   "measure": "change_thousands",
+   "period": "2026-10",
+   "from": "2026-09"
+  }
+ ],
+ "confirmations": [
+  {
+   "fact": "unemployment.now",
+   "value": "4.0",
+   "surface": "the text of the news release"
+  }
+ ],
+ "title": {
+  "phrases": [
+   {
+    "text": "Jobs Report for "
+   },
+   {
+    "fact": "period",
+    "as": "level"
+   },
+   {
+    "text": ": Unemployment Rate at "
+   },
+   {
+    "fact": "unemployment.now",
+    "as": "level"
+   }
+  ],
+  "basis": "computed"
+ },
+ "description": {
+  "phrases": [
+   {
+    "text": "The unemployment rate was "
+   },
+   {
+    "fact": "unemployment.now",
+    "as": "level"
+   },
+   {
+    "text": " in "
+   },
+   {
+    "fact": "period",
+    "as": "level"
+   },
+   {
+    "text": ", and employers had "
+   },
+   {
+    "fact": "payrolls.now",
+    "as": "change",
+    "form": "count"
+   },
+   {
+    "text": " payroll jobs than the month before."
+   }
+  ],
+  "basis": "computed"
+ },
+ "lead": [
+  {
+   "phrases": [
+    {
+     "text": "The unemployment rate was "
+    },
+    {
+     "fact": "unemployment.now",
+     "as": "level"
+    },
+    {
+     "text": " in "
+    },
+    {
+     "fact": "period",
+     "as": "level"
+    },
+    {
+     "text": ", "
+    },
+    {
+     "fact": "unemployment.change",
+     "as": "change",
+     "form": "direction"
+    },
+    {
+     "text": " from "
+    },
+    {
+     "fact": "unemployment.month_ago",
+     "as": "level"
+    },
+    {
+     "text": " in October."
+    }
+   ],
+   "basis": "computed"
+  },
+  {
+   "phrases": [
+    {
+     "text": "Employers had "
+    },
+    {
+     "fact": "payrolls.now",
+     "as": "change",
+     "form": "count"
+    },
+    {
+     "text": " payroll jobs than a month earlier."
+    }
+   ],
+   "basis": "computed"
+  }
+ ],
+ "blocks": [
+  {
+   "kind": "heading",
+   "id": "main-figures",
+   "text": {
+    "phrases": [
+     {
+      "text": "The Main Figures"
+     }
+    ],
+    "basis": "label"
+   }
+  },
+  {
+   "kind": "paragraph",
+   "sentences": [
+    {
+     "phrases": [
+      {
+       "text": "Average hourly pay in the private sector was "
+      },
+      {
+       "fact": "earnings.now",
+       "as": "level"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "basis": "computed"
+    },
+    {
+     "phrases": [
+      {
+       "text": "It "
+      },
+      {
+       "fact": "earnings.month",
+       "as": "change",
+       "form": "past"
+      },
+      {
+       "text": " over the month and "
+      },
+      {
+       "fact": "earnings.year",
+       "as": "change",
+       "form": "past"
+      },
+      {
+       "text": " over the year."
+      }
+     ],
+     "basis": "computed"
+    },
+    {
+     "phrases": [
+      {
+       "text": "The share of adults who had a job or were looking for one was "
+      },
+      {
+       "fact": "participation.now",
+       "as": "level"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "basis": "computed"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "caption": {
+    "phrases": [
+     {
+      "text": "The Employment Situation, seasonally adjusted"
+     }
+    ],
+    "basis": "label"
+   },
+   "headers": [
+    {
+     "phrases": [
+      {
+       "text": "Measure"
+      }
+     ],
+     "basis": "label"
+    },
+    {
+     "phrases": [
+      {
+       "text": "November"
+      }
+     ],
+     "basis": "label"
+    },
+    {
+     "phrases": [
+      {
+       "text": "October"
+      }
+     ],
+     "basis": "label"
+    },
+    {
+     "phrases": [
+      {
+       "text": "A year earlier"
+      }
+     ],
+     "basis": "label"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "phrases": [
+       {
+        "text": "Change in payroll jobs"
+       }
+      ],
+      "basis": "label"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "payrolls.now",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "payrolls.month_ago",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "payrolls.year_ago",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     }
+    ],
+    [
+     {
+      "phrases": [
+       {
+        "text": "Unemployment rate"
+       }
+      ],
+      "basis": "label"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "unemployment.now",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "unemployment.month_ago",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "unemployment.year_ago",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     }
+    ],
+    [
+     {
+      "phrases": [
+       {
+        "text": "Labor force participation rate"
+       }
+      ],
+      "basis": "label"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "participation.now",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "participation.month_ago",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "participation.year_ago",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     }
+    ],
+    [
+     {
+      "phrases": [
+       {
+        "text": "Average hourly earnings, private sector"
+       }
+      ],
+      "basis": "label"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "earnings.now",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "earnings.month_ago",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     },
+     {
+      "phrases": [
+       {
+        "fact": "earnings.year_ago",
+        "as": "level"
+       }
+      ],
+      "basis": "computed"
+     }
+    ]
+   ],
+   "footnote": [
+    {
+     "phrases": [
+      {
+       "text": "BLS marks the two latest months of payroll and earnings figures as preliminary."
+      }
+     ],
+     "basis": "definition"
+    }
+   ]
+  },
+  {
+   "kind": "paragraph",
+   "sentences": [
+    {
+     "phrases": [
+      {
+       "text": "In the survey of employers, a change of about 122,000 over one month is statistically significant."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "significant"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "id": "revisions",
+   "text": {
+    "phrases": [
+     {
+      "text": "Earlier Months Were Revised"
+     }
+    ],
+    "basis": "label"
+   }
+  },
+  {
+   "kind": "paragraph",
+   "sentences": [
+    {
+     "phrases": [
+      {
+       "text": "BLS "
+      },
+      {
+       "fact": "revised.month_ago.by",
+       "as": "change",
+       "form": "revision"
+      },
+      {
+       "text": " its figure for October by "
+      },
+      {
+       "fact": "revised.month_ago.by",
+       "as": "size"
+      },
+      {
+       "text": ", from "
+      },
+      {
+       "fact": "revised.month_ago.was",
+       "as": "change",
+       "form": "noun"
+      },
+      {
+       "text": " to "
+      },
+      {
+       "fact": "revised.month_ago.now",
+       "as": "change",
+       "form": "noun"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "basis": "computed"
+    },
+    {
+     "phrases": [
+      {
+       "text": "BLS "
+      },
+      {
+       "fact": "revised.earlier.by",
+       "as": "change",
+       "form": "revision"
+      },
+      {
+       "text": " its figure for September by "
+      },
+      {
+       "fact": "revised.earlier.by",
+       "as": "size"
+      },
+      {
+       "text": ", from "
+      },
+      {
+       "fact": "revised.earlier.was",
+       "as": "change",
+       "form": "noun"
+      },
+      {
+       "text": " to "
+      },
+      {
+       "fact": "revised.earlier.now",
+       "as": "change",
+       "form": "noun"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "basis": "computed"
+    },
+    {
+     "phrases": [
+      {
+       "text": "Such revisions come from additional reports by businesses and government agencies, and from new seasonal factors."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "why_revised"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "id": "two-surveys",
+   "text": {
+    "phrases": [
+     {
+      "text": "Two Surveys in One Report"
+     }
+    ],
+    "basis": "label"
+   }
+  },
+  {
+   "kind": "paragraph",
+   "sentences": [
+    {
+     "phrases": [
+      {
+       "text": "Payroll jobs, hours, and earnings come from a survey of employers, which BLS calls establishments."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "establishment"
+     ]
+    },
+    {
+     "phrases": [
+      {
+       "text": "Unemployment and the size of the labor force come from a separate survey of households."
+      }
+     ],
+     "basis": "quoted",
+     "passages": [
+      "household"
+     ]
+    },
+    {
+     "phrases": [
+      {
+       "text": "The two do not always move together in a single month."
+      }
+     ],
+     "basis": "definition"
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "id": "next-release",
+   "text": {
+    "phrases": [
+     {
+      "text": "What Comes Next"
+     }
+    ],
+    "basis": "label"
+   }
+  },
+  {
+   "kind": "paragraph",
+   "sentences": [
+    {
+     "phrases": [
+      {
+       "text": "The next Employment Situation report is scheduled for "
+      },
+      {
+       "fact": "next.date",
+       "as": "level"
+      },
+      {
+       "text": ", at "
+      },
+      {
+       "fact": "next.time",
+       "as": "level"
+      },
+      {
+       "text": " Eastern Time."
+      }
+     ],
+     "basis": "computed"
+    }
+   ]
+  }
+ ],
+ "revisions": [],
+ "verification": null
+}

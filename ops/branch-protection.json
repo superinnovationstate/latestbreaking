@@ -1,0 +1,37 @@
+{
+  "$comment": "Expected GitHub branch protection for `main`, and the branches that may use each environment (AGT-02 / T-62 / R3.0). Verified on every deploy and weekly via .github/workflows/drift-check.yml.",
+  "branch": "main",
+  "enforce_admins": true,
+  "required_linear_history": true,
+  "allow_force_pushes": false,
+  "allow_deletions": false,
+  "block_creations": false,
+  "required_conversation_resolution": true,
+  "lock_branch": false,
+  "required_pull_request_reviews": {
+    "dismiss_stale_reviews": true,
+    "require_code_owner_reviews": true,
+    "required_approving_review_count": 1,
+    "require_last_push_approval": true,
+    "bypass_pull_request_allowances": null
+  },
+  "required_status_checks": {
+    "strict": true,
+    "contexts": [
+      "stage0-governance",
+      "no-same-pr-gate-weakening",
+      "osv-scanner",
+      "verify-all"
+    ]
+  },
+  "restrictions": null,
+  "environments": [
+    { "name": "staging", "branches": ["main"], "needs_reviewer": false },
+    { "name": "production", "branches": ["main"], "needs_reviewer": true },
+    { "name": "content-production", "branches": ["main"], "needs_reviewer": false },
+    { "name": "newsroom", "branches": ["main"], "needs_reviewer": false },
+    { "name": "newsroom-model", "branches": ["main"], "needs_reviewer": false },
+    { "name": "governance-audit", "branches": ["main"], "needs_reviewer": false },
+    { "name": "step0-telemetry", "branches": ["main"], "needs_reviewer": false }
+  ]
+}
