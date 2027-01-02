@@ -68,7 +68,7 @@ export const INLINE_CRITICAL_CSS = [
   ".lb-hdr{background:var(--surf);border-bottom:1px solid var(--bd);padding:12px 16px}",
   ".lb-hdr-in{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}",
   ".lb-brand{display:inline-block;padding:3px 0;font:700 1.1rem/1.2 Georgia,'Times New Roman',serif;color:var(--ink);text-decoration:none;letter-spacing:-0.01em}",
-  ".lb-nav{display:flex;flex-wrap:wrap;gap:16px;font-size:.92rem}.lb-nav a,.lb-ftr a{display:inline-block;padding:2px 0}",
+  ".lb-nav{display:flex;flex-wrap:wrap;gap:16px;font-size:.92rem}.lb-nav a,.lb-ftr a,h2 a,blockquote footer a{display:inline-block;padding:2px 0}",
   ".lb-wrap{max-width:1120px;margin:0 auto;padding:24px 16px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:32px}",
   "@media(min-width:1024px){.lb-wrap.has-rail{grid-template-columns:minmax(0,740px) 320px;align-items:start}}",
   "h1{font:700 clamp(1.6rem,3vw,2.15rem)/1.2 Georgia,'Times New Roman',serif;margin:0 0 12px;color:var(--ink)}",
